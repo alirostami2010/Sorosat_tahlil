@@ -5,129 +5,178 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📊 تحلیل اطلاعات مشتریان</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- کتابخانه SheetJS برای خواندن اکسل -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <!-- کتابخانه Chart.js برای نمودار -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
-    <!-- هدر -->
-    <header>
-        <h1>📊 سیستم تحلیل اطلاعات مشتریان</h1>
-        <p>اطلاعات خود را از فایل اکسل بارگذاری و تحلیل کنید</p>
-    </header>
+<!-- هدر -->
+<header>
+    <h1>📊 سیستم تحلیل اطلاعات مشتریان</h1>
+    <p>اطلاعات را بارگذاری کنید، ذخیره کنید، تحلیل کنید</p>
+    <div class="storage-badge" id="storageBadge" style="display:none;">
+        💾 <span id="storageInfo"></span>
+    </div>
+</header>
 
-    <!-- بخش آپلود فایل -->
-    <section class="upload-section">
-        <div class="upload-box" id="dropZone">
-            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.5">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <h3>فایل اکسل را اینجا بکشید یا کلیک کنید</h3>
-            <p>فرمت‌های پشتیبانی شده: .xlsx, .xls, .csv</p>
-            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
-        </div>
+<!-- بخش انتخاب دیتاست‌های ذخیره شده -->
+<section class="saved-section" id="savedSection" style="display:none;">
+    <h2>📁 دیتاست‌های ذخیره شده</h2>
+    <div class="saved-list" id="savedList"></div>
+</section>
 
-        <!-- پیش‌نمایش بعد از انتخاب فایل -->
-        <div class="file-info" id="fileInfo" style="display:none;">
-            <span>📄 نام فایل: <strong id="fileName"></strong></span>
-            <span>📋 تعداد ردیف‌ها: <strong id="rowCount"></strong></span>
-            <button id="clearFile" class="btn-clear">🗑️ پاک کردن</button>
-        </div>
-    </section>
+<!-- بخش آپلود -->
+<section class="upload-section">
+    <div class="upload-box" id="dropZone">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <h3>فایل اکسل یا CSV را بکشید</h3>
+        <p>پشتیبانی از تمام فرمت‌ها: .xlsx, .xls, .csv, .tsv</p>
+        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+    </div>
 
-    <!-- بخش کاربردی: تنظیمات تحلیل -->
-    <section class="settings-section" id="settingsSection" style="display:none;">
-        <h2>⚙️ تنظیمات تحلیل</h2>
-        <div class="settings-grid">
-            <div class="setting-item">
-                <label>📊 ستون دسته‌بندی (گروه):</label>
-                <select id="categoryColumn"></select>
-            </div>
-            <div class="setting-item">
-                <label>🔢 ستون مقدار عددی:</label>
-                <select id="valueColumn"></select>
-            </div>
-            <div class="setting-item">
-                <label>📅 ستون تاریخ:</label>
-                <select id="dateColumn"></select>
-            </div>
-            <div class="setting-item">
-                <label>🏷️ نام ستون توضیحات:</label>
-                <select id="textColumn"></select>
-            </div>
+    <!-- اطلاعات فایل -->
+    <div class="file-info" id="fileInfo" style="display:none;">
+        <span>📄 <strong id="fileName"></strong></span>
+        <span>📋 <strong id="rowCount"></strong> ردیف</span>
+        <span>📋 <strong id="colCount"></strong> ستون</span>
+        <div class="file-actions">
+            <button id="saveAsJSON" class="btn-save">💾 ذخیره JSON</button>
+            <button id="loadJSON" class="btn-load">📂 بارگذاری JSON</button>
+            <input type="file" id="jsonFileInput" accept=".json" hidden>
+            <button id="clearFile" class="btn-clear">🗑️ حذف</button>
         </div>
+    </div>
+</section>
+
+<!-- تنظیمات تحلیل -->
+<section class="settings-section" id="settingsSection" style="display:none;">
+    <h2>⚙️ تنظیمات تحلیل</h2>
+    <div class="settings-grid">
+        <div class="setting-item">
+            <label>📊 ستون دسته‌بندی:</label>
+            <select id="categoryColumn"></select>
+        </div>
+        <div class="setting-item">
+            <label>🔢 ستون مقدار عددی:</label>
+            <select id="valueColumn"></select>
+        </div>
+        <div class="setting-item">
+            <label>📅 ستون تاریخ:</label>
+            <select id="dateColumn"></select>
+        </div>
+        <div class="setting-item">
+            <label>🏷️ ستون متنی:</label>
+            <select id="textColumn"></select>
+        </div>
+    </div>
+    <div class="settings-actions">
         <button id="analyzeBtn" class="btn-analyze">🔍 شروع تحلیل</button>
-    </section>
+        <button id="saveSettings" class="btn-save-settings">💾 ذخیره تنظیمات</button>
+    </div>
+</section>
 
-    <!-- بخش داشبورد -->
-    <section class="dashboard" id="dashboard" style="display:none;">
+<!-- داشبورد -->
+<section class="dashboard" id="dashboard" style="display:none;">
 
-        <!-- آمار کلی -->
-        <div class="stats-row">
-            <div class="stat-card blue">
-                <h3>👥 کل مشتریان</h3>
-                <span class="stat-number" id="statTotal">0</span>
-            </div>
-            <div class="stat-card green">
-                <h3>💰 مجموع مبالغ</h3>
-                <span class="stat-number" id="statSum">0</span>
-            </div>
-            <div class="stat-card orange">
-                <h3>📈 میانگین</h3>
-                <span class="stat-number" id="statAvg">0</span>
-            </div>
-            <div class="stat-card purple">
-                <h3>📉 کمترین</h3>
-                <span class="stat-number" id="statMin">0</span>
-            </div>
-            <div class="stat-card red">
-                <h3>📊 بیشترین</h3>
-                <span class="stat-number" id="statMax">0</span>
+    <!-- آمار -->
+    <div class="stats-row">
+        <div class="stat-card blue">
+            <h3>👥 تعداد رکورد</h3>
+            <span class="stat-number" id="statTotal">0</span>
+        </div>
+        <div class="stat-card green">
+            <h3>💰 مجموع مبالغ</h3>
+            <span class="stat-number" id="statSum">0</span>
+        </div>
+        <div class="stat-card orange">
+            <h3>📈 میانگین</h3>
+            <span class="stat-number" id="statAvg">0</span>
+        </div>
+        <div class="stat-card purple">
+            <h3>📉 کمترین</h3>
+            <span class="stat-number" id="statMin">0</span>
+        </div>
+        <div class="stat-card red">
+            <h3>📊 بیشترین</h3>
+            <span class="stat-number" id="statMax">0</span>
+        </div>
+    </div>
+
+    <!-- نمودارها -->
+    <div class="charts-row">
+        <div class="chart-card">
+            <h3>📊 نمودار دایره‌ای</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>📈 نمودار میله‌ای</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+    <div class="charts-row">
+        <div class="chart-card full-width">
+            <h3>📉 روند زمانی</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- جدول -->
+    <div class="table-section">
+        <div class="table-header">
+            <h3>📋 جدول داده‌ها</h3>
+            <div class="table-actions">
+                <input type="text" id="searchInput" placeholder="🔍 جستجو...">
+                <select id="pageSize">
+                    <option value="50">۵۰ سطر</option>
+                    <option value="100" selected>۱۰۰ سطر</option>
+                    <option value="200">۲۰۰ سطر</option>
+                    <option value="500">۵۰۰ سطر</option>
+                    <option value="all">همه</option>
+                </select>
+                <button id="exportCSV" class="btn-export">📥 CSV</button>
+                <button id="exportJSON" class="btn-export-json">📥 JSON</button>
+                <button id="deleteAll" class="btn-delete-all">🗑️ حذف همه</button>
             </div>
         </div>
-
-        <!-- نمودارها -->
-        <div class="charts-row">
-            <div class="chart-card">
-                <h3>📊 نمودار دایره‌ای - توزیع دسته‌بندی</h3>
-                <canvas id="pieChart"></canvas>
-            </div>
-            <div class="chart-card">
-                <h3>📈 نمودار میله‌ای - مقایسه مبالغ</h3>
-                <canvas id="barChart"></canvas>
-            </div>
+        <div class="table-wrapper">
+            <table id="dataTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
         </div>
+    </div>
+</section>
 
-        <div class="charts-row">
-            <div class="chart-card full-width">
-                <h3>📉 نمودار خطی - روند زمانی</h3>
-                <canvas id="lineChart"></canvas>
-            </div>
+<!-- مودال تأیید حذف -->
+<div class="modal-overlay" id="deleteModal" style="display:none;">
+    <div class="modal">
+        <h3>⚠️ تأیید حذف</h3>
+        <p>آیا مطمئن هستید؟</p>
+        <div class="modal-options" id="deleteOptions">
+            <label>
+                <input type="checkbox" id="delData" checked> داده‌ها
+            </label>
+            <label>
+                <input type="checkbox" id="delSettings" checked> تنظیمات
+            </label>
+            <label>
+                <input type="checkbox" id="delAllDatasets"> تمام دیتاست‌ها
+            </label>
         </div>
-
-        <!-- جدول داده‌ها -->
-        <div class="table-section">
-            <div class="table-header">
-                <h3>📋 جدول داده‌ها</h3>
-                <div class="table-actions">
-                    <input type="text" id="searchInput" placeholder="🔍 جستجو...">
-                    <button id="exportCSV" class="btn-export">📥 خروجی CSV</button>
-                </div>
-            </div>
-            <div class="table-wrapper">
-                <table id="dataTable">
-                    <thead id="tableHead"></thead>
-                    <tbody id="tableBody"></tbody>
-                </table>
-            </div>
+        <div class="modal-actions">
+            <button class="btn-confirm" id="confirmDelete">✅ بله، حذف کن</button>
+            <button class="btn-cancel" id="cancelDelete">❌ انصراف</button>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- اسکریپت اصلی -->
-    <script src="js/app.js"></script>
+<!-- اطلاع‌رسانی -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
 </body>
 </html>
