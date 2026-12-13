@@ -4,23 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📊 تحلیل اطلاعات مشتریان</title>
-    <link rel="stylesheet" href="css/style.css">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;padding-bottom:40px}
+header{text-align:center;padding:40px 20px 20px;color:#fff}
+header h1{font-size:2.2rem;margin-bottom:8px;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+header p{opacity:.85}
+.save-status{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 20px;border-radius:20px;margin-top:12px;font-size:.9rem}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.idle{background:#f39c12}.dot.saving{background:#3498db;animation:pulse .6s infinite alternate}.dot.saved{background:#2ecc71}.dot.error{background:#e74c3c}
+@keyframes pulse{from{opacity:1}to{opacity:.3}}
+.saved-section{max-width:900px;margin:20px auto;padding:0 20px}
+.saved-section h2{color:#fff;text-align:center;margin-bottom:15px}
+.saved-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.saved-item{background:rgba(255,255,255,.9);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.3s;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.saved-item:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.saved-name{font-weight:700;color:#333}.saved-meta{font-size:.8rem;color:#888}
+.btn-ds-del{background:#ff4757;color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem}
+.upload-section{max-width:700px;margin:20px auto;padding:0 20px}
+.upload-box{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:3px dashed rgba(255,255,255,.4);border-radius:20px;padding:40px 30px;text-align:center;color:#fff;cursor:pointer;transition:.3s}
+.upload-box:hover{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.7)}
+.upload-box h3{margin-top:12px}.upload-box p{opacity:.7;margin-top:6px;font-size:.9rem}
+.file-info{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:15px;margin-top:15px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border-radius:12px;padding:15px 20px;color:#fff}
+.file-actions{display:flex;gap:8px;flex-wrap:wrap}
+.file-actions button{border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:.85rem;transition:.2s}
+.btn-save{background:#27ae60;color:#fff}.btn-dl{background:#9b59b6;color:#fff}.btn-load{background:#4a90d9;color:#fff}.btn-clear{background:#ff4757;color:#fff}
+.file-actions button:hover{transform:scale(1.05)}
+.settings-section{max-width:850px;margin:25px auto;padding:30px;background:rgba(255,255,255,.95);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.settings-section h2{text-align:center;margin-bottom:25px;color:#333}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:20px}
+.setting-item label{display:block;margin-bottom:8px;font-weight:600;color:#555;font-size:.9rem}
+.setting-item select{width:100%;padding:10px 12px;border:2px solid #e0e0e0;border-radius:10px;font-size:.95rem}
+.setting-item select:focus{outline:none;border-color:#4a90d9}
+.btn-analyze{width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn-analyze:hover{transform:translateY(-2px)}
+.dashboard{max-width:1200px;margin:25px auto;padding:0 20px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:25px}
+.stat-card{background:#fff;border-radius:16px;padding:22px 15px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.1);transition:.3s}
+.stat-card:hover{transform:translateY(-5px)}
+.stat-card h3{font-size:.8rem;color:#888;margin-bottom:8px}
+.stat-num{font-size:1.8rem;font-weight:800}
+.sc-blue .stat-num{color:#4a90d9}.sc-green .stat-num{color:#27ae60}.sc-orange .stat-num{color:#f39c12}.sc-purple .stat-num{color:#8e44ad}.sc-red .stat-num{color:#e74c3c}
+.charts-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:20px;margin-bottom:25px}
+.chart-card{background:#fff;border-radius:16px;padding:25px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.chart-card.full{grid-column:1/-1}
+.chart-card h3{text-align:center;margin-bottom:15px;color:#555}
+.table-section{background:#fff;border-radius:16px;padding:25px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.table-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.table-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.table-actions input,.table-actions select{padding:8px 12px;border:2px solid #e0e0e0;border-radius:10px;font-size:.9rem}
+.table-actions button{border:none;padding:8px 16px;border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:600}
+.btn-csv{background:#27ae60;color:#fff}.btn-json{background:#4a90d9;color:#fff}.btn-del-all{background:#ff4757;color:#fff}
+.table-wrap{max-height:500px;overflow:auto;border-radius:10px;border:1px solid #eee}
+table{width:100%;border-collapse:collapse}
+thead{position:sticky;top:0;z-index:1}
+th{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:12px 15px;text-align:right;font-size:.85rem;white-space:nowrap}
+td{padding:10px 15px;border-bottom:1px solid #f0f0f0;text-align:right;font-size:.85rem;color:#555;white-space:nowrap}
+tr:hover td{background:#f8f9ff}tr:nth-child(even) td{background:#fafbfc}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9999}
+.modal{background:#fff;border-radius:20px;padding:35px;max-width:420px;width:90%;text-align:center}
+.modal h3{font-size:1.3rem;margin-bottom:15px;color:#333}
+.modal-opts{display:flex;flex-direction:column;gap:12px;margin-bottom:25px;text-align:right;background:#f8f9fa;padding:15px;border-radius:12px}
+.modal-opts label{cursor:pointer;font-size:.95rem;color:#555}
+.modal-actions{display:flex;gap:10px}
+.btn-ok{flex:1;padding:12px;background:#ff4757;color:#fff;border:none;border-radius:10px;font-size:1rem;cursor:pointer;font-weight:700}
+.btn-no{flex:1;padding:12px;background:#ccc;color:#333;border:none;border-radius:10px;font-size:1rem;cursor:pointer}
+.toast{position:fixed;bottom:30px;right:50%;transform:translateX(50%) translateY(100px);background:#333;color:#fff;padding:14px 30px;border-radius:12px;font-size:.95rem;opacity:0;transition:.4s;z-index:9999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+.toast.success{background:#27ae60}.toast.error{background:#e74c3c}.toast.info{background:#4a90d9}
+@media(max-width:768px){header h1{font-size:1.4rem}.charts-row{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}.settings-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
 <header>
     <h1>📊 سیستم تحلیل اطلاعات مشتریان</h1>
-    <p>بارگذاری، ذخیره، تحلیل و مدیریت اطلاعات مشتریان</p>
-    <div class="save-status" id="saveStatus">
-        <span class="dot" id="saveDot"></span>
+    <p>بارگذاری، ذخیره، تحلیل</p>
+    <div class="save-status">
+        <span class="dot idle" id="saveDot"></span>
         <span id="saveText">آماده</span>
     </div>
 </header>
 
-<!-- دیتاست‌های ذخیره شده -->
-<section class="saved-section" id="savedSection" style="display:none;">
+<!-- دیتاست‌ها -->
+<section class="saved-section" id="savedSection" style="display:none">
     <h2>📁 دیتاست‌های ذخیره شده</h2>
     <div class="saved-list" id="savedList"></div>
 </section>
@@ -28,140 +99,524 @@
 <!-- آپلود -->
 <section class="upload-section">
     <div class="upload-box" id="dropZone">
-        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.5">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
-        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <h3>فایل اکسل یا CSV را بکشید</h3>
         <p>xlsx, xls, csv, tsv, json</p>
         <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.tsv,.txt,.json" hidden>
     </div>
-
-    <div class="file-info" id="fileInfo" style="display:none;">
-        <span>📄 <strong id="fileName"></strong></span>
-        <span>📋 <strong id="rowCount"></strong> ردیف</span>
-        <span>📋 <strong id="colCount"></strong> ستون</span>
+    <div class="file-info" id="fileInfo" style="display:none">
+        <span>📄 <b id="fName">-</b></span>
+        <span>📋 <b id="fRows">0</b> ردیف</span>
+        <span>📋 <b id="fCols">0</b> ستون</span>
         <div class="file-actions">
-            <button id="btnSaveToDB" class="btn-save">💾 ذخیره دائمی</button>
-            <button id="btnDownloadJSON" class="btn-download">📥 دانلود JSON</button>
-            <button id="btnUploadJSON" class="btn-load">📂 بارگذاری JSON</button>
-            <input type="file" id="jsonFileInput" accept=".json" hidden>
-            <button id="clearFile" class="btn-clear">🗑️ حذف</button>
+            <button class="btn-save" id="btnSave">💾 ذخیره دائمی</button>
+            <button class="btn-dl" id="btnDLJSON">📥 دانلود JSON</button>
+            <button class="btn-load" id="btnLoadJSON">📂 بارگذاری JSON</button>
+            <input type="file" id="jsonInput" accept=".json" hidden>
+            <button class="btn-clear" id="btnClear">🗑️ حذف</button>
         </div>
     </div>
 </section>
 
 <!-- تنظیمات -->
-<section class="settings-section" id="settingsSection" style="display:none;">
+<section class="settings-section" id="settingsSection" style="display:none">
     <h2>⚙️ تنظیمات تحلیل</h2>
     <div class="settings-grid">
-        <div class="setting-item">
-            <label>📊 ستون دسته‌بندی:</label>
-            <select id="categoryColumn"></select>
-        </div>
-        <div class="setting-item">
-            <label>🔢 ستون مقدار عددی:</label>
-            <select id="valueColumn"></select>
-        </div>
-        <div class="setting-item">
-            <label>📅 ستون تاریخ:</label>
-            <select id="dateColumn"></select>
-        </div>
-        <div class="setting-item">
-            <label>🏷️ ستون متنی:</label>
-            <select id="textColumn"></select>
-        </div>
+        <div class="setting-item"><label>📊 دسته‌بندی:</label><select id="selCat"></select></div>
+        <div class="setting-item"><label>🔢 مقدار عددی:</label><select id="selVal"></select></div>
+        <div class="setting-item"><label>📅 تاریخ:</label><select id="selDate"></select></div>
+        <div class="setting-item"><label>🏷️ متنی:</label><select id="selText"></select></div>
     </div>
-    <div class="settings-actions">
-        <button id="analyzeBtn" class="btn-analyze">🔍 شروع تحلیل</button>
-    </div>
+    <button class="btn-analyze" id="btnAnalyze">🔍 شروع تحلیل</button>
 </section>
 
 <!-- داشبورد -->
-<section class="dashboard" id="dashboard" style="display:none;">
+<section class="dashboard" id="dashboard" style="display:none">
     <div class="stats-row">
-        <div class="stat-card blue">
-            <h3>👥 تعداد رکورد</h3>
-            <span class="stat-number" id="statTotal">0</span>
-        </div>
-        <div class="stat-card green">
-            <h3>💰 مجموع مبالغ</h3>
-            <span class="stat-number" id="statSum">0</span>
-        </div>
-        <div class="stat-card orange">
-            <h3>📈 میانگین</h3>
-            <span class="stat-number" id="statAvg">0</span>
-        </div>
-        <div class="stat-card purple">
-            <h3>📉 کمترین</h3>
-            <span class="stat-number" id="statMin">0</span>
-        </div>
-        <div class="stat-card red">
-            <h3>📊 بیشترین</h3>
-            <span class="stat-number" id="statMax">0</span>
-        </div>
-    </div>
-
-    <div class="charts-row">
-        <div class="chart-card">
-            <h3>📊 نمودار دایره‌ای</h3>
-            <canvas id="pieChart"></canvas>
-        </div>
-        <div class="chart-card">
-            <h3>📈 نمودار میله‌ای</h3>
-            <canvas id="barChart"></canvas>
-        </div>
+        <div class="stat-card sc-blue"><h3>👥 تعداد رکورد</h3><span class="stat-num" id="sTotal">0</span></div>
+        <div class="stat-card sc-green"><h3>💰 مجموع</h3><span class="stat-num" id="sSum">0</span></div>
+        <div class="stat-card sc-orange"><h3>📈 میانگین</h3><span class="stat-num" id="sAvg">0</span></div>
+        <div class="stat-card sc-purple"><h3>📉 کمترین</h3><span class="stat-num" id="sMin">0</span></div>
+        <div class="stat-card sc-red"><h3>📊 بیشترین</h3><span class="stat-num" id="sMax">0</span></div>
     </div>
     <div class="charts-row">
-        <div class="chart-card full-width">
-            <h3>📉 روند زمانی</h3>
-            <canvas id="lineChart"></canvas>
-        </div>
+        <div class="chart-card"><h3>📊 دایره‌ای</h3><canvas id="pieC"></canvas></div>
+        <div class="chart-card"><h3>📈 میله‌ای</h3><canvas id="barC"></canvas></div>
     </div>
-
+    <div class="charts-row"><div class="chart-card full"><h3>📉 روند زمانی</h3><canvas id="lineC"></canvas></div></div>
     <div class="table-section">
         <div class="table-header">
             <h3>📋 جدول داده‌ها</h3>
             <div class="table-actions">
-                <input type="text" id="searchInput" placeholder="🔍 جستجو...">
-                <select id="pageSize">
-                    <option value="50">۵۰ سطر</option>
-                    <option value="100" selected>۱۰۰ سطر</option>
-                    <option value="500">۵۰۰ سطر</option>
-                    <option value="all">همه</option>
-                </select>
-                <button id="exportCSV" class="btn-export">📥 CSV</button>
-                <button id="exportJSON" class="btn-export-json">📥 JSON</button>
-                <button id="deleteAll" class="btn-delete-all">🗑️ حذف همه</button>
+                <input type="text" id="inpSearch" placeholder="🔍 جستجو...">
+                <select id="selPage"><option value="50">۵۰</option><option value="100" selected>۱۰۰</option><option value="500">۵۰۰</option><option value="all">همه</option></select>
+                <button class="btn-csv" id="btnCSV">📥 CSV</button>
+                <button class="btn-json" id="btnJSON">📥 JSON</button>
+                <button class="btn-del-all" id="btnDelAll">🗑️ حذف همه</button>
             </div>
         </div>
-        <div class="table-wrapper">
-            <table>
-                <thead id="tableHead"></thead>
-                <tbody id="tableBody"></tbody>
-            </table>
+        <div class="table-wrap">
+            <table><thead id="tHead"></thead><tbody id="tBody"></tbody></table>
         </div>
     </div>
 </section>
 
-<!-- مودال حذف -->
-<div class="modal-overlay" id="deleteModal" style="display:none;">
+<!-- مودال -->
+<div class="modal-overlay" id="modal" style="display:none">
     <div class="modal">
         <h3>⚠️ تأیید حذف</h3>
-        <div class="modal-options">
-            <label><input type="checkbox" id="delData" checked> 📄 داده‌های فعلی</label>
-            <label><input type="checkbox" id="delSettings"> ⚙️ تنظیمات</label>
-            <label><input type="checkbox" id="delAllDatasets"> 📁 تمام دیتاست‌های ذخیره شده</label>
+        <div class="modal-opts">
+            <label><input type="checkbox" id="dData" checked> 📄 داده‌های فعلی</label>
+            <label><input type="checkbox" id="dAll"> 📁 تمام دیتاست‌ها</label>
         </div>
         <div class="modal-actions">
-            <button class="btn-confirm" id="confirmDelete">✅ حذف</button>
-            <button class="btn-cancel" id="cancelDelete">❌ انصراف</button>
+            <button class="btn-ok" id="btnOK">✅ حذف</button>
+            <button class="btn-no" id="btnNo">❌ انصراف</button>
         </div>
     </div>
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="js/app.js"></script>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ===== ابزار =====
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('fa-IR');
+let DB=null,DATA=[],HEADERS=[],FILTERED=[],CHARTS={},FILENAME='';
+
+function toast(msg,type='success'){
+    const t=$('toast');if(!t)return;
+    t.textContent=msg;t.className='toast show '+type;
+    setTimeout(()=>t.className='toast',3000);
+}
+function setStatus(state,text){
+    const d=$('saveDot'),t=$('saveText');
+    if(d)d.className='dot '+state;
+    if(t)t.textContent=text;
+}
+function dl(content,type,name){
+    const b=new Blob([content],{type});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download=name;a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+// ===== IndexedDB =====
+function openDB(){
+    return new Promise((res,rej)=>{
+        const r=indexedDB.open('CA_DB',3);
+        r.onupgradeneeded=e=>{
+            const d=e.target.result;
+            if(!d.objectStoreNames.contains('cur'))d.createObjectStore('cur');
+            if(!d.objectStoreNames.contains('ds')){
+                const s=d.createObjectStore('ds',{keyPath:'id',autoIncrement:true});
+                s.createIndex('ts','ts',{unique:false});
+            }
+        };
+        r.onsuccess=e=>{DB=e.target.result;res(DB)};
+        r.onerror=e=>rej(e);
+    });
+}
+function dbPut(store,data){
+    return new Promise((res,rej)=>{
+        const tx=DB.transaction(store,'readwrite');
+        const os=tx.objectStore(store);
+        if(store==='cur'){const c=os.clear();c.onsuccess=()=>os.add(data)}
+        else os.add(data);
+        tx.oncomplete=()=>{setStatus('saved','✅ ذخیره شد');res()};
+        tx.onerror=e=>{setStatus('error','❌ خطا');rej(e)};
+    });
+}
+function dbGetAll(store){
+    return new Promise((res,rej)=>{
+        const tx=DB.transaction(store,'readonly');
+        const r=tx.objectStore(store).getAll();
+        r.onsuccess=()=>res(r.result);
+        r.onerror=e=>rej(e);
+    });
+}
+function dbDel(store,key){
+    return new Promise((res,rej)=>{
+        const tx=DB.transaction(store,'readwrite');
+        const os=tx.objectStore(store);
+        const r=key?os.delete(key):os.clear();
+        r.onsuccess=()=>res();
+        r.onerror=e=>rej(e);
+    });
+}
+async function autoSave(){
+    if(!DATA.length||!DB)return;
+    setStatus('saving','💾 ذخیره...');
+    try{
+        await dbPut('cur',{
+            fn:FILENAME,
+            hd:HEADERS,
+            rows:DATA,
+            st:{cat:$('selCat').value,val:$('selVal').value,date:$('selDate').value,tx:$('selText').value},
+            ts:Date.now()
+        });
+    }catch(e){console.error(e)}
+}
+
+// ===== خواندن فایل =====
+function parseCSVLine(line,del){
+    const r=[];let c='';let q=false;
+    for(let i=0;i<line.length;i++){
+        const ch=line[i];
+        if(ch==='"')q=!q;
+        else if(ch===del&&!q){r.push(c);c=''}
+        else c+=ch;
+    }
+    r.push(c);return r;
+}
+function parseCSV(text,del){
+    const lines=text.split('\n').filter(l=>l.trim());
+    if(lines.length<2)return[];
+    const hd=parseCSVLine(lines[0],del);
+    return lines.slice(1).map(line=>{
+        const v=parseCSVLine(line,del);const row={};
+        hd.forEach((h,i)=>{row[h.trim()]=(v[i]||'').trim()});
+        return row;
+    });
+}
+function readFile(file){
+    return new Promise((res,rej)=>{
+        const reader=new FileReader();
+        const name=file.name.toLowerCase();
+        reader.onload=e=>{
+            try{
+                let rows=[];
+                if(name.endsWith('.json')){
+                    const j=JSON.parse(new TextDecoder('utf-8').decode(e.target.result));
+                    if(Array.isArray(j))rows=j;
+                    else if(j.data&&Array.isArray(j.data))rows=j.data;
+                    else if(j.rows&&Array.isArray(j.rows))rows=j.rows;
+                    else{const a=Object.values(j).find(v=>Array.isArray(v));if(a)rows=a;else throw new Error('JSON نامفهوم')}
+                }else if(name.endsWith('.xlsx')||name.endsWith('.xls')||name.endsWith('.xlsm')){
+                    const data=new Uint8Array(e.target.result);
+                    const wb=XLSX.read(data,{type:'array',cellDates:true});
+                    for(const sn of wb.SheetNames){
+                        rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:'',raw:false});
+                        if(rows.length>0)break;
+                    }
+                }else{
+                    const text=new TextDecoder('utf-8').decode(e.target.result);
+                    const fl=text.split('\n')[0];
+                    let d=',';
+                    if(fl.split('\t').length>fl.split(',').length)d='\t';
+                    if(fl.split(';').length>fl.split(',').length)d=';';
+                    rows=parseCSV(text,d);
+                }
+                if(!rows.length)throw new Error('فایل خالی');
+                DATA=rows;HEADERS=Object.keys(rows[0]);
+                res(rows);
+            }catch(err){rej(err)}
+        };
+        reader.onerror=()=>rej(new Error('خطا در خواندن'));
+        reader.readAsArrayBuffer(file);
+    });
+}
+
+// ===== تشخیص نوع ستون =====
+function isDate(v){
+    if(!v)return false;const s=String(v).trim();
+    return /^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(s)||/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s)||!isNaN(Date.parse(s));
+}
+function detect(){
+    const r={cat:'',val:'',date:'',tx:''};
+    const sm=DATA.slice(0,50);if(!sm.length)return r;
+    HEADERS.forEach(h=>{
+        const vs=sm.map(x=>x[h]);
+        const nc=vs.filter(v=>v!==''&&v!==null&&v!==undefined&&!isNaN(parseFloat(String(v).replace(/,/g,'')))).length;
+        const dc=vs.filter(v=>isDate(v)).length;
+        const nr=nc/vs.length,dr=dc/vs.length;
+        if(dr>.5&&!r.date)r.date=h;
+        else if(nr>.7&&!r.val)r.val=h;
+        else if(nr<.3&&!r.cat){const u=new Set(vs).size;if(u<vs.length*.7)r.cat=h;else if(!r.tx)r.tx=h}
+    });
+    return r;
+}
+
+// ===== پر کردن لیست‌ها =====
+function fillSelects(){
+    const empty='<option value="">— انتخاب —</option>';
+    const d=detect();
+    [['selCat','cat'],['selVal','val'],['selDate','date'],['selText','tx']].forEach(([id,key])=>{
+        $(id).innerHTML=empty+HEADERS.map(h=>`<option value="${h}"${h===d[key]?' selected':''}>${h}</option>`).join('');
+    });
+}
+
+// ===== نمایش اطلاعات فایل =====
+function showInfo(){
+    $('fName').textContent=FILENAME;
+    $('fRows').textContent=fmt(DATA.length);
+    $('fCols').textContent=fmt(HEADERS.length);
+    $('fileInfo').style.display='flex';
+    $('dropZone').style.display='none';
+}
+
+// ===== نمودارها =====
+function renderCharts(cat,dateCol){
+    const cl=['#4a90d9','#27ae60','#f39c12','#e74c3c','#8e44ad','#1abc9c','#e67e22','#34495e','#d35400','#c0392b','#2980b9','#2ecc71','#9b59b6','#16a085','#f1c40f'];
+    if(cat){
+        const m={};FILTERED.forEach(d=>{m[d.category]=(m[d.category]||0)+d.value});
+        const lb=Object.keys(m),vl=Object.values(m),co=lb.map((_,i)=>cl[i%cl.length]);
+        if(CHARTS.pie)CHARTS.pie.destroy();
+        CHARTS.pie=new Chart($('pieC'),{type:'pie',data:{labels:lb,datasets:[{data:vl,backgroundColor:co,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>{const t=vl.reduce((a,b)=>a+b,0);return `${c.label}: ${fmt(c.raw)} (${(c.raw/t*100).toFixed(1)}%)`}}}}}});
+        if(CHARTS.bar)CHARTS.bar.destroy();
+        CHARTS.bar=new Chart($('barC'),{type:'bar',data:{labels:lb,datasets:[{data:vl,backgroundColor:co.map(c=>c+'cc'),borderColor:co,borderWidth:2,borderRadius:8}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f0f0f0'}},x:{grid:{display:false}}}}});
+    }
+    if(dateCol){
+        const dm={};FILTERED.filter(d=>d.date).forEach(d=>{const k=`${d.date.getFullYear()}-${String(d.date.getMonth()+1).padStart(2,'0')}`;dm[k]=(dm[k]||0)+d.value});
+        const dl=Object.keys(dm).sort(),dv=dl.map(k=>dm[k]);
+        if(dl.length>0){
+            if(CHARTS.line)CHARTS.line.destroy();
+            CHARTS.line=new Chart($('lineC'),{type:'line',data:{labels:dl,datasets:[{data:dv,borderColor:'#667eea',backgroundColor:'rgba(102,126,234,.1)',borderWidth:3,fill:true,tension:.4,pointRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f0f0f0'}},x:{grid:{display:false}}}}});
+        }
+    }
+}
+
+// ===== آمار =====
+function animNum(id,target){
+    const el=$(id);if(!el)return;
+    const dur=700,t0=performance.now();
+    function step(now){const p=Math.min((now-t0)/dur,1);const e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(target*e));if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+}
+function updateStats(){
+    const v=FILTERED.map(d=>d.value);
+    animNum('sTotal',v.length);
+    animNum('sSum',v.reduce((a,b)=>a+b,0));
+    animNum('sAvg',v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0);
+    animNum('sMin',v.length?Math.min(...v):0);
+    animNum('sMax',v.length?Math.max(...v):0);
+}
+
+// ===== جدول =====
+function buildTable(){
+    $('tHead').innerHTML='<tr>'+HEADERS.map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+    renderRows(DATA);
+}
+function renderRows(data){
+    const ps=$('selPage').value;
+    const lim=ps==='all'?data.length:parseInt(ps);
+    const rows=data.slice(0,lim);
+    let html=rows.map(row=>'<tr>'+HEADERS.map(h=>{
+        let v=row[h];
+        if(v!==''&&v!==null&&v!==undefined&&!isNaN(parseFloat(v)))v=fmt(parseFloat(v));
+        return '<td>'+(v??'')+'</td>';
+    }).join('')+'</tr>').join('');
+    if(data.length>lim)html+='<tr><td colspan="'+HEADERS.length+'" style="text-align:center;padding:20px;color:#999">⚠️ '+fmt(data.length-lim)+' ردیف دیگر</td></tr>';
+    $('tBody').innerHTML=html;
+}
+
+// ===== رندر دیتاست‌ها =====
+async function renderDatasets(){
+    try{
+        const ds=await dbGetAll('ds');
+        const sec=$('savedSection'),list=$('savedList');
+        if(!ds||!ds.length){sec.style.display='none';return}
+        sec.style.display='block';
+        ds.sort((a,b)=>b.ts-a.ts);
+        list.innerHTML=ds.map(d=>`
+            <div class="saved-item" onclick="window._loadDS(${d.id})">
+                <div><div class="saved-name">📄 ${d.fn||'بدون نام'}</div>
+                <div class="saved-meta">${fmt(d.rows.length)} ردیف • ${new Date(d.ts).toLocaleDateString('fa-IR')}</div></div>
+                <button class="btn-ds-del" onclick="event.stopPropagation();window._delDS(${d.id})">✕</button>
+            </div>
+        `).join('');
+    }catch(e){console.error(e)}
+}
+
+// ===== رویدادها =====
+function setupEvents(){
+    console.log('🖱️ تنظیم رویدادها...');
+
+    // آپلود
+    $('dropZone').addEventListener('click',()=>$('fileInput').click());
+    $('dropZone').addEventListener('dragover',e=>{e.preventDefault();$('dropZone').style.background='rgba(255,255,255,.3)'});
+    $('dropZone').addEventListener('dragleave',()=>$('dropZone').style.background='');
+    $('dropZone').addEventListener('drop',e=>{e.preventDefault();$('dropZone').style.background='';const f=e.dataTransfer.files[0];if(f)doFile(f)});
+    $('fileInput').addEventListener('change',e=>{if(e.target.files[0])doFile(e.target.files[0])});
+    $('jsonInput').addEventListener('change',e=>{if(e.target.files[0])doFile(e.target.files[0])});
+
+    // دکمه‌های فایل
+    $('btnSave').addEventListener('click',async()=>{
+        if(!DATA.length)return toast('⚠️ داده‌ای نیست','error');
+        await autoSave();
+        try{
+            await dbPut('ds',{fn:FILENAME,hd:HEADERS,rows:DATA,ts:Date.now()});
+            renderDatasets();
+            toast('✅ ذخیره دائمی انجام شد');
+        }catch(e){toast('❌ خطا: '+e.message,'error')}
+    });
+    $('btnDLJSON').addEventListener('click',()=>{
+        if(!DATA.length)return toast('⚠️ داده‌ای نیست','error');
+        dl(JSON.stringify({fileName:FILENAME,count:DATA.length,data:DATA},null,2),'application/json;charset=utf-8','data-'+Date.now()+'.json');
+        toast('✅ JSON دانلود شد');
+    });
+    $('btnLoadJSON').addEventListener('click',()=>$('jsonInput').click());
+
+    // تحلیل ⭐
+    $('btnAnalyze').addEventListener('click',()=>{
+        console.log('🎯 شروع تحلیل');
+        if(!DATA.length){toast('⚠️ ابتدا فایل بارگذاری کنید','error');return}
+        let cat=$('selCat').value,val=$('selVal').value,date=$('selDate').value;
+        if(!val){
+            const d=detect();
+            if(d.val){$('selVal').value=d.val;val=d.val;toast('🔄 ستون خودکار انتخاب شد','info')}
+            else{toast('⚠️ ستون مقدار عددی را انتخاب کنید','error');return}
+        }
+        FILTERED=DATA.map(r=>({
+            category:cat?String(r[cat]||'نامشخص'):'',
+            value:parseFloat(String(r[val]).replace(/,/g,''))||0,
+            date:date?(v=>{if(!v)return null;const d=new Date(v);return isNaN(d.getTime())?null:d})(r[date]):null
+        }));
+        $('dashboard').style.display='block';
+        $('dashboard').scrollIntoView({behavior:'smooth'});
+        updateStats();renderCharts(cat,date);buildTable();
+        toast('✅ تحلیل انجام شد');
+        console.log('✅ تحلیل موفق');
+    });
+
+    // جستجو و صفحه
+    $('inpSearch').addEventListener('input',e=>{
+        const q=e.target.value.toLowerCase().trim();
+        if(!q)return renderRows(DATA);
+        renderRows(DATA.filter(r=>HEADERS.some(h=>String(r[h]||'').toLowerCase().includes(q))));
+    });
+    $('selPage').addEventListener('change',()=>$('inpSearch').dispatchEvent(new Event('input')));
+
+    // خروجی
+    $('btnCSV').addEventListener('click',()=>{
+        if(!DATA.length)return toast('⚠️ داده‌ای نیست','error');
+        let csv='\uFEFF'+HEADERS.join(',')+'\n';
+        DATA.forEach(r=>{csv+=HEADERS.map(h=>{let v=String(r[h]??'');if(v.includes(',')||v.includes('\n')||v.includes('"'))v='"'+v.replace(/"/g,'""')+'"';return v}).join(',')+'\n'});
+        dl(csv,'text/csv;charset=utf-8','report-'+Date.now()+'.csv');
+        toast('✅ CSV دانلود شد');
+    });
+    $('btnJSON').addEventListener('click',()=>{
+        if(!DATA.length)return toast('⚠️ داده‌ای نیست','error');
+        dl(JSON.stringify({count:DATA.length,data:DATA},null,2),'application/json;charset=utf-8','report-'+Date.now()+'.json');
+        toast('✅ JSON دانلود شد');
+    });
+
+    // حذف
+    $('btnClear').addEventListener('click',()=>{
+        $('dData').checked=true;$('dAll').checked=false;
+        $('modal').style.display='flex';
+    });
+    $('btnDelAll').addEventListener('click',()=>{
+        $('dData').checked=true;$('dAll').checked=true;
+        $('modal').style.display='flex';
+    });
+    $('btnNo').addEventListener('click',()=>$('modal').style.display='none');
+    $('btnOK').addEventListener('click',async()=>{
+        try{
+            if($('dData').checked){
+                await dbDel('cur');
+                DATA=[];HEADERS=[];FILTERED=[];FILENAME='';
+                $('fileInfo').style.display='none';
+                $('settingsSection').style.display='none';
+                $('dashboard').style.display='none';
+                $('dropZone').style.display='block';
+                $('fileInput').value='';$('inpSearch').value='';
+                Object.values(CHARTS).forEach(c=>c&&c.destroy());CHARTS={};
+            }
+            if($('dAll').checked){await dbDel('ds');renderDatasets()}
+            if($('dData').checked)setStatus('idle','آماده');
+            $('modal').style.display='none';
+            toast('🗑️ حذف انجام شد','info');
+        }catch(e){toast('❌ خطا: '+e.message,'error')}
+    });
+
+    // دیتاست‌ها
+    window._loadDS=async function(id){
+        try{
+            const tx=DB.transaction('ds','readonly');
+            const r=tx.objectStore('ds').get(id);
+            r.onsuccess=async()=>{
+                const d=r.result;if(!d)return toast('❌ پیدا نشد','error');
+                DATA=d.rows;HEADERS=d.hd;FILENAME=d.fn||'ذخیره شده';
+                await autoSave();showInfo();fillSelects();
+                $('settingsSection').style.display='block';
+                $('dashboard').style.display='none';
+                toast('✅ "'+d.fn+'" بارگذاری شد');
+            };
+        }catch(e){toast('❌ '+e.message,'error')}
+    };
+    window._delDS=async function(id){
+        if(!confirm('حذف شود؟'))return;
+        await dbDel('ds',id);renderDatasets();toast('🗑️ حذف شد','info');
+    };
+
+    // ذخیره قبل از بستن
+    window.addEventListener('beforeunload',()=>{autoSave()});
+
+    console.log('✅ همه رویدادها تنظیم شد');
+}
+
+// ===== پردازش فایل =====
+async function doFile(file){
+    FILENAME=file.name;
+    setStatus('saving','🔄 خواندن فایل...');
+    try{
+        await readFile(file);
+        await autoSave();
+        showInfo();fillSelects();
+        $('settingsSection').style.display='block';
+        toast('✅ '+fmt(DATA.length)+' رکورد بارگذاری شد');
+    }catch(e){
+        console.error(e);
+        setStatus('error','❌ خطا');
+        toast('❌ '+e.message,'error');
+    }
+}
+
+// ===== اجرا =====
+console.log('🚀 اسکریپت بارگذاری شد');
+
+window.addEventListener('DOMContentLoaded',async()=>{
+    console.log('✅ DOM آماده شد');
+
+    // اول: رویدادها رو تنظیم کن (بدون وابستگی به DB)
+    setupEvents();
+    console.log('✅ رویدادها تنظیم شد');
+
+    // بعد: DB و بازیابی
+    setStatus('idle','🔄 بازیابی...');
+    try{
+        await openDB();
+        console.log('✅ DB باز شد');
+
+        const cur=await dbGetAll('cur');
+        if(cur&&cur.length&&cur[0].rows&&cur[0].rows.length){
+            const s=cur[0];
+            DATA=s.rows;HEADERS=s.hd;FILENAME=s.fn||'ذخیره شده';
+            showInfo();fillSelects();
+            $('settingsSection').style.display='block';
+            if(s.st){
+                setTimeout(()=>{
+                    if(s.st.cat)$('selCat').value=s.st.cat;
+                    if(s.st.val)$('selVal').value=s.st.val;
+                    if(s.st.date)$('selDate').value=s.st.date;
+                    if(s.st.tx)$('selText').value=s.st.tx;
+                },100);
+            }
+            setStatus('saved','✅ '+fmt(DATA.length)+' رکورد بازیابی شد');
+            toast('✅ '+fmt(DATA.length)+' رکورد بازیابی شد','info');
+        }else{
+            setStatus('idle','آماده');
+        }
+        renderDatasets();
+    }catch(e){
+        console.error('DB error:',e);
+        setStatus('error','❌ خطا');
+    }
+
+    console.log('🚀 همه چیز آماده ✅');
+});
+</script>
 </body>
 </html>
