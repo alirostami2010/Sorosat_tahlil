@@ -3,283 +3,634 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📊 سامانه هوشمند تحلیل اطلاعات مشتریان</title>
+    <title>📊 داشبورد هوشمند تحلیل جامع مشتریان (BI)</title>
+
+    <!-- فونت وزیرمتن برای زیبایی بصری فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- کتابخانه‌های اکسل و نمودار -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Tahoma,'Segoe UI',sans-serif;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);min-height:100vh;padding-bottom:50px;color:#333}
-header{text-align:center;padding:30px 20px 15px;color:#fff}
-header h1{font-size:1.9rem;margin-bottom:8px}
-header p{opacity:.85;font-size:.95rem}
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --secondary: #7c3aed;
+            --emerald: #10b981;
+            --emerald-light: #ecfdf5;
+            --amber: #f59e0b;
+            --amber-light: #fffbeb;
+            --rose: #ef4444;
+            --rose-light: #fef2f2;
+            --cyan: #06b6d4;
+            --cyan-light: #ecfeff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            --radius: 16px;
+        }
 
-.status-bar{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:6px 18px;border-radius:20px;margin-top:12px;font-size:.85rem;color:#fff}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.dot.idle{background:#f1c40f}.dot.saving{background:#3498db}.dot.saved{background:#2ecc71}.dot.error{background:#e74c3c}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            line-height: 1.6;
+        }
 
-.container{max-width:1200px;margin:0 auto;padding:0 15px}
+        /* هدر مدرن */
+        .hero-header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #6d28d9 100%);
+            color: #fff;
+            padding: 28px 20px 34px;
+            box-shadow: 0 10px 30px rgba(67, 56, 202, 0.2);
+        }
+        .hero-inner {
+            max-width: 1320px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+        .hero-title h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.3px; }
+        .hero-title p { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+            padding: 8px 16px; border-radius: 99px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+        .dot.idle { background: #fbbf24; }
+        .dot.saved { background: #34d399; box-shadow: 0 0 8px #34d399; }
+        .dot.error { background: #f87171; }
 
-/* آرشیو دیتاست‌ها */
-.archive-box{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border-radius:16px;padding:18px;margin:15px auto;color:#fff}
-.archive-box h3{font-size:1rem;margin-bottom:12px}
-.archive-list{display:flex;flex-wrap:wrap;gap:10px}
-.archive-item{background:#fff;color:#333;border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.85rem;transition:.2s}
-.archive-item:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2)}
-.archive-del{background:#ff4757;color:#fff;border:none;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:.75rem}
+        .container { max-width: 1320px; margin: -18px auto 0; padding: 0 16px; }
 
-/* باکس آپلود */
-.upload-box{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:2px dashed rgba(255,255,255,.5);border-radius:18px;padding:35px 20px;text-align:center;color:#fff;cursor:pointer;transition:.3s;margin:15px auto;max-width:750px}
-.upload-box:hover{background:rgba(255,255,255,.25);border-color:#fff}
-.upload-box .icon{font-size:2.8rem;margin-bottom:8px}
-.upload-box h3{margin-bottom:6px;font-size:1.15rem}
-.upload-box p{font-size:.85rem;opacity:.8}
+        /* کارت‌های پایه */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+        }
+        .card-title { font-size: 1.02rem; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+        .card-sub { font-size: 0.8rem; color: var(--text-muted); }
 
-/* نوار ابزار فایل فعال */
-.file-toolbar{background:#fff;border-radius:16px;padding:16px 20px;margin:15px auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 8px 25px rgba(0,0,0,.15)}
-.file-meta{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:.9rem}
-.badge{background:#eef2ff;color:#1e3c72;padding:5px 12px;border-radius:8px;font-weight:bold}
-.toolbar-btns{display:flex;gap:8px;flex-wrap:wrap}
+        /* دکمه‌ها */
+        button {
+            font-family: inherit; border: none; cursor: pointer;
+            padding: 8px 14px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
+            transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+        }
+        button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-emerald { background: var(--emerald); color: #fff; }
+        .btn-purple { background: var(--secondary); color: #fff; }
+        .btn-amber { background: var(--amber); color: #fff; }
+        .btn-rose { background: var(--rose); color: #fff; }
+        .btn-outline { background: #f8fafc; color: var(--text-dark); border: 1px solid var(--border); }
+        .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
 
-button{font-family:inherit;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:bold;transition:.2s}
-button:hover{opacity:.9;transform:translateY(-1px)}
-.btn-green{background:#27ae60;color:#fff}
-.btn-blue{background:#2980b9;color:#fff}
-.btn-purple{background:#8e44ad;color:#fff}
-.btn-orange{background:#e67e22;color:#fff}
-.btn-red{background:#e74c3c;color:#fff}
-.btn-gray{background:#95a5a6;color:#fff}
+        /* باکس آپلود */
+        .upload-zone {
+            background: #fff; border: 2.5px dashed #94a3b8; border-radius: 22px;
+            padding: 55px 25px; text-align: center; cursor: pointer;
+            transition: 0.3s; max-width: 760px; margin: 30px auto;
+            box-shadow: var(--shadow);
+        }
+        .upload-zone:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-3px); }
+        .upload-zone .icon { font-size: 3.4rem; margin-bottom: 12px; }
+        .upload-zone h2 { font-size: 1.25rem; color: var(--text-dark); margin-bottom: 8px; }
+        .upload-zone p { color: var(--text-muted); font-size: 0.88rem; }
+        .format-tags { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+        .format-tags span { background: #f1f5f9; padding: 4px 12px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; color: #475569; }
 
-/* تنظیمات هوشمند */
-.settings-card{background:#fff;border-radius:16px;padding:20px;margin:15px auto;box-shadow:0 8px 25px rgba(0,0,0,.15)}
-.settings-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;padding-bottom:12px;border-bottom:1px solid #eee}
-.header-toggle{display:flex;align-items:center;gap:8px;background:#f8f9fa;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:bold;color:#2c3e50}
-.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.field label{display:block;font-size:.82rem;color:#666;margin-bottom:6px;font-weight:bold}
-.field select{width:100%;padding:9px 10px;border:2px solid #e0e6ed;border-radius:8px;font-family:inherit;font-size:.88rem;background:#fff}
-.field select:focus{outline:none;border-color:#2a5298}
+        /* نوار ابزار فایل و شیت‌ها */
+        .file-toolbar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        .meta-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .meta-badge {
+            background: #f8fafc; border: 1px solid var(--border); padding: 6px 12px;
+            border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+        }
+        .sheet-tabs {
+            display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+            align-items: center;
+        }
+        .sheet-btn {
+            background: #f1f5f9; color: var(--text-muted); padding: 5px 14px; border-radius: 8px; font-size: 0.8rem;
+        }
+        .sheet-btn.active { background: var(--primary); color: #fff; }
 
-/* کارت‌های آماری */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
-.stat-card{background:#fff;border-radius:14px;padding:20px 15px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);border-top:4px solid #2a5298}
-.stat-card.c2{border-color:#27ae60}.stat-card.c3{border-color:#f39c12}.stat-card.c4{border-color:#8e44ad}.stat-card.c5{border-color:#e74c3c}
-.stat-card h4{font-size:.82rem;color:#777;margin-bottom:10px}
-.stat-card .val{font-size:1.55rem;font-weight:bold;color:#2c3e50}
+        /* ناوبری تب‌های تحلیلی */
+        .nav-tabs {
+            display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+            background: #fff; padding: 8px; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--border);
+        }
+        .nav-tab {
+            flex: 1; min-width: 150px; justify-content: center; padding: 11px 16px;
+            background: transparent; color: var(--text-muted); border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+        }
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
 
-/* نمودارها */
-.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;margin-bottom:20px}
-.chart-box{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.chart-box.full{grid-column:1/-1}
-.chart-box h3{font-size:.95rem;color:#444;margin-bottom:15px;text-align:center}
-.canvas-holder{position:relative;height:290px;width:100%}
+        /* نوار فیلتر زنده (Drill-down) */
+        .filter-bar {
+            background: linear-gradient(to left, #eef2ff, #f8fafc);
+            border: 1px solid #c7d2fe; border-radius: 14px; padding: 12px 18px;
+            margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        }
+        .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .chip {
+            background: #fff; border: 1px solid #cbd5e1; color: var(--text-dark);
+            padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; cursor: pointer; font-weight: 600; transition: 0.2s;
+        }
+        .chip:hover { border-color: var(--primary); color: var(--primary); }
+        .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-/* جداول */
-.card-box{background:#fff;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.card-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px}
-.card-header h3{font-size:1.05rem;color:#2c3e50}
-.table-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.table-controls input,.table-controls select{padding:8px 12px;border:2px solid #e0e6ed;border-radius:8px;font-family:inherit;font-size:.85rem}
+        /* شناسنامه بصری ستون‌ها (Data DNA) */
+        .dna-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px;
+        }
+        .dna-card {
+            padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: #f8fafc; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
+        }
+        .dna-card::before {
+            content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 4px;
+        }
+        .dna-metric::before { background: var(--emerald); }
+        .dna-category::before { background: var(--primary); }
+        .dna-date::before { background: var(--cyan); }
+        .dna-entity::before { background: var(--amber); }
+        .dna-id::before { background: #94a3b8; }
+        .dna-type { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+        .dna-metric .dna-type { background: var(--emerald-light); color: #047857; }
+        .dna-category .dna-type { background: var(--primary-light); color: var(--primary); }
+        .dna-date .dna-type { background: var(--cyan-light); color: #0e7490; }
+        .dna-entity .dna-type { background: var(--amber-light); color: #b45309; }
+        .dna-id .dna-type { background: #e2e8f0; color: #475569; }
+        .dna-name { font-weight: 800; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dna-stats { font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; }
 
-.table-scroll{max-height:450px;overflow:auto;border:1px solid #eee;border-radius:10px}
-table{width:100%;border-collapse:collapse}
-thead{position:sticky;top:0;z-index:2}
-th{background:#1e3c72;color:#fff;padding:11px 14px;text-align:right;font-size:.83rem;white-space:nowrap}
-td{padding:10px 14px;border-bottom:1px solid #f1f1f1;font-size:.85rem;white-space:nowrap}
-tr:nth-child(even) td{background:#f9fbfd}
-tr:hover td{background:#eef4ff}
+        /* کارت‌های KPI */
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 18px;
+        }
+        .kpi-card {
+            background: #fff; border-radius: var(--radius); padding: 18px;
+            box-shadow: var(--shadow); border: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
+        .kpi-val { font-size: 1.55rem; font-weight: 900; letter-spacing: -0.5px; }
+        .kpi-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; }
+        .c-indigo { color: var(--primary); }
+        .c-emerald { color: var(--emerald); }
+        .c-amber { color: var(--amber); }
+        .c-purple { color: var(--secondary); }
+        .c-rose { color: var(--rose); }
+        .c-cyan { color: var(--cyan); }
 
-.prog-bar{background:#eee;height:8px;border-radius:4px;width:90px;display:inline-block;vertical-align:middle;margin-right:6px;overflow:hidden}
-.prog-fill{background:#27ae60;height:100%}
-.row-del-btn{background:#ffebee;color:#e74c3c;padding:4px 9px;border-radius:6px;font-size:.78rem}
-.row-del-btn:hover{background:#e74c3c;color:#fff}
+        /* باکس تحلیلگر هوشمند (AI Insights) */
+        .insights-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+        }
+        .insight-box {
+            padding: 15px 16px; border-radius: 14px; border: 1px solid var(--border);
+            display: flex; gap: 12px; align-items: flex-start; background: #fcfdff;
+        }
+        .insight-icon {
+            font-size: 1.45rem; width: 42px; height: 42px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .ins-up .insight-icon { background: var(--emerald-light); }
+        .ins-down .insight-icon { background: var(--rose-light); }
+        .ins-info .insight-icon { background: var(--primary-light); }
+        .ins-warn .insight-icon { background: var(--amber-light); }
+        .insight-body h4 { font-size: 0.88rem; font-weight: 800; margin-bottom: 3px; }
+        .insight-body p { font-size: 0.8rem; color: #475569; line-height: 1.55; }
 
-/* مودال‌ها */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:9999;padding:15px}
-.modal-card{background:#fff;border-radius:16px;padding:25px;max-width:600px;width:100%;max-height:85vh;display:flex;flex-direction:column}
-.modal-card h3{margin-bottom:12px}
-.json-pre{background:#1e1e1e;color:#9cdcfe;padding:15px;border-radius:10px;overflow:auto;font-family:monospace;font-size:.8rem;direction:ltr;text-align:left;flex:1;max-height:350px;margin:10px 0}
-.modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+        /* بخش‌بندی مشتریان (Segmentation) */
+        .seg-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+        }
+        .seg-card {
+            border-radius: 14px; padding: 16px; border: 1px solid var(--border); cursor: pointer; transition: 0.2s;
+        }
+        .seg-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+        .seg-vip { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fde68a; }
+        .seg-mid { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-color: #cbd5e1; }
+        .seg-low { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-color: #fed7aa; }
+        .seg-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
+        .seg-bar-bg { height: 7px; background: rgba(0,0,0,0.08); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+        .seg-bar-fill { height: 100%; border-radius: 99px; }
 
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(80px);background:#2c3e50;color:#fff;padding:12px 24px;border-radius:10px;font-size:.9rem;opacity:0;transition:.3s;z-index:10000;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.ok{background:#27ae60}.toast.err{background:#e74c3c}
+        /* گرید نمودارها */
+        .charts-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px;
+        }
+        .chart-full { grid-column: 1 / -1; }
+        .canvas-box { position: relative; height: 300px; width: 100%; }
 
-@media(max-width:768px){.charts-grid{grid-template-columns:1fr}.file-toolbar{flex-direction:column;align-items:stretch}}
-</style>
+        /* کنترلر تنظیمات سریع */
+        .controls-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end;
+            background: #f8fafc; padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px;
+        }
+        .ctrl-item label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+        .ctrl-item select {
+            width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid #cbd5e1;
+            font-family: inherit; font-size: 0.84rem; background: #fff; font-weight: 600;
+        }
+
+        /* کارت‌های کاوشگر خودکار همه دسته‌ها */
+        .auto-cats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;
+        }
+        .prog-row { margin-bottom: 10px; cursor: pointer; }
+        .prog-row:hover .prog-label { color: var(--primary); font-weight: 700; }
+        .prog-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+        .prog-track { height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+        .prog-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+        /* جداول */
+        .table-wrap { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { position: sticky; top: 0; z-index: 5; }
+        th {
+            background: #1e293b; color: #fff; padding: 11px 14px; text-align: right;
+            font-size: 0.8rem; font-weight: 700; white-space: nowrap; cursor: pointer; user-select: none;
+        }
+        th:hover { background: #334155; }
+        td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; font-size: 0.84rem; white-space: nowrap; }
+        tr:nth-child(even) td { background: #fafcff; }
+        tr:hover td { background: var(--primary-light); }
+
+        .search-input {
+            padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+            font-family: inherit; font-size: 0.85rem; min-width: 250px;
+        }
+        .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.82rem; }
+
+        /* نمایشگر JSON */
+        .json-box {
+            background: #0f172a; color: #86efac; padding: 16px; border-radius: 12px;
+            font-family: monospace; font-size: 0.8rem; direction: ltr; text-align: left;
+            max-height: 320px; overflow: auto; white-space: pre-wrap; margin-top: 12px;
+        }
+
+        /* آرشیو */
+        .archive-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .archive-chip {
+            background: #f8fafc; border: 1px solid var(--border); padding: 7px 12px;
+            border-radius: 10px; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; cursor: pointer;
+        }
+        .archive-chip:hover { border-color: var(--primary); background: var(--primary-light); }
+
+        /* مودال */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center; z-index: 9999;
+        }
+        .modal-box {
+            background: #fff; border-radius: 20px; padding: 28px; max-width: 420px; width: 92%; text-align: center;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: #0f172a; color: #fff; padding: 12px 24px; border-radius: 12px;
+            font-size: 0.86rem; font-weight: 600; opacity: 0; transition: 0.3s; z-index: 10000; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.ok { background: #059669; }
+        .toast.err { background: #dc2626; }
+
+        @media (max-width: 860px) {
+            .charts-grid { grid-template-columns: 1fr; }
+            .auto-cats-grid { grid-template-columns: 1fr; }
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+            .card { box-shadow: none; break-inside: avoid; }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <h1>📊 سامانه هوشمند تحلیل اطلاعات مشتریان</h1>
-    <p>پشتیبانی از هر نوع فرمت اکسل • ذخیره خودکار JSON • بدون پریدن اطلاعات با رفرش</p>
-    <div class="status-bar">
-        <span class="dot idle" id="statusDot"></span>
-        <span id="statusText">آماده دریافت فایل</span>
+<header class="hero-header">
+    <div class="hero-inner">
+        <div class="hero-title">
+            <h1>📊 سیستم هوشمند تحلیل جامع اطلاعات مشتریان (BI)</h1>
+            <p>تشخیص خودکار ساختار هر نوع اکسل • کشف روندها و الگوها • ذخیره‌سازی پایدار JSON</p>
+        </div>
+        <div class="status-pill">
+            <span class="dot idle" id="statusDot"></span>
+            <span id="statusText">آماده دریافت فایل</span>
+        </div>
     </div>
 </header>
 
 <div class="container">
 
-    <!-- آرشیو فایل‌های ذخیره شده -->
-    <div class="archive-box" id="archiveBox" style="display:none">
-        <h3>📁 فایل‌های ذخیره شده در مرورگر (JSON):</h3>
-        <div class="archive-list" id="archiveList"></div>
+    <!-- آرشیو دیتاست‌های ذخیره شده -->
+    <div class="card no-print" id="archiveCard" style="display:none;">
+        <div class="card-header" style="margin-bottom:10px;">
+            <div class="card-title">🗂️ آرشیو فایل‌های ذخیره شده در مرورگر</div>
+            <span class="card-sub">با کلیک روی هر فایل، تحلیل آن بلافاصله باز می‌شود</span>
+        </div>
+        <div class="archive-bar" id="archiveList"></div>
     </div>
 
-    <!-- باکس آپلود -->
-    <div class="upload-box" id="dropZone">
-        <div class="icon">📂</div>
-        <h3>فایل اکسل، CSV یا JSON را اینجا بکشید یا کلیک کنید</h3>
-        <p>حتی اگر اکسل شما عنوان ستون نداشته باشد، هوشمند تشخیص داده می‌شود!</p>
+    <!-- ناحیه آپلود اولیه -->
+    <div class="upload-zone no-print" id="dropZone">
+        <div class="icon">🚀</div>
+        <h2>هر نوع فایل اکسل، CSV یا JSON را اینجا رها کنید یا کلیک کنید</h2>
+        <p>تشخیص خودکار فایل‌های بدون عنوان، چند شیتی، تاریخ‌های شمسی/میلادی، مبالغ مالی و داده‌های متنی</p>
+        <div class="format-tags">
+            <span>.XLSX</span><span>.XLS</span><span>.CSV</span><span>.TSV</span><span>.JSON</span>
+        </div>
         <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm,.csv,.tsv,.txt,.json" hidden>
     </div>
 
-    <!-- نوار ابزار فایل فعال -->
-    <div class="file-toolbar" id="fileToolbar" style="display:none">
-        <div class="file-meta">
-            <span>📄 فایل: <b id="lblFileName">-</b></span>
-            <span class="badge"><span id="lblRowCount">0</span> رکورد</span>
-            <select id="sheetSelect" style="display:none;padding:5px 10px;border-radius:6px;border:1px solid #ccc"></select>
-        </div>
-        <div class="toolbar-btns">
-            <button class="btn-blue" id="btnNewFile">📂 فایل جدید</button>
-            <button class="btn-green" id="btnArchive">💾 افزودن به آرشیو</button>
-            <button class="btn-purple" id="btnShowJSON">{ } مشاهده JSON</button>
-            <button class="btn-orange" id="btnDownloadJSON">📥 دانلود JSON</button>
-            <button class="btn-red" id="btnOpenDelete">🗑️ حذف اطلاعات</button>
-        </div>
-    </div>
+    <!-- پنل اصلی پس از بارگذاری داده -->
+    <div id="appWorkspace" style="display:none;">
 
-    <!-- تنظیمات هوشمند ستون‌ها -->
-    <div class="settings-card" id="settingsCard" style="display:none">
-        <div class="settings-top">
-            <strong>⚙️ تنظیمات ستون‌ها (تغییر دهید تا نمودارها در لحظه بروز شوند)</strong>
-            <label class="header-toggle">
-                <input type="checkbox" id="chkHasHeader">
-                ردیف اول فایل شامل عنوان ستون‌هاست (هدر دارد)
-            </label>
-        </div>
-        <div class="settings-grid">
-            <div class="field">
-                <label>📊 ستون دسته‌بندی (شهر، گروه، محصول...):</label>
-                <select id="selCat"></select>
-            </div>
-            <div class="field">
-                <label>🔢 ستون مقدار عددی (مبلغ، امتیاز، خرید...):</label>
-                <select id="selVal"></select>
-            </div>
-            <div class="field">
-                <label>👤 ستون نام مشتری / شرح:</label>
-                <select id="selName"></select>
-            </div>
-            <div class="field">
-                <label>📅 ستون تاریخ (اختیاری - برای روند زمانی):</label>
-                <select id="selDate"></select>
-            </div>
-        </div>
-    </div>
-
-    <!-- داشبورد گزارش و تحلیل -->
-    <div id="dashboard" style="display:none">
-
-        <!-- کارت‌های آمار کلی -->
-        <div class="stats-grid">
-            <div class="stat-card"><h4>👥 تعداد کل رکوردها</h4><div class="val" id="stCount">0</div></div>
-            <div class="stat-card c2"><h4>💰 مجموع کل</h4><div class="val" id="stSum">0</div></div>
-            <div class="stat-card c3"><h4>📈 میانگین</h4><div class="val" id="stAvg">0</div></div>
-            <div class="stat-card c4"><h4>⬆️ بیشترین مقدار</h4><div class="val" id="stMax">0</div></div>
-            <div class="stat-card c5"><h4>⬇️ کمترین مقدار</h4><div class="val" id="stMin">0</div></div>
-        </div>
-
-        <!-- نمودارها -->
-        <div class="charts-grid">
-            <div class="chart-box">
-                <h3 id="pieTitle">📊 سهم هر دسته‌بندی (دایره‌ای)</h3>
-                <div class="canvas-holder"><canvas id="pieCanvas"></canvas></div>
-            </div>
-            <div class="chart-box">
-                <h3 id="barTitle">📈 مقایسه مجموع هر دسته‌بندی (میله‌ای)</h3>
-                <div class="canvas-holder"><canvas id="barCanvas"></canvas></div>
-            </div>
-            <div class="chart-box full">
-                <h3 id="extraTitle">🏆 برترین مشتریان / رکوردها</h3>
-                <div class="canvas-holder"><canvas id="extraCanvas"></canvas></div>
-            </div>
-        </div>
-
-        <!-- جدول خلاصه تحلیلی دسته‌بندی‌ها -->
-        <div class="card-box" id="summaryCard">
-            <div class="card-header">
-                <h3>📑 گزارش تحلیلی گروه‌ها و دسته‌بندی‌ها</h3>
-            </div>
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>نام دسته / گروه</th>
-                            <th>تعداد مشتری</th>
-                            <th>مجموع مقدار</th>
-                            <th>میانگین</th>
-                            <th>درصد سهم</th>
-                        </tr>
-                    </thead>
-                    <tbody id="summaryBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- جدول کامل اطلاعات مشتریان -->
-        <div class="card-box">
-            <div class="card-header">
-                <h3>📋 جدول کامل اطلاعات (قابل جستجو و حذف تکی)</h3>
-                <div class="table-controls">
-                    <input type="text" id="inpSearch" placeholder="🔍 جستجو در تمام ستون‌ها...">
-                    <select id="selPageSize">
-                        <option value="50">نمایش ۵۰ سطر</option>
-                        <option value="100" selected>نمایش ۱۰۰ سطر</option>
-                        <option value="500">نمایش ۵۰۰ سطر</option>
-                        <option value="all">نمایش همه</option>
-                    </select>
-                    <button class="btn-green" id="btnExportCSV">📥 خروجی اکسل (CSV)</button>
+        <!-- نوار مدیریت فایل و شیت‌ها -->
+        <div class="card no-print">
+            <div class="file-toolbar">
+                <div class="meta-badges">
+                    <span class="meta-badge">📄 <b id="lblFileName">-</b></span>
+                    <span class="meta-badge">👥 رکوردها: <b id="lblTotalRows">0</b></span>
+                    <span class="meta-badge">🧬 ستون‌ها: <b id="lblTotalCols">0</b></span>
+                    <span class="meta-badge" id="lblHealthBadge">🩺 سلامت داده: ۱۰۰٪</span>
+                </div>
+                <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                    <button class="btn-primary" id="btnUploadNew">📂 فایل جدید</button>
+                    <button class="btn-emerald" id="btnSaveArchive">📌 ذخیره در آرشیو</button>
+                    <button class="btn-purple" id="btnShowJSON">{ } داده JSON</button>
+                    <button class="btn-outline" onclick="window.print()">🖨️ چاپ گزارش</button>
+                    <button class="btn-rose" id="btnOpenDelete">🗑️ حذف اطلاعات</button>
                 </div>
             </div>
-            <div class="table-scroll">
-                <table>
-                    <thead id="mainHead"></thead>
-                    <tbody id="mainBody"></tbody>
-                </table>
+
+            <!-- انتخابگر شیت‌های اکسل (اگر بیش از ۱ شیت باشد) -->
+            <div class="sheet-tabs" id="sheetTabs" style="display:none;"></div>
+
+            <!-- پنل نمایش زنده JSON -->
+            <div id="jsonDrawer" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:0.85rem;">📦 ساختار JSON ذخیره‌شده در حافظه مرورگر:</strong>
+                    <button class="btn-amber" id="btnDownloadJSONTop">📥 دانلود فایل JSON</button>
+                </div>
+                <pre class="json-box" id="jsonViewerPre"></pre>
+            </div>
+        </div>
+
+        <!-- کنترلر تنظیمات هوشمند ستون‌ها -->
+        <div class="controls-row no-print">
+            <div class="ctrl-item">
+                <label>🔢 معیار سنجش و تحلیل عددی:</label>
+                <select id="selMetric"></select>
+            </div>
+            <div class="ctrl-item">
+                <label>🏷️ دسته‌بندی اصلی (گروه‌بندی):</label>
+                <select id="selCategory"></select>
+            </div>
+            <div class="ctrl-item">
+                <label>👤 نام مشتری / عنوان رکورد:</label>
+                <select id="selEntity"></select>
+            </div>
+            <div class="ctrl-item">
+                <label>📅 ستون زمان / روند:</label>
+                <select id="selDate"></select>
+            </div>
+            <div class="ctrl-item">
+                <label style="cursor:pointer; display:flex; align-items:center; gap:6px; background:#fff; padding:9px 12px; border-radius:9px; border:1px solid #cbd5e1; color:var(--text-dark); margin:0;">
+                    <input type="checkbox" id="chkHeader"> ردیف اول عنوان ستون است
+                </label>
+            </div>
+        </div>
+
+        <!-- نوار فیلتر زنده (Drill-down روی دسته‌ها یا طبقات مشتری) -->
+        <div class="filter-bar no-print" id="liveFilterBar" style="display:none;">
+            <div class="filter-chips" id="filterChipsContainer"></div>
+            <button class="btn-outline" id="btnResetFilter" style="font-size:0.76rem; padding:5px 12px;">🔄 نمایش همه داده‌ها</button>
+        </div>
+
+        <!-- تب‌های دسته‌بندی بصری گزارش‌ها -->
+        <div class="nav-tabs no-print">
+            <button class="nav-tab active" data-tab="tabOverview">🧠 خلاصه هوشمند، روندها و نمودارها</button>
+            <button class="nav-tab" data-tab="tabDeep">🧩 کالبدشکافی همه ستون‌ها و جدول تقاطعی</button>
+            <button class="nav-tab" data-tab="tabData">📋 جدول مشتریان، جستجو و حذف تکی</button>
+        </div>
+
+        <!-- ==================== تب ۱: نمای کلی و هوش تحلیلی ==================== -->
+        <div id="tabOverview" class="tab-pane">
+
+            <!-- شناسنامه بصری ستون‌ها (Data DNA) -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🧬 شناسنامه بصری داده‌های اکسل (تشخیص خودکار ماهیت ستون‌ها)</div>
+                    <span class="card-sub">سیستم به صورت خودکار نوع اطلاعات هر ستون را شناسایی کرده است</span>
+                </div>
+                <div class="dna-grid" id="dnaContainer"></div>
+            </div>
+
+            <!-- شاخص‌های کلیدی عملکرد (KPIs) -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">👥 تعداد رکورد فعال</div>
+                    <div class="kpi-val c-indigo" id="kpiCount">0</div>
+                    <div class="kpi-sub" id="kpiCountSub">از کل داده‌ها</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label" id="kpiSumTitle">💰 مجموع کل</div>
+                    <div class="kpi-val c-emerald" id="kpiSum">0</div>
+                    <div class="kpi-sub" id="kpiSumSub">جمع کل معیار انتخابی</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">⚖️ میانگین و میانه</div>
+                    <div class="kpi-val c-amber" id="kpiAvg">0</div>
+                    <div class="kpi-sub" id="kpiMedianSub">میانه: ۰</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">🏆 بیشترین / کمترین</div>
+                    <div class="kpi-val c-purple" id="kpiMax">0</div>
+                    <div class="kpi-sub" id="kpiMinSub">کمترین: ۰</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">📈 جهت و شیب روند</div>
+                    <div class="kpi-val c-cyan" id="kpiTrend">-</div>
+                    <div class="kpi-sub" id="kpiTrendSub">تحلیل رگرسیون خطی</div>
+                </div>
+            </div>
+
+            <!-- یافته‌های تحلیلگر هوشمند -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">💡 یافته‌های کلیدی و تحلیل خودکار داده‌ها</div>
+                    <span class="card-sub">استخراج الگوها، روندها، تمرکز پارتو و نقاط غیرعادی</span>
+                </div>
+                <div class="insights-grid" id="insightsContainer"></div>
+            </div>
+
+            <!-- بخش‌بندی مشتریان (Segmentation) -->
+            <div class="card" id="segmentationCard">
+                <div class="card-header">
+                    <div class="card-title">👑 بخش‌بندی هوشمند سطح مشتریان (Customer Segmentation)</div>
+                    <span class="card-sub">برای فیلتر کردن گزارش روی هر طبقه کلیک کنید</span>
+                </div>
+                <div class="seg-grid" id="segmentationContainer"></div>
+            </div>
+
+            <!-- نمودارهای اصلی -->
+            <div class="charts-grid">
+                <!-- نمودار روند و خط رگرسیون -->
+                <div class="card chart-full">
+                    <div class="card-header">
+                        <div class="card-title" id="trendChartTitle">📈 نمودار روند داده‌ها + خط تشخیص روند (Trendline)</div>
+                        <span class="card-sub">خط نقطه‌چین قرمز جهت کلی صعودی یا نزولی بودن را نشان می‌دهد</span>
+                    </div>
+                    <div class="canvas-box"><canvas id="chartTrend"></canvas></div>
+                </div>
+
+                <!-- نمودار سهم دسته‌ها -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title" id="pieChartTitle">🍩 توزیع و سهم هر دسته</div>
+                    </div>
+                    <div class="canvas-box"><canvas id="chartPie"></canvas></div>
+                </div>
+
+                <!-- نمودار مقایسه دسته‌ها -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title" id="barChartTitle">📊 مقایسه عملکرد دسته‌بندی‌ها</div>
+                    </div>
+                    <div class="canvas-box"><canvas id="chartBar"></canvas></div>
+                </div>
+
+                <!-- رتبه‌بندی برترین مشتریان -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🏅 ۱۰ رکورد / مشتری برتر (Top Performers)</div>
+                    </div>
+                    <div class="canvas-box"><canvas id="chartTop"></canvas></div>
+                </div>
+
+                <!-- هیستوگرام توزیع بازه‌ها -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📉 توزیع فراوانی بازه‌های مقادیر (Histogram)</div>
+                        <span class="card-sub">چند مشتری در هر بازه عددی قرار دارند؟</span>
+                    </div>
+                    <div class="canvas-box"><canvas id="chartHist"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== تب ۲: کالبدشکافی همه ستون‌ها ==================== -->
+        <div id="tabDeep" class="tab-pane" style="display:none;">
+
+            <!-- مقایسه آماری تمام ستون‌های عددی -->
+            <div class="card" id="allMetricsCard">
+                <div class="card-header">
+                    <div class="card-title">🔢 تحلیل آماری تمام ستون‌های عددی موجود در فایل</div>
+                    <span class="card-sub">مجموع، میانگین، میانه، انحراف معیار، کمترین و بیشترین</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام ستون عددی</th>
+                                <th>تعداد معتبر</th>
+                                <th>مجموع کل</th>
+                                <th>میانگین</th>
+                                <th>میانه (Median)</th>
+                                <th>انحراف معیار</th>
+                                <th>کمترین</th>
+                                <th>بیشترین</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allMetricsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- کاوشگر بصری تمام ستون‌های دسته‌بندی -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🧩 کالبدشکافی بصری تمام دسته‌بندی‌های فایل</div>
+                    <span class="card-sub">تمام ستون‌های گروهی/متنی به صورت خودکار دسته‌بندی و درصدگیری شده‌اند</span>
+                </div>
+                <div class="auto-cats-grid" id="autoCatsContainer"></div>
+            </div>
+
+            <!-- جدول تقاطعی حرارتی (Pivot Heatmap) -->
+            <div class="card" id="pivotCard" style="display:none;">
+                <div class="card-header">
+                    <div class="card-title" id="pivotTitle">🔥 ماتریس تقاطعی هوشمند (ارتباط دو دسته‌بندی)</div>
+                    <span class="card-sub">رنگ پررنگ‌تر نشان‌دهنده تمرکز بیشتر مقدار در تلاقی دو ویژگی است</span>
+                </div>
+                <div class="table-wrap" id="pivotContainer"></div>
+            </div>
+        </div>
+
+        <!-- ==================== تب ۳: جدول داده‌ها و مدیریت ==================== -->
+        <div id="tabData" class="tab-pane" style="display:none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 جدول کامل اطلاعات مشتریان (با قابلیت مرتب‌سازی و حذف تکی)</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="text" id="inpSearch" class="search-input" placeholder="🔍 جستجوی فوری در تمام ستون‌ها...">
+                        <button class="btn-emerald" id="btnExportCSV">📥 خروجی اکسل (CSV)</button>
+                        <button class="btn-amber" id="btnExportJSON">📥 خروجی JSON</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead id="dataThead"></thead>
+                        <tbody id="dataTbody"></tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <span id="pageInfo">نمایش رکوردها</span>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn-outline" id="btnPrevPage">قبلی</button>
+                        <button class="btn-outline" id="btnNextPage">بعدی</button>
+                    </div>
+                </div>
             </div>
         </div>
 
     </div>
 </div>
 
-<!-- مودال مشاهده JSON -->
-<div class="modal-bg" id="jsonModal">
-    <div class="modal-card">
-        <h3>{ } ساختار JSON ذخیره شده در برنامه</h3>
-        <p style="font-size:.85rem;color:#666">اطلاعات اکسل شما به این فرمت استاندارد JSON تبدیل و در مرورگر ذخیره شده است:</p>
-        <pre class="json-pre" id="jsonViewer"></pre>
-        <div class="modal-btns">
-            <button class="btn-green" id="btnCopyJSON">📋 کپی JSON</button>
-            <button class="btn-gray" onclick="closeModals()">بستن</button>
-        </div>
-    </div>
-</div>
-
-<!-- مودال تأیید حذف -->
-<div class="modal-bg" id="deleteModal">
-    <div class="modal-card" style="max-width:420px">
-        <h3>⚠️ حذف اطلاعات</h3>
-        <p style="margin:10px 0;font-size:.9rem;color:#555">کدام اطلاعات از حافظه مرورگر پاک شود؟</p>
-        <div style="background:#f8f9fa;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:10px;margin:10px 0">
-            <label style="cursor:pointer"><input type="checkbox" id="chkDelCurrent" checked> 📄 اطلاعات و نمودارهای فایل فعلی</label>
-            <label style="cursor:pointer"><input type="checkbox" id="chkDelArchive"> 📁 تمام فایل‌های آرشیو شده</label>
-        </div>
-        <div class="modal-btns">
-            <button class="btn-red" id="btnConfirmDelete">🗑️ بله، حذف شود</button>
-            <button class="btn-gray" onclick="closeModals()">انصراف</button>
+<!-- مودال حذف -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <div style="font-size:2.5rem; margin-bottom:8px;">⚠️</div>
+        <h3 style="margin-bottom:10px; color:var(--rose);">حذف اطلاعات فعلی</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
+            آیا مطمئن هستید؟ اطلاعات فعلی از صفحه و حافظه مرورگر پاک می‌شود (فایل‌های داخل آرشیو باقی می‌مانند).
+        </p>
+        <div style="display:flex; gap:10px;">
+            <button class="btn-rose" id="btnConfirmDelete" style="flex:1; justify-content:center;">بله، حذف کن</button>
+            <button class="btn-outline" id="btnCancelDelete" style="flex:1; justify-content:center;">انصراف</button>
         </div>
     </div>
 </div>
@@ -287,731 +638,1382 @@ tr:hover td{background:#eef4ff}
 <div class="toast" id="toast"></div>
 
 <script>
-// =====================================================
-//  ابزارهای پایه و تبدیل اعداد فارسی/عربی
-// =====================================================
+// =========================================================================
+//  موتور هوشمند تحلیل جامع اکسل و مدیریت پایدار JSON
+// =========================================================================
 const $ = id => document.getElementById(id);
+const COUNT_MODE = '__COUNT_MODE__';
+const LS_CURRENT_KEY = 'BI_CUSTOMER_CURRENT_V2';
 
-function toEnglishDigits(str) {
+let DB = null;
+let CHARTS = {};
+let TABLE_STATE = { page: 1, pageSize: 100, sortCol: null, sortAsc: true };
+let ACTIVE_FILTER = { type: null, value: null, label: '' }; // فیلتر زنده دسته‌بندی یا طبقه مشتری
+
+let STATE = {
+    fileName: '',
+    sheets: {},          // نگهداری تمام شیت‌ها به صورت آرایه دوبعدی خام
+    activeSheet: '',
+    hasHeader: true,
+    headers: [],
+    rows: [],            // آرایه آبجکت‌های JSON
+    profiles: [],        // شناسنامه تحلیلی هر ستون
+    selected: { metric: '', cat: '', entity: '', date: '' }
+};
+
+// ===== توابع کمکی اعداد و متن فارسی =====
+function toEnDigits(str) {
     if (str === null || str === undefined) return '';
     return String(str)
         .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
         .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 }
 
-function cleanNumber(val) {
-    if (val === null || val === undefined || val === '') return NaN;
-    if (typeof val === 'number') return val;
-    let s = toEnglishDigits(String(val))
-        .replace(/[,٬،\s]/g, '')
-        .replace(/تومان|ریال|تومن|\$|€/g, '');
-    if (s === '' || isNaN(Number(s))) return NaN;
-    return parseFloat(s);
+function parseSmartNumber(val) {
+    if (typeof val === 'number') return isFinite(val) ? val : NaN;
+    if (val === null || val === undefined) return NaN;
+    let s = toEnDigits(String(val)).trim();
+    if (!s) return NaN;
+
+    // فرمت حسابداری منفی مثل (500)
+    let isNeg = false;
+    if (/^\([\d,.\s]+\)$/.test(s)) { isNeg = true; s = s.slice(1, -1); }
+
+    // حذف واحدهای پولی و جداکننده‌ها
+    s = s.replace(/[,٬\s]|تومان|ریال|هزار|میلیون|دلار|\$|€|%/gi, '');
+    if (!s || !/^[-+]?\d*\.?\d+$/.test(s)) return NaN;
+
+    const num = Number(s);
+    return isFinite(num) ? (isNeg ? -num : num) : NaN;
 }
 
-function fmt(num) {
-    if (isNaN(num) || num === null) return '۰';
-    return Math.round(num * 100) / 100 === Math.round(num)
-        ? Math.round(num).toLocaleString('fa-IR')
-        : Number(num.toFixed(1)).toLocaleString('fa-IR');
+function fmt(num, decimals = 0) {
+    if (num === null || num === undefined || isNaN(num)) return '۰';
+    return Number(num).toLocaleString('fa-IR', { maximumFractionDigits: decimals });
 }
 
 function showToast(msg, type = 'ok') {
     const t = $('toast');
     t.textContent = msg;
-    t.className = 'toast show ' + type;
+    t.className = `toast show ${type}`;
     setTimeout(() => t.className = 'toast', 3200);
 }
 
 function setStatus(state, text) {
-    $('statusDot').className = 'dot ' + state;
+    $('statusDot').className = `dot ${state}`;
     $('statusText').textContent = text;
 }
 
-function closeModals() {
-    $('jsonModal').style.display = 'none';
-    $('deleteModal').style.display = 'none';
+// ===== تشخیص هوشمند تاریخ (شمسی و میلادی) و نرمال‌سازی برای مرتب‌سازی دقیق =====
+const PERSIAN_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+function isSmartDate(val) {
+    if (!val) return false;
+    const s = toEnDigits(String(val)).trim();
+    if (/^(13|14|19|20)\d{2}[\/\-\.]\d{1,2}([\/\-\.]\d{1,2})?/.test(s)) return true;
+    if (/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](13|14|19|20)\d{2}/.test(s)) return true;
+    if (PERSIAN_MONTHS.some(m => s.includes(m))) return true;
+    return false;
 }
 
-// =====================================================
-//  متغیرهای وضعیت برنامه
-// =====================================================
-let SHEETS = {};          // { sheetName: 2D_Array }
-let ACTIVE_SHEET = '';    // نام شیت فعال
-let RAW_GRID = [];        // آرایه دو بعدی شیت فعال
-let HAS_HEADER = true;    // آیا ردیف اول عنوان است؟
-let HEADERS = [];         // نام ستون‌ها
-let JSON_DATA = [];       // آرایه آبجکت‌های JSON نهایی
-let FILE_NAME = '';
-let CHARTS = { pie: null, bar: null, extra: null };
-let DB = null;
+function normalizeDateKey(val) {
+    if (!val) return '';
+    const s = toEnDigits(String(val)).trim();
+    // تبدیل 1402/2/5 به 1402/02/05 برای مرتب‌سازی زمانی صحیح
+    const m1 = s.match(/^((?:13|14|19|20)\d{2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{1,2}))?/);
+    if (m1) {
+        const y = m1[1], mo = m1[2].padStart(2, '0'), d = m1[3] ? m1[3].padStart(2, '0') : '';
+        return d ? `${y}/${mo}/${d}` : `${y}/${mo}`;
+    }
+    const m2 = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.]((?:13|14|19|20)\d{2})/);
+    if (m2) {
+        return `${m2[3]}/${m2[2].padStart(2, '0')}/${m2[1].padStart(2, '0')}`;
+    }
+    const pIdx = PERSIAN_MONTHS.findIndex(m => s.includes(m));
+    if (pIdx !== -1) return `${String(pIdx + 1).padStart(2, '0')} - ${PERSIAN_MONTHS[pIdx]}`;
+    return s;
+}
 
-// =====================================================
-//  دیتابیس IndexedDB (کاملاً استاندارد با کلید مشخص)
-// =====================================================
+// ===== تشخیص شماره تلفن، کد ملی و ردیف ترتیبی (جلوگیری از اشتباه با مبلغ!) =====
+function isPhoneOrID(headerName, values) {
+    const h = headerName.toLowerCase();
+    if (/تلفن|موبایل|همراه|کد\s*ملی|کدملی|شماره\s*تماس|کد\s*پستی|شناسه|کد\s*مشتری|ردیف|phone|mobile|id|row|code/.test(h)) {
+        return true;
+    }
+    const nonEmpty = values.map(v => toEnDigits(String(v)).trim()).filter(Boolean);
+    if (!nonEmpty.length) return false;
+
+    // تشخیص شماره موبایل
+    const phoneMatches = nonEmpty.filter(v => /^(09|\+989|989|9)\d{9}$/.test(v.replace(/[\s\-]/g, ''))).length;
+    if (phoneMatches / nonEmpty.length > 0.5) return true;
+
+    // تشخیص ستون ردیف ترتیبی 1, 2, 3, 4... (اگر بیش از ۳ ردیف باشد)
+    if (nonEmpty.length >= 4) {
+        const nums = nonEmpty.map(Number);
+        const isSequential = nums.every((n, i) => i === 0 ? (n === 1 || n === 100 || n === 1000) : n === nums[i - 1] + 1);
+        if (isSequential) return true;
+    }
+    return false;
+}
+
+// ===== ذخیره‌سازی پایدار IndexedDB + LocalStorage =====
 function initDB() {
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
         try {
-            const req = indexedDB.open('CustomerJSONAnalytics_V2', 1);
+            const req = indexedDB.open('SmartCustomerBI_DB', 2);
             req.onupgradeneeded = e => {
                 const db = e.target.result;
-                if (!db.objectStoreNames.contains('state')) {
-                    db.createObjectStore('state', { keyPath: 'id' });
-                }
-                if (!db.objectStoreNames.contains('archive')) {
-                    db.createObjectStore('archive', { keyPath: 'id' });
-                }
+                if (!db.objectStoreNames.contains('state')) db.createObjectStore('state', { keyPath: 'id' });
+                if (!db.objectStoreNames.contains('archives')) db.createObjectStore('archives', { keyPath: 'id', autoIncrement: true });
             };
-            req.onsuccess = e => { DB = e.target.result; resolve(true); };
-            req.onerror = () => resolve(false);
-        } catch {
-            resolve(false);
-        }
+            req.onsuccess = e => { DB = e.target.result; resolve(); };
+            req.onerror = () => resolve();
+        } catch { resolve(); }
     });
 }
 
-function dbSave(storeName, obj) {
-    return new Promise((resolve) => {
-        if (!DB) {
-            // پشتیبان در localStorage اگر مرورگر محدودیت داشت
-            try { localStorage.setItem('backup_' + storeName, JSON.stringify(obj)); } catch {}
-            return resolve(false);
-        }
-        try {
-            const tx = DB.transaction(storeName, 'readwrite');
-            tx.objectStore(storeName).put(obj);
-            tx.oncomplete = () => resolve(true);
-            tx.onerror = () => resolve(false);
-            tx.onabort = () => resolve(false);
-        } catch {
-            resolve(false);
-        }
-    });
-}
-
-function dbGet(storeName, key) {
-    return new Promise((resolve) => {
-        if (!DB) {
-            try {
-                const raw = localStorage.getItem('backup_' + storeName);
-                return resolve(raw ? JSON.parse(raw) : null);
-            } catch { return resolve(null); }
-        }
-        try {
-            const tx = DB.transaction(storeName, 'readonly');
-            const req = key ? tx.objectStore(storeName).get(key) : tx.objectStore(storeName).getAll();
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => resolve(null);
-        } catch {
-            resolve(null);
-        }
-    });
-}
-
-function dbRemove(storeName, key) {
-    return new Promise((resolve) => {
-        try { localStorage.removeItem('backup_' + storeName); } catch {}
-        if (!DB) return resolve(true);
-        try {
-            const tx = DB.transaction(storeName, 'readwrite');
-            const store = tx.objectStore(storeName);
-            if (key) store.delete(key); else store.clear();
-            tx.oncomplete = () => resolve(true);
-            tx.onerror = () => resolve(false);
-        } catch {
-            resolve(false);
-        }
-    });
-}
-
-async function saveActiveState() {
-    if (!RAW_GRID.length) return;
-    setStatus('saving', 'در حال ذخیره JSON...');
-    const payload = {
-        id: 'active_session',
-        fileName: FILE_NAME,
-        sheets: SHEETS,
-        activeSheet: ACTIVE_SHEET,
-        hasHeader: HAS_HEADER,
-        jsonData: JSON_DATA,
-        settings: {
-            cat: $('selCat').value,
-            val: $('selVal').value,
-            name: $('selName').value,
-            date: $('selDate').value
-        },
-        updatedAt: Date.now()
+function persistState() {
+    const snapshot = {
+        id: 'current',
+        fileName: STATE.fileName,
+        sheets: STATE.sheets,
+        activeSheet: STATE.activeSheet,
+        hasHeader: STATE.hasHeader,
+        headers: STATE.headers,
+        rows: STATE.rows,
+        selected: STATE.selected,
+        savedAt: Date.now()
     };
-    await dbSave('state', payload);
-    setStatus('saved', `ذخیره شده در مرورگر (${fmt(JSON_DATA.length)} رکورد JSON)`);
-}
 
-// =====================================================
-//  خواندن هوشمند هر نوع اکسل، CSV یا JSON
-// =====================================================
-async function handleFile(file) {
-    FILE_NAME = file.name;
-    const lower = file.name.toLowerCase();
-    setStatus('saving', 'در حال پردازش فایل...');
+    // ۱. ذخیره در IndexedDB (بدون محدودیت حجم)
+    if (DB) {
+        try {
+            const tx = DB.transaction('state', 'readwrite');
+            tx.objectStore('state').put(snapshot);
+        } catch (e) { console.warn(e); }
+    }
 
+    // ۲. ذخیره پشتیبان در localStorage (اگر حجم مناسب باشد)
     try {
-        const buffer = await file.arrayBuffer();
-        SHEETS = {};
+        const str = JSON.stringify(snapshot);
+        if (str.length < 4 * 1024 * 1024) localStorage.setItem(LS_CURRENT_KEY, str);
+    } catch {}
 
-        if (lower.endsWith('.json')) {
-            const text = new TextDecoder('utf-8').decode(buffer);
-            const parsed = JSON.parse(text);
-            let arr = Array.isArray(parsed) ? parsed : (parsed.data || parsed.jsonData || parsed.rows || Object.values(parsed).find(v => Array.isArray(v)));
-            if (!arr || !arr.length) throw new Error('فایل JSON خالی یا نامعتبر است');
-
-            const cols = Object.keys(arr[0]);
-            const grid = [cols, ...arr.map(item => cols.map(c => item[c] ?? ''))];
-            SHEETS['JSON'] = grid;
-            ACTIVE_SHEET = 'JSON';
-            HAS_HEADER = true;
-
-        } else if (lower.endsWith('.csv') || lower.endsWith('.tsv') || lower.endsWith('.txt')) {
-            const text = new TextDecoder('utf-8').decode(buffer);
-            const wb = XLSX.read(text, { type: 'string', raw: false });
-            extractWorkbookSheets(wb);
-            HAS_HEADER = detectIfFirstRowIsHeader(SHEETS[ACTIVE_SHEET]);
-
-        } else {
-            // تمام فرمت‌های اکسل (.xlsx, .xls, .xlsm)
-            const wb = XLSX.read(new Uint8Array(buffer), { type: 'array', cellDates: true });
-            extractWorkbookSheets(wb);
-            HAS_HEADER = detectIfFirstRowIsHeader(SHEETS[ACTIVE_SHEET]);
-        }
-
-        $('chkHasHeader').checked = HAS_HEADER;
-        setupSheetSelector();
-        loadSheetGrid(ACTIVE_SHEET, true);
-        showToast(`✅ فایل "${FILE_NAME}" با موفقیت تحلیل و ذخیره شد!`);
-
-    } catch (err) {
-        console.error(err);
-        setStatus('error', 'خطا در خواندن فایل');
-        showToast('❌ خطا در خواندن فایل: ' + err.message, 'err');
+    if (STATE.rows.length) {
+        setStatus('saved', `✅ ذخیره خودکار JSON (${fmt(STATE.rows.length)} رکورد)`);
     }
+    refreshJSONDrawer();
 }
 
-function extractWorkbookSheets(wb) {
-    wb.SheetNames.forEach(name => {
-        const raw = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '', raw: false });
-        // حذف سطرهای کاملاً خالی
-        const cleaned = raw.filter(row => Array.isArray(row) && row.some(cell => String(cell).trim() !== ''));
-        if (cleaned.length > 0) {
-            SHEETS[name] = cleaned;
+function restoreState() {
+    return new Promise(resolve => {
+        if (DB) {
+            try {
+                const tx = DB.transaction('state', 'readonly');
+                const req = tx.objectStore('state').get('current');
+                req.onsuccess = () => {
+                    if (req.result && req.result.rows?.length) return resolve(req.result);
+                    resolve(restoreFromLS());
+                };
+                req.onerror = () => resolve(restoreFromLS());
+                return;
+            } catch {}
         }
+        resolve(restoreFromLS());
     });
-    const names = Object.keys(SHEETS);
-    if (!names.length) throw new Error('فایل اکسل هیچ اطلاعاتی ندارد!');
-    ACTIVE_SHEET = names[0];
 }
 
-// تشخیص هوشمند اینکه ردیف اول عنوان است یا داده واقعی (مثل: 300 | علی رستمی | اصفهان)
-function detectIfFirstRowIsHeader(grid) {
-    if (!grid || grid.length < 2) return false;
-    const firstRow = grid[0];
+function restoreFromLS() {
+    try {
+        const raw = localStorage.getItem(LS_CURRENT_KEY);
+        return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+}
 
-    // اگر در ردیف اول عدد خالص باشد (مثلاً 300)، قطعاً ردیف اول داده است نه عنوان ستون!
-    const hasPureNumberInRow0 = firstRow.some(cell => !isNaN(cleanNumber(cell)));
-    if (hasPureNumberInRow0) return false;
-
-    // اگر مقداری از ردیف اول عیناً در ردیف‌های بعدی همان ستون تکرار شده باشد (مثلاً "اصفهان")، پس داده است نه عنوان!
-    const restRows = grid.slice(1, 30);
-    for (let col = 0; col < firstRow.length; col++) {
-        const val0 = String(firstRow[col]).trim();
-        if (!val0) continue;
-        const repeated = restRows.some(r => String(r[col] || '').trim() === val0);
-        if (repeated) return false;
+function wipeSavedState() {
+    try { localStorage.removeItem(LS_CURRENT_KEY); } catch {}
+    if (DB) {
+        try { DB.transaction('state', 'readwrite').objectStore('state').delete('current'); } catch {}
     }
+}
+
+// ===== تشخیص هوشمند سربرگ و ردیف‌های عنوان اضافی بالای اکسل =====
+function cleanSheetMatrix(rawRows) {
+    let cleaned = rawRows.filter(r => Array.isArray(r) && r.some(c => String(c ?? '').trim() !== ''));
+    // حذف ردیف بنر تکی بالای اکسل (مثلاً ردیف اول نوشته شده "گزارش فروش سالانه" در ۱ سلول ولی بقیه جدول ۵ ستون دارد)
+    while (cleaned.length > 2) {
+        const filled0 = cleaned[0].filter(c => String(c ?? '').trim() !== '').length;
+        const filled1 = cleaned[1].filter(c => String(c ?? '').trim() !== '').length;
+        if (filled0 === 1 && filled1 >= 3) cleaned.shift();
+        else break;
+    }
+    return cleaned;
+}
+
+function detectHasHeader(matrix) {
+    if (!matrix || matrix.length < 2) return false;
+    const row0 = matrix[0].map(c => String(c ?? '').trim());
+    const row1 = matrix[1].map(c => String(c ?? '').trim());
+
+    // اگر ردیف اول عدد خالص یا تاریخ دارد (مثل 300 | علی رستمی | اصفهان)، قطعاً داده است نه سربرگ!
+    const r0HasNumOrDate = row0.some(c => c !== '' && (!isNaN(parseSmartNumber(c)) || isSmartDate(c)));
+    if (r0HasNumOrDate) return false;
+
+    // کلمات کلیدی رایج سربرگ
+    const headerKeywords = /نام|فامیل|مشتری|شهر|استان|مبلغ|قیمت|تعداد|جمع|فروش|تاریخ|تلفن|موبایل|وضعیت|محصول|کالا|شرح|ردیف|کد|جنسیت|سن|name|city|price|amount|date|total|status|product/i;
+    if (row0.some(c => headerKeywords.test(c))) return true;
+
+    // اگر ردیف دوم عدد دارد ولی ردیف اول تماماً متن است، ردیف اول سربرگ است
+    const r1HasNum = row1.some(c => c !== '' && !isNaN(parseSmartNumber(c)));
+    if (!r0HasNumOrDate && r1HasNum) return true;
 
     return true;
 }
 
-function setupSheetSelector() {
-    const sel = $('sheetSelect');
-    const names = Object.keys(SHEETS);
-    if (names.length > 1) {
-        sel.style.display = 'inline-block';
-        sel.innerHTML = names.map(n => `<option value="${n}" ${n === ACTIVE_SHEET ? 'selected' : ''}>شیت: ${n}</option>`).join('');
-    } else {
-        sel.style.display = 'none';
-    }
-}
+// ===== پروفایلینگ و کالبدشکافی تمام ستون‌ها (Data DNA) =====
+function profileAllColumns(headers, rows) {
+    const total = rows.length || 1;
+    const rawProfiles = headers.map(h => {
+        const vals = rows.map(r => r[h]);
+        const nonEmpty = vals.filter(v => v !== '' && v !== null && v !== undefined);
+        const fillRate = Math.round((nonEmpty.length / total) * 100);
+        const uniqueSet = new Set(nonEmpty.map(v => String(v).trim()));
+        const uniqueCount = uniqueSet.size;
 
-// تبدیل گرید خام به JSON استاندارد
-function loadSheetGrid(sheetName, autoDetectCols = true, savedSettings = null) {
-    ACTIVE_SHEET = sheetName;
-    RAW_GRID = SHEETS[sheetName] || [];
-    if (!RAW_GRID.length) return;
+        const dateCount = nonEmpty.filter(isSmartDate).length;
+        const numCount = nonEmpty.filter(v => !isNaN(parseSmartNumber(v))).length;
+        const phoneId = isPhoneOrID(h, nonEmpty.slice(0, 80));
 
-    const maxCols = Math.max(...RAW_GRID.map(r => r.length));
+        let type = 'entity'; // پیش‌فرض: متن/نام
+        let typeLabel = '👤 نام / شرح متنی';
 
-    if (HAS_HEADER && RAW_GRID.length > 1) {
-        HEADERS = [];
-        for (let i = 0; i < maxCols; i++) {
-            let h = String(RAW_GRID[0][i] ?? '').trim() || `ستون ${i + 1}`;
-            if (HEADERS.includes(h)) h = `${h} (${i + 1})`;
-            HEADERS.push(h);
+        if (nonEmpty.length > 0 && dateCount / nonEmpty.length >= 0.6) {
+            type = 'date';
+            typeLabel = '📅 تاریخ / زمان';
+        } else if (phoneId && numCount / (nonEmpty.length || 1) >= 0.5) {
+            type = 'id';
+            typeLabel = '📞 شناسه / کد / تماس';
+        } else if (nonEmpty.length > 0 && numCount / nonEmpty.length >= 0.65) {
+            type = 'metric';
+            typeLabel = '💰 عدد / مقدار تحلیلی';
+        } else if (
+            nonEmpty.length > 0 &&
+            (uniqueCount <= Math.min(25, Math.ceil(nonEmpty.length * 0.75)) || (nonEmpty.length <= 10 && uniqueCount < nonEmpty.length))
+        ) {
+            type = 'category';
+            typeLabel = '🏷️ دسته‌بندی / گروه';
         }
-        JSON_DATA = RAW_GRID.slice(1).map((row, idx) => {
-            const obj = { __idx: idx + 1 };
-            HEADERS.forEach((h, c) => obj[h] = row[c] ?? '');
-            return obj;
-        });
-    } else {
-        // بدون هدر: ساخت عنوان ستون خوانا + حفظ ردیف اول در داده‌ها
-        HEADERS = [];
-        for (let i = 0; i < maxCols; i++) {
-            HEADERS.push(`ستون ${i + 1}`);
-        }
-        JSON_DATA = RAW_GRID.map((row, idx) => {
-            const obj = { __idx: idx };
-            HEADERS.forEach((h, c) => obj[h] = row[c] ?? '');
-            return obj;
-        });
-    }
 
-    // نمایش بخش‌های صفحه
-    $('dropZone').style.display = 'none';
-    $('fileToolbar').style.display = 'flex';
-    $('settingsCard').style.display = 'block';
-    $('dashboard').style.display = 'block';
-
-    $('lblFileName').textContent = FILE_NAME;
-    $('lblRowCount').textContent = fmt(JSON_DATA.length);
-
-    populateColumnSelects(autoDetectCols ? null : savedSettings);
-    runAnalysis();
-    saveActiveState();
-}
-
-// =====================================================
-//  تشخیص هوشمند نوع هر ستون (عدد، دسته، نام، تاریخ)
-// =====================================================
-function isLikelyDate(val) {
-    if (!val) return false;
-    const s = toEnglishDigits(String(val).trim());
-    if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return true; // 1403/01/15 یا 2024-05-10
-    if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(s)) return true;
-    return false;
-}
-
-function autoDetectColumns() {
-    let valCol = '__COUNT__', catCol = '', nameCol = '', dateCol = '';
-    const sample = JSON_DATA.slice(0, 100);
-    if (!sample.length) return { valCol, catCol, nameCol, dateCol };
-
-    const textCols = [];
-
-    HEADERS.forEach(h => {
-        const vals = sample.map(r => r[h]).filter(v => String(v).trim() !== '');
-        if (!vals.length) return;
-
-        const dateCount = vals.filter(isLikelyDate).length;
-        const numCount = vals.filter(v => !isNaN(cleanNumber(v)) && !isLikelyDate(v)).length;
-
-        if (dateCount / vals.length >= 0.6 && !dateCol) {
-            dateCol = h;
-        } else if (numCount / vals.length >= 0.6 && valCol === '__COUNT__') {
-            valCol = h;
-        } else {
-            const uniqueCount = new Set(vals.map(v => String(v).trim())).size;
-            textCols.push({ header: h, uniqueRatio: uniqueCount / vals.length, uniqueCount });
-        }
+        return { header: h, type, typeLabel, fillRate, uniqueCount, emptyCount: total - nonEmpty.length };
     });
 
-    // بین ستون‌های متنی: ستونی که تکرار بیشتری دارد (مثل شهر: اصفهان، تهران) می‌شود دسته‌بندی
-    // و ستونی که منحصربه‌فردتر است (مثل نام: علی رستمی) می‌شود نام مشتری!
-    if (textCols.length === 1) {
-        catCol = textCols[0].header;
-        nameCol = textCols[0].header;
-    } else if (textCols.length >= 2) {
-        textCols.sort((a, b) => a.uniqueCount - b.uniqueCount);
-        catCol = textCols[0].header;
-        nameCol = textCols[textCols.length - 1].header;
+    // اگر فقط یک ستون عددی داریم که به عنوان ردیف تشخیص داده شده و هیچ متریک دیگری نیست، اجازه بده تحلیل شود
+    const hasMetric = rawProfiles.some(p => p.type === 'metric');
+    if (!hasMetric) {
+        const fallbackNum = rawProfiles.find(p => p.type === 'id' && !/تلفن|موبایل|phone/i.test(p.header));
+        if (fallbackNum) {
+            fallbackNum.type = 'metric';
+            fallbackNum.typeLabel = '🔢 مقدار عددی';
+        }
     }
 
-    return { valCol, catCol, nameCol, dateCol };
+    return rawProfiles;
 }
 
-function populateColumnSelects(saved = null) {
-    const auto = saved || autoDetectColumns();
+function buildActiveSheetModel(preserveSelections = false) {
+    const matrix = STATE.sheets[STATE.activeSheet] || [];
+    if (!matrix.length) return;
 
-    const makeOptions = (selectedVal, extraFirst = '') => {
-        let html = extraFirst;
-        HEADERS.forEach(h => {
-            const sampleVal = JSON_DATA[0] ? String(JSON_DATA[0][h] || '').slice(0, 18) : '';
-            const label = HAS_HEADER ? h : `${h} (نمونه: ${sampleVal})`;
-            const sel = h === selectedVal ? 'selected' : '';
-            html += `<option value="${h}" ${sel}>${label}</option>`;
+    let headers = [];
+    let bodyRows = [];
+
+    if (STATE.hasHeader && matrix.length > 1) {
+        headers = matrix[0].map((c, i) => String(c ?? '').trim() || `ستون ${i + 1}`);
+        bodyRows = matrix.slice(1);
+    } else {
+        const maxCols = Math.max(...matrix.map(r => r.length));
+        headers = Array.from({ length: maxCols }, (_, i) => {
+            const sample = String(matrix[0]?.[i] ?? '').trim().slice(0, 14);
+            return `ستون ${i + 1}${sample ? ` (${sample})` : ''}`;
         });
-        return html;
+        bodyRows = matrix;
+    }
+
+    // یکتاسازی نام ستون‌ها
+    const counts = {};
+    headers = headers.map(h => {
+        if (counts[h]) { counts[h]++; return `${h} (${counts[h]})`; }
+        counts[h] = 1;
+        return h;
+    });
+
+    const rows = bodyRows.map(r => {
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = r[i] !== undefined && r[i] !== null ? String(r[i]).trim() : ''; });
+        return obj;
+    });
+
+    STATE.headers = headers;
+    STATE.rows = rows;
+    STATE.profiles = profileAllColumns(headers, rows);
+
+    if (!preserveSelections) {
+        const metrics = STATE.profiles.filter(p => p.type === 'metric');
+        const cats = STATE.profiles.filter(p => p.type === 'category');
+        const entities = STATE.profiles.filter(p => p.type === 'entity');
+        const dates = STATE.profiles.filter(p => p.type === 'date');
+
+        // اگر چند ستون عددی هست، ستونی که نامش مبلغ/فروش/جمع است اولویت دارد
+        const preferredMetric = metrics.find(m => /مبلغ|جمع|کل|فروش|قیمت|سود|خالص|total|amount|price|sales/i.test(m.header)) || metrics[0];
+
+        STATE.selected = {
+            metric: preferredMetric ? preferredMetric.header : COUNT_MODE,
+            cat: cats[0]?.header || entities[0]?.header || headers[0] || '',
+            entity: entities[0]?.header || cats[0]?.header || headers[0] || '',
+            date: dates[0]?.header || ''
+        };
+    }
+
+    ACTIVE_FILTER = { type: null, value: null, label: '' };
+    TABLE_STATE.page = 1;
+}
+
+// ===== خواندن هر نوع فایل ورودی =====
+function parseUploadedFile(file) {
+    const name = file.name.toLowerCase();
+    const reader = new FileReader();
+
+    reader.onload = e => {
+        try {
+            const sheetsMap = {};
+
+            if (name.endsWith('.json')) {
+                const txt = new TextDecoder('utf-8').decode(e.target.result);
+                const parsed = JSON.parse(txt);
+                const arr = Array.isArray(parsed) ? parsed : (parsed.customers || parsed.rows || parsed.data || Object.values(parsed).find(Array.isArray) || []);
+                if (!arr.length) throw new Error('فایل JSON فاقد رکورد است');
+                const cols = Object.keys(arr[0]);
+                sheetsMap['JSON_Data'] = [cols, ...arr.map(o => cols.map(c => o[c] ?? ''))];
+
+            } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.xlsm')) {
+                const bytes = new Uint8Array(e.target.result);
+                const wb = XLSX.read(bytes, { type: 'array', cellDates: true });
+                wb.SheetNames.forEach(sn => {
+                    const raw = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
+                    const cleaned = cleanSheetMatrix(raw);
+                    if (cleaned.length > 0) sheetsMap[sn] = cleaned;
+                });
+
+            } else {
+                const txt = new TextDecoder('utf-8').decode(e.target.result);
+                const lines = txt.split(/\r?\n/).filter(l => l.trim() !== '');
+                let sep = ',';
+                if (lines[0]?.split('\t').length > lines[0]?.split(',').length) sep = '\t';
+                else if (lines[0]?.split(';').length > lines[0]?.split(',').length) sep = ';';
+                const raw = lines.map(line => {
+                    const out = []; let cur = '', q = false;
+                    for (const ch of line) {
+                        if (ch === '"') q = !q;
+                        else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; }
+                        else cur += ch;
+                    }
+                    out.push(cur.trim());
+                    return out;
+                });
+                sheetsMap['CSV_Data'] = cleanSheetMatrix(raw);
+            }
+
+            const sheetNames = Object.keys(sheetsMap);
+            if (!sheetNames.length) throw new Error('هیچ داده معتبری در فایل پیدا نشد!');
+
+            STATE.fileName = file.name;
+            STATE.sheets = sheetsMap;
+            STATE.activeSheet = sheetNames[0];
+            STATE.hasHeader = detectHasHeader(sheetsMap[STATE.activeSheet]);
+
+            buildActiveSheetModel(false);
+            renderEverything();
+            persistState();
+            showToast(`✅ فایل "${file.name}" هوشمندانه تحلیل و ذخیره شد!`);
+
+        } catch (err) {
+            console.error(err);
+            setStatus('error', 'خطا در پردازش فایل');
+            showToast('❌ ' + err.message, 'err');
+        }
     };
 
-    $('selCat').innerHTML = makeOptions(auto.cat || auto.catCol, '<option value="">— بدون دسته‌بندی —</option>');
-    $('selVal').innerHTML = makeOptions(
-        auto.val || auto.valCol,
-        `<option value="__COUNT__" ${(auto.val || auto.valCol) === '__COUNT__' ? 'selected' : ''}>🔢 شمارش تعداد رکوردها</option>`
-    );
-    $('selName').innerHTML = makeOptions(auto.name || auto.nameCol, '<option value="">— انتخاب خودکار —</option>');
-    $('selDate').innerHTML = makeOptions(auto.date || auto.dateCol, '<option value="">— ندارد —</option>');
+    reader.readAsArrayBuffer(file);
 }
 
-// =====================================================
-//  موتور تحلیل و رسم نمودارها و جداول
-// =====================================================
-function runAnalysis() {
-    if (!JSON_DATA.length) return;
-
-    const catCol = $('selCat').value;
-    const valCol = $('selVal').value;
-    const nameCol = $('selName').value;
-    const dateCol = $('selDate').value;
-
-    const isCountMode = valCol === '__COUNT__';
-
-    // استخراج مقادیر عددی
-    const items = JSON_DATA.map((row, idx) => {
-        const num = isCountMode ? 1 : (cleanNumber(row[valCol]) || 0);
-        const cat = catCol ? (String(row[catCol] ?? '').trim() || 'نامشخص') : 'کل مشتریان';
-        const name = nameCol ? (String(row[nameCol] ?? '').trim() || `ردیف ${idx + 1}`) : `ردیف ${idx + 1}`;
-        const dateStr = dateCol ? String(row[dateCol] ?? '').trim() : '';
-        return { num, cat, name, dateStr, raw: row };
-    });
-
-    // ۱. محاسبه آمار کلی
-    const nums = items.map(i => i.num);
-    const totalCount = items.length;
+// ===== توابع آماری پیشرفته =====
+function calcStats(nums) {
+    if (!nums.length) return { count: 0, sum: 0, mean: 0, median: 0, min: 0, max: 0, std: 0 };
+    const sorted = [...nums].sort((a, b) => a - b);
+    const count = nums.length;
     const sum = nums.reduce((a, b) => a + b, 0);
-    const avg = totalCount ? sum / totalCount : 0;
-    const max = totalCount ? Math.max(...nums) : 0;
-    const min = totalCount ? Math.min(...nums) : 0;
+    const mean = sum / count;
+    const mid = Math.floor(count / 2);
+    const median = count % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    const variance = nums.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0) / count;
+    return { count, sum, mean, median, min: sorted[0], max: sorted[count - 1], std: Math.sqrt(variance) };
+}
 
-    $('stCount').textContent = fmt(totalCount);
-    $('stSum').textContent = fmt(sum);
-    $('stAvg').textContent = fmt(avg);
-    $('stMax').textContent = fmt(max);
-    $('stMin').textContent = fmt(min);
-
-    // ۲. گروه‌بندی بر اساس دسته‌بندی
-    const groupMap = {};
-    items.forEach(it => {
-        if (!groupMap[it.cat]) groupMap[it.cat] = { count: 0, sum: 0 };
-        groupMap[it.cat].count += 1;
-        groupMap[it.cat].sum += it.num;
-    });
-
-    const sortedGroups = Object.entries(groupMap)
-        .map(([k, v]) => ({ name: k, count: v.count, sum: v.sum, avg: v.sum / v.count }))
-        .sort((a, b) => b.sum - a.sum);
-
-    // ۳. جدول خلاصه تحلیلی دسته‌ها
-    const sumTotalForPct = sum || 1;
-    $('summaryBody').innerHTML = sortedGroups.map((g, i) => {
-        const pct = ((g.sum / sumTotalForPct) * 100).toFixed(1);
-        return `<tr>
-            <td>${fmt(i + 1)}</td>
-            <td><b>${g.name}</b></td>
-            <td>${fmt(g.count)}</td>
-            <td><b>${fmt(g.sum)}</b></td>
-            <td>${fmt(g.avg)}</td>
-            <td>
-                <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-                <span>%${toEnglishDigits(pct)}</span>
-            </td>
-        </tr>`;
-    }).join('');
-
-    // ۴. رسم نمودارها
-    const palette = ['#2a5298','#27ae60','#f39c12','#e74c3c','#8e44ad','#16a085','#d35400','#2980b9','#c0392b','#2c3e50'];
-    const topGroups = sortedGroups.slice(0, 15);
-    const gLabels = topGroups.map(g => g.name);
-    const gValues = topGroups.map(g => g.sum);
-    const gColors = gLabels.map((_, i) => palette[i % palette.length]);
-
-    if (CHARTS.pie) CHARTS.pie.destroy();
-    CHARTS.pie = new Chart($('pieCanvas'), {
-        type: 'doughnut',
-        data: { labels: gLabels, datasets: [{ data: gValues, backgroundColor: gColors, borderWidth: 2 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-    });
-
-    if (CHARTS.bar) CHARTS.bar.destroy();
-    CHARTS.bar = new Chart($('barCanvas'), {
-        type: 'bar',
-        data: { labels: gLabels, datasets: [{ label: isCountMode ? 'تعداد' : valCol, data: gValues, backgroundColor: gColors, borderRadius: 6 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-    });
-
-    // نمودار سوم: اگر ستون تاریخ داریم -> روند زمانی، در غیر این صورت -> برترین مشتریان!
-    if (CHARTS.extra) CHARTS.extra.destroy();
-    if (dateCol) {
-        $('extraTitle').textContent = '📉 روند تغییرات در طول زمان';
-        const dMap = {};
-        items.filter(i => i.dateStr).forEach(i => { dMap[i.dateStr] = (dMap[i.dateStr] || 0) + i.num; });
-        const dLabels = Object.keys(dMap).sort();
-        CHARTS.extra = new Chart($('extraCanvas'), {
-            type: 'line',
-            data: { labels: dLabels, datasets: [{ label: 'مقدار', data: dLabels.map(k => dMap[k]), borderColor: '#2a5298', backgroundColor: 'rgba(42,82,152,0.12)', fill: true, tension: 0.3 }] },
-            options: { responsive: true, maintainAspectRatio: false }
-        });
-    } else {
-        $('extraTitle').textContent = '🏆 مقایسه رکوردها / برترین مشتریان';
-        const topCustomers = [...items].sort((a, b) => b.num - a.num).slice(0, 15);
-        CHARTS.extra = new Chart($('extraCanvas'), {
-            type: 'bar',
-            data: {
-                labels: topCustomers.map(c => `${c.name} (${c.cat})`),
-                datasets: [{ label: isCountMode ? 'تعداد' : valCol, data: topCustomers.map(c => c.num), backgroundColor: '#27ae60', borderRadius: 6 }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-        });
+function calcLinearRegression(yValues) {
+    const n = yValues.length;
+    if (n < 2) return { slope: 0, trendPoints: yValues, pctChange: 0 };
+    let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+    for (let i = 0; i < n; i++) {
+        sumX += i; sumY += yValues[i];
+        sumXY += i * yValues[i]; sumXX += i * i;
     }
+    const denom = (n * sumXX - sumX * sumX) || 1;
+    const slope = (n * sumXY - sumX * sumY) / denom;
+    const intercept = (sumY - slope * sumX) / n;
+    const trendPoints = yValues.map((_, i) => Math.max(0, intercept + slope * i));
 
-    // ۵. جدول کامل اطلاعات
-    renderMainTable();
+    // مقایسه میانگین نیمه دوم نسبت به نیمه اول
+    const half = Math.floor(n / 2);
+    const firstHalfAvg = yValues.slice(0, half).reduce((a, b) => a + b, 0) / (half || 1);
+    const secondHalfAvg = yValues.slice(half).reduce((a, b) => a + b, 0) / ((n - half) || 1);
+    const pctChange = firstHalfAvg !== 0 ? ((secondHalfAvg - firstHalfAvg) / Math.abs(firstHalfAvg)) * 100 : 0;
+
+    return { slope, trendPoints, pctChange };
 }
 
-function renderMainTable() {
-    $('mainHead').innerHTML = `<tr><th>#</th>${HEADERS.map(h => `<th>${h}</th>`).join('')}<th>حذف</th></tr>`;
-    filterAndRenderRows();
+function calcCorrelation(arrX, arrY) {
+    const n = arrX.length;
+    if (n < 3) return 0;
+    const meanX = arrX.reduce((a, b) => a + b, 0) / n;
+    const meanY = arrY.reduce((a, b) => a + b, 0) / n;
+    let num = 0, denX = 0, denY = 0;
+    for (let i = 0; i < n; i++) {
+        const dx = arrX[i] - meanX, dy = arrY[i] - meanY;
+        num += dx * dy; denX += dx * dx; denY += dy * dy;
+    }
+    return (denX && denY) ? num / Math.sqrt(denX * denY) : 0;
 }
 
-function filterAndRenderRows() {
-    const q = $('inpSearch').value.toLowerCase().trim();
-    const limitVal = $('selPageSize').value;
-
-    const filtered = q
-        ? JSON_DATA.filter(row => HEADERS.some(h => String(row[h] ?? '').toLowerCase().includes(q)))
-        : JSON_DATA;
-
-    const limit = limitVal === 'all' ? filtered.length : parseInt(limitVal);
-    const slice = filtered.slice(0, limit);
-
-    $('mainBody').innerHTML = slice.map((row, idx) => {
-        const tds = HEADERS.map(h => {
-            const v = row[h];
-            const num = cleanNumber(v);
-            const disp = (!isNaN(num) && String(v).trim() !== '' && !isLikelyDate(v)) ? fmt(num) : (v ?? '');
-            return `<td>${disp}</td>`;
-        }).join('');
-        return `<tr>
-            <td>${fmt(idx + 1)}</td>
-            ${tds}
-            <td><button class="row-del-btn" onclick="deleteSingleRow(${row.__idx})">🗑️ حذف</button></td>
-        </tr>`;
-    }).join('');
-}
-
-// حذف یک ردیف خاص از جدول و بروزرسانی خودکار JSON و نمودارها
-window.deleteSingleRow = function(gridRowIndex) {
-    RAW_GRID.splice(gridRowIndex, 1);
-    SHEETS[ACTIVE_SHEET] = RAW_GRID;
-
-    if ((HAS_HEADER && RAW_GRID.length <= 1) || (!HAS_HEADER && RAW_GRID.length === 0)) {
-        resetWorkspace();
-        dbRemove('state', 'active_session');
-        showToast('🗑️ آخرین رکورد حذف شد و صفحه پاکسازی شد.');
+// ===== رندر کل داشبورد =====
+function renderEverything() {
+    if (!STATE.rows.length) {
+        $('dropZone').style.display = 'block';
+        $('appWorkspace').style.display = 'none';
+        setStatus('idle', 'آماده دریافت فایل');
         return;
     }
 
-    const currentSettings = {
-        cat: $('selCat').value,
-        val: $('selVal').value,
-        name: $('selName').value,
-        date: $('selDate').value
-    };
-    loadSheetGrid(ACTIVE_SHEET, false, currentSettings);
-    showToast('🗑️ ردیف مورد نظر حذف و نمودارها بروزرسانی شد.');
+    $('dropZone').style.display = 'none';
+    $('appWorkspace').style.display = 'block';
+
+    // متادیتای بالا
+    $('lblFileName').textContent = STATE.fileName;
+    $('lblTotalRows').textContent = fmt(STATE.rows.length);
+    $('lblTotalCols').textContent = fmt(STATE.headers.length);
+    $('chkHeader').checked = STATE.hasHeader;
+
+    const avgHealth = STATE.profiles.length
+        ? Math.round(STATE.profiles.reduce((a, p) => a + p.fillRate, 0) / STATE.profiles.length)
+        : 100;
+    $('lblHealthBadge').textContent = `🩺 تکمیل داده: %${fmt(avgHealth)}`;
+
+    renderSheetTabs();
+    renderSelectControls();
+    renderDataDNA();
+    runSmartAnalytics();
+    renderDeepExplorerTab();
+}
+
+function renderSheetTabs() {
+    const names = Object.keys(STATE.sheets);
+    const box = $('sheetTabs');
+    if (names.length <= 1) { box.style.display = 'none'; return; }
+    box.style.display = 'flex';
+    box.innerHTML = `<span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">📑 شیت‌های اکسل:</span>` +
+        names.map(sn => `<button class="sheet-btn ${sn === STATE.activeSheet ? 'active' : ''}" onclick="switchSheet('${sn.replace(/'/g, "\\'")}')">${sn}</button>`).join('');
+}
+
+window.switchSheet = function(sheetName) {
+    STATE.activeSheet = sheetName;
+    STATE.hasHeader = detectHasHeader(STATE.sheets[sheetName]);
+    buildActiveSheetModel(false);
+    renderEverything();
+    persistState();
+    showToast(`📑 شیت "${sheetName}" فعال و تحلیل شد`);
 };
 
-// =====================================================
-//  آرشیو دیتاست‌ها (ذخیره چند فایل JSON در مرورگر)
-// =====================================================
-async function renderArchiveList() {
-    const list = await dbGet('archive');
-    const box = $('archiveBox');
-    const container = $('archiveList');
+function renderSelectControls() {
+    const metricOpts = `<option value="${COUNT_MODE}" ${STATE.selected.metric === COUNT_MODE ? 'selected' : ''}>📊 تعداد رکوردها (فراوانی مشتریان)</option>` +
+        STATE.headers.map(h => `<option value="${h}" ${STATE.selected.metric === h ? 'selected' : ''}>💰 ${h}</option>`).join('');
+    $('selMetric').innerHTML = metricOpts;
 
-    if (!list || !list.length) {
-        box.style.display = 'none';
-        return;
-    }
+    const makeOpts = (sel, allowEmpty = false) =>
+        (allowEmpty ? '<option value="">— ندارد / خودکار —</option>' : '') +
+        STATE.headers.map(h => `<option value="${h}" ${sel === h ? 'selected' : ''}>${h}</option>`).join('');
 
-    box.style.display = 'block';
-    list.sort((a, b) => b.savedAt - a.savedAt);
-    container.innerHTML = list.map(item => `
-        <div class="archive-item" onclick="loadFromArchive('${item.id}')">
-            <span>📄 <b>${item.fileName}</b> (${fmt(item.rowCount)} رکورد)</span>
-            <button class="archive-del" onclick="event.stopPropagation(); removeArchiveItem('${item.id}')">✕</button>
+    $('selCategory').innerHTML = makeOpts(STATE.selected.cat, true);
+    $('selEntity').innerHTML = makeOpts(STATE.selected.entity, true);
+    $('selDate').innerHTML = makeOpts(STATE.selected.date, true);
+}
+
+function renderDataDNA() {
+    $('dnaContainer').innerHTML = STATE.profiles.map(p => `
+        <div class="dna-card dna-${p.type}">
+            <span class="dna-type">${p.typeLabel}</span>
+            <div class="dna-name" title="${p.header}">${p.header}</div>
+            <div class="dna-stats">
+                <span>یکتا: <b>${fmt(p.uniqueCount)}</b></span>
+                <span>پر بودن: <b>%${fmt(p.fillRate)}</b></span>
+            </div>
         </div>
     `).join('');
 }
 
-window.loadFromArchive = async function(id) {
-    const item = await dbGet('archive', id);
-    if (!item) return;
-    FILE_NAME = item.fileName;
-    SHEETS = item.sheets;
-    ACTIVE_SHEET = item.activeSheet;
-    HAS_HEADER = item.hasHeader;
-    $('chkHasHeader').checked = HAS_HEADER;
-    setupSheetSelector();
-    loadSheetGrid(ACTIVE_SHEET, false, item.settings);
-    showToast(`✅ فایل "${FILE_NAME}" از آرشیو فراخوانی شد.`);
-};
-
-window.removeArchiveItem = async function(id) {
-    await dbRemove('archive', id);
-    renderArchiveList();
-    showToast('🗑️ از آرشیو حذف شد.');
-};
-
-function resetWorkspace() {
-    SHEETS = {}; RAW_GRID = []; JSON_DATA = []; HEADERS = []; FILE_NAME = '';
-    $('fileToolbar').style.display = 'none';
-    $('settingsCard').style.display = 'none';
-    $('dashboard').style.display = 'none';
-    $('dropZone').style.display = 'block';
-    $('fileInput').value = '';
-    setStatus('idle', 'آماده دریافت فایل');
+// ===== هسته اصلی محاسبات، روندها، بخش‌بندی و نمودارها =====
+function getRowMetricValue(row, metricCol) {
+    if (metricCol === COUNT_MODE) return 1;
+    const v = parseSmartNumber(row[metricCol]);
+    return isNaN(v) ? 0 : v;
 }
 
-// =====================================================
-//  رویدادها و راه‌اندازی اولیه
-// =====================================================
-window.addEventListener('DOMContentLoaded', async () => {
+function classifyCustomerTier(val, stats) {
+    if (stats.std === 0) return 'mid';
+    if (val >= stats.mean + 0.35 * stats.std) return 'vip';
+    if (val < stats.mean - 0.35 * stats.std) return 'low';
+    return 'mid';
+}
 
-    // ۱. رویدادهای آپلود
-    $('dropZone').addEventListener('click', () => $('fileInput').click());
-    $('btnNewFile').addEventListener('click', () => $('fileInput').click());
-    $('dropZone').addEventListener('dragover', e => { e.preventDefault(); $('dropZone').style.borderColor = '#2ecc71'; });
-    $('dropZone').addEventListener('dragleave', () => { $('dropZone').style.borderColor = ''; });
-    $('dropZone').addEventListener('drop', e => {
-        e.preventDefault();
-        $('dropZone').style.borderColor = '';
-        if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+function runSmartAnalytics() {
+    const metricCol = $('selMetric').value;
+    const catCol = $('selCategory').value;
+    const entityCol = $('selEntity').value;
+    const dateCol = $('selDate').value;
+    const isCountMode = metricCol === COUNT_MODE;
+    const metricLabel = isCountMode ? 'تعداد مشتریان' : metricCol;
+
+    STATE.selected = { metric: metricCol, cat: catCol, entity: entityCol, date: dateCol };
+
+    // آمار پایه روی کل داده‌ها (برای طبقه‌بندی مشتریان و چیپ‌های فیلتر)
+    const allValues = STATE.rows.map(r => getRowMetricValue(r, metricCol));
+    const globalStats = calcStats(allValues);
+
+    // ساخت نوار فیلتر زنده
+    renderLiveFilterChips(catCol);
+
+    // اعمال فیلتر زنده در صورت انتخاب کاربر
+    const activeRows = STATE.rows.filter(r => {
+        if (!ACTIVE_FILTER.type) return true;
+        if (ACTIVE_FILTER.type === 'cat' && catCol) {
+            return (r[catCol] || 'نامشخص') === ACTIVE_FILTER.value;
+        }
+        if (ACTIVE_FILTER.type === 'tier') {
+            const v = getRowMetricValue(r, metricCol);
+            return classifyCustomerTier(v, globalStats) === ACTIVE_FILTER.value;
+        }
+        return true;
+    });
+
+    const enriched = activeRows.map((r, i) => ({
+        raw: r,
+        val: getRowMetricValue(r, metricCol),
+        cat: catCol ? (r[catCol] || 'نامشخص') : 'کل داده‌ها',
+        name: entityCol ? (r[entityCol] || `ردیف ${i + 1}`) : `ردیف ${i + 1}`,
+        dateRaw: dateCol ? r[dateCol] : '',
+        dateNorm: dateCol ? normalizeDateKey(r[dateCol]) : ''
+    }));
+
+    const vals = enriched.map(e => e.val);
+    const st = calcStats(vals);
+
+    // ۱. بروزرسانی کارت‌های KPI
+    $('kpiCount').textContent = fmt(st.count);
+    $('kpiCountSub').textContent = ACTIVE_FILTER.type ? `فیلتر فعال: ${ACTIVE_FILTER.label}` : `از کل ${fmt(STATE.rows.length)} رکورد فایل`;
+    $('kpiSumTitle').textContent = isCountMode ? '📊 مجموع فراوانی' : `💰 مجموع (${metricCol})`;
+    $('kpiSum').textContent = fmt(st.sum, 1);
+    $('kpiSumSub').textContent = isCountMode ? 'بر اساس شمارش رکوردها' : `انحراف معیار: ${fmt(st.std, 1)}`;
+    $('kpiAvg').textContent = isCountMode ? '۱' : fmt(st.mean, 1);
+    $('kpiMedianSub').textContent = `میانه (وسط داده‌ها): ${fmt(st.median, 1)}`;
+    $('kpiMax').textContent = fmt(st.max, 1);
+    $('kpiMinSub').textContent = `کمترین مقدار: ${fmt(st.min, 1)}`;
+
+    // ۲. آماده‌سازی سری زمانی / ترتیب رکوردها برای کشف روند
+    let trendLabels = [], trendSeries = [];
+    if (dateCol) {
+        const dMap = {};
+        enriched.filter(e => e.dateNorm).forEach(e => {
+            dMap[e.dateNorm] = (dMap[e.dateNorm] || 0) + e.val;
+        });
+        trendLabels = Object.keys(dMap).sort();
+        trendSeries = trendLabels.map(k => dMap[k]);
+    }
+    if (trendLabels.length < 2) {
+        const sampleSlice = enriched.slice(0, 60);
+        trendLabels = sampleSlice.map(e => e.name.slice(0, 18));
+        trendSeries = sampleSlice.map(e => e.val);
+    }
+
+    const reg = calcLinearRegression(trendSeries);
+    if (Math.abs(reg.pctChange) < 4 || isCountMode && !dateCol) {
+        $('kpiTrend').textContent = '⚖️ متعادل';
+        $('kpiTrend').className = 'kpi-val c-amber';
+        $('kpiTrendSub').textContent = 'نوسان یکنواخت در طول داده‌ها';
+    } else if (reg.pctChange > 0) {
+        $('kpiTrend').textContent = `📈 صعودی (+%${fmt(Math.abs(reg.pctChange), 1)})`;
+        $('kpiTrend').className = 'kpi-val c-emerald';
+        $('kpiTrendSub').textContent = 'رشد نیمه دوم نسبت به نیمه اول';
+    } else {
+        $('kpiTrend').textContent = `📉 نزولی (-%${fmt(Math.abs(reg.pctChange), 1)})`;
+        $('kpiTrend').className = 'kpi-val c-rose';
+        $('kpiTrendSub').textContent = 'کاهش نیمه دوم نسبت به نیمه اول';
+    }
+
+    // ۳. گروه‌بندی دسته‌بندی اصلی
+    const catGroups = {};
+    enriched.forEach(e => {
+        if (!catGroups[e.cat]) catGroups[e.cat] = { count: 0, sum: 0 };
+        catGroups[e.cat].count++;
+        catGroups[e.cat].sum += e.val;
+    });
+    const sortedCats = Object.entries(catGroups).sort((a, b) => b[1].sum - a[1].sum);
+
+    // ۴. تولید تحلیل‌های هوشمند نوشتاری (Smart Insights)
+    renderSmartInsights(enriched, st, sortedCats, reg, isCountMode, metricLabel, dateCol);
+
+    // ۵. بخش‌بندی مشتریان (Segmentation)
+    renderCustomerSegmentation(isCountMode, globalStats, metricLabel);
+
+    // ۶. رسم ۵ نمودار تحلیلی
+    renderAllCharts(enriched, sortedCats, trendLabels, trendSeries, reg.trendPoints, st, metricLabel, dateCol);
+
+    // ۷. بروزرسانی جدول کامل
+    renderDataTable();
+}
+
+function renderLiveFilterChips(catCol) {
+    const bar = $('liveFilterBar');
+    if (!catCol) { bar.style.display = 'none'; return; }
+
+    const counts = {};
+    STATE.rows.forEach(r => {
+        const k = r[catCol] || 'نامشخص';
+        counts[k] = (counts[k] || 0) + 1;
+    });
+    const topCats = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    if (topCats.length <= 1 && !ACTIVE_FILTER.type) { bar.style.display = 'none'; return; }
+
+    bar.style.display = 'flex';
+    $('filterChipsContainer').innerHTML =
+        `<span style="font-size:0.8rem; font-weight:800; color:var(--primary);">🎯 فیلتر فوری (${catCol}):</span>` +
+        `<span class="chip ${!ACTIVE_FILTER.type ? 'active' : ''}" onclick="applyQuickFilter(null, null, '')">همه (${fmt(STATE.rows.length)})</span>` +
+        topCats.map(([cName, cnt]) => {
+            const isAct = ACTIVE_FILTER.type === 'cat' && ACTIVE_FILTER.value === cName;
+            return `<span class="chip ${isAct ? 'active' : ''}" onclick="applyQuickFilter('cat', '${cName.replace(/'/g, "\\'")}', '${cName.replace(/'/g, "\\'")}')">${cName} (${fmt(cnt)})</span>`;
+        }).join('');
+}
+
+window.applyQuickFilter = function(type, value, label) {
+    ACTIVE_FILTER = { type, value, label };
+    TABLE_STATE.page = 1;
+    runSmartAnalytics();
+};
+
+// ===== تولید خودکار جملات تحلیلی هوشمند =====
+function renderSmartInsights(enriched, st, sortedCats, reg, isCountMode, metricLabel, dateCol) {
+    const insights = [];
+
+    // ۱. تحلیل قطب برتر دسته‌بندی
+    if (sortedCats.length > 1 && st.sum > 0) {
+        const [topName, topInfo] = sortedCats[0];
+        const share = ((topInfo.sum / st.sum) * 100).toFixed(1);
+        const [lowName, lowInfo] = sortedCats[sortedCats.length - 1];
+        insights.push({
+            cls: 'ins-info', icon: '🏆',
+            title: `قطب اول داده‌ها: «${topName}»`,
+            desc: `دسته «${topName}» با مجموع ${fmt(topInfo.sum, 1)} (${fmt(topInfo.count)} رکورد) به تنهایی %${share} از کل ${metricLabel} را در اختیار دارد. کمترین سهم مربوط به «${lowName}» (${fmt(lowInfo.sum, 1)}) است.`
+        });
+    }
+
+    // ۲. تحلیل روند زمانی یا ترتیبی
+    if (enriched.length >= 3) {
+        if (Math.abs(reg.pctChange) >= 4) {
+            const up = reg.pctChange > 0;
+            insights.push({
+                cls: up ? 'ins-up' : 'ins-down',
+                icon: up ? '📈' : '📉',
+                title: up ? 'تشخیص روند صعودی در داده‌ها' : 'تشخیص روند کاهشی در داده‌ها',
+                desc: `بر اساس خط روند ${dateCol ? `زمانی (${dateCol})` : 'رکوردها'}، میانگین مقادیر در نیمه دوم داده‌ها %${fmt(Math.abs(reg.pctChange), 1)} ${up ? 'افزایش' : 'کاهش'} نسبت به نیمه اول نشان می‌دهد.`
+            });
+        } else {
+            insights.push({
+                cls: 'ins-info', icon: '⚖️',
+                title: 'پایداری و تعادل روند',
+                desc: `مقادیر ${metricLabel} دارای ثبات نسبی حول میانگین ${fmt(st.mean, 1)} هستند و نوسان شدید صعودی یا نزولی در کل بازه دیده نمی‌شود.`
+            });
+        }
+    }
+
+    // ۳. تحلیل تمرکز پارتو (۸۰/۲۰) و برترین مشتری
+    if (!isCountMode && enriched.length >= 4 && st.sum > 0) {
+        const sortedByVal = [...enriched].sort((a, b) => b.val - a.val);
+        const top20Count = Math.max(1, Math.ceil(enriched.length * 0.2));
+        const top20Sum = sortedByVal.slice(0, top20Count).reduce((a, b) => a + b.val, 0);
+        const paretoShare = ((top20Sum / st.sum) * 100).toFixed(1);
+        const bestRec = sortedByVal[0];
+
+        insights.push({
+            cls: 'ins-warn', icon: '👑',
+            title: `تحلیل تمرکز و پارتو (رکورد برتر: ${bestRec.name})`,
+            desc: `${fmt(top20Count)} رکورد برتر (۲۰٪ بالایی) مجموعاً %${paretoShare} از کل ${metricLabel} را تشکیل می‌دهند. بالاترین رکورد متعلق به «${bestRec.name}» با مقدار ${fmt(bestRec.val, 1)} است.`
+        });
+    }
+
+    // ۴. تشخیص نقاط غیرعادی (Outliers)
+    if (!isCountMode && st.std > 0 && enriched.length >= 5) {
+        const threshold = st.mean + 1.8 * st.std;
+        const outliers = enriched.filter(e => e.val > threshold);
+        if (outliers.length > 0) {
+            insights.push({
+                cls: 'ins-up', icon: '⚡',
+                title: `شناسایی ${fmt(outliers.length)} رکورد استثنایی (جهش‌یافته)`,
+                desc: `مشتریانی مثل «${outliers.slice(0, 2).map(o => o.name).join('، ')}» مقداری بسیار بالاتر از میانگین عادی (${fmt(st.mean, 0)}) ثبت کرده‌اند که فرصت ویژه محسوب می‌شوند.`
+            });
+        }
+    }
+
+    // ۵. کشف همبستگی بین دو ستون عددی (اگر فایل بیش از ۱ ستون عددی داشته باشد)
+    const metricCols = STATE.profiles.filter(p => p.type === 'metric');
+    if (metricCols.length >= 2 && STATE.rows.length >= 4) {
+        const c1 = metricCols[0].header, c2 = metricCols[1].header;
+        const pairs = STATE.rows
+            .map(r => [parseSmartNumber(r[c1]), parseSmartNumber(r[c2])])
+            .filter(([a, b]) => !isNaN(a) && !isNaN(b));
+        if (pairs.length >= 4) {
+            const corr = calcCorrelation(pairs.map(p => p[0]), pairs.map(p => p[1]));
+            const absC = Math.abs(corr);
+            const relation = absC > 0.65 ? (corr > 0 ? 'همبستگی مستقیم قوی' : 'همبستگی معکوس قوی')
+                           : absC > 0.3 ? 'رابطه نسبی' : 'مستقل از یکدیگر';
+            insights.push({
+                cls: 'ins-info', icon: '🔗',
+                title: `رابطه «${c1}» و «${c2}»`,
+                desc: `ضریب همبستگی بین این دو ستون ${(corr * 100).toFixed(0)}٪ است که نشان‌دهنده «${relation}» بین این دو شاخص در داده‌های شماست.`
+            });
+        }
+    }
+
+    // ۶. بررسی سلامت و سلول‌های خالی
+    const incompleteCols = STATE.profiles.filter(p => p.emptyCount > 0);
+    if (incompleteCols.length > 0) {
+        insights.push({
+            cls: 'ins-warn', icon: '🩺',
+            title: 'کنترل کیفیت و نواقص فایل',
+            desc: `در ${fmt(incompleteCols.length)} ستون (از جمله «${incompleteCols[0].header}») مقادیر خالی وجود دارد که سیستم به صورت خودکار آن‌ها را مدیریت کرد.`
+        });
+    }
+
+    $('insightsContainer').innerHTML = insights.map(it => `
+        <div class="insight-box ${it.cls}">
+            <div class="insight-icon">${it.icon}</div>
+            <div class="insight-body">
+                <h4>${it.title}</h4>
+                <p>${it.desc}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ===== بخش‌بندی بصری مشتریان (VIP / نقره‌ای / برنزی) =====
+function renderCustomerSegmentation(isCountMode, globalStats, metricLabel) {
+    const card = $('segmentationCard');
+    if (isCountMode || globalStats.std === 0 || STATE.rows.length < 3) {
+        card.style.display = 'none';
+        return;
+    }
+    card.style.display = 'block';
+
+    const metricCol = STATE.selected.metric;
+    const tiers = {
+        vip: { key: 'vip', title: '👑 طبقه ویژه (طلایی / VIP)', color: '#d97706', cls: 'seg-vip', count: 0, sum: 0 },
+        mid: { key: 'mid', title: '⭐ طبقه میان‌رده (نقره‌ای)', color: '#475569', cls: 'seg-mid', count: 0, sum: 0 },
+        low: { key: 'low', title: '🌱 طبقه پایه (برنزی)', color: '#ea580c', cls: 'seg-low', count: 0, sum: 0 }
+    };
+
+    STATE.rows.forEach(r => {
+        const v = getRowMetricValue(r, metricCol);
+        const t = classifyCustomerTier(v, globalStats);
+        tiers[t].count++;
+        tiers[t].sum += v;
+    });
+
+    const total = STATE.rows.length || 1;
+    $('segmentationContainer').innerHTML = Object.values(tiers).map(t => {
+        const pct = Math.round((t.count / total) * 100);
+        const sumShare = globalStats.sum > 0 ? Math.round((t.sum / globalStats.sum) * 100) : 0;
+        const activeBorder = (ACTIVE_FILTER.type === 'tier' && ACTIVE_FILTER.value === t.key) ? 'outline: 3px solid var(--primary);' : '';
+        return `
+            <div class="seg-card ${t.cls}" style="${activeBorder}" onclick="applyQuickFilter('tier', '${t.key}', '${t.title}')">
+                <div class="seg-head">
+                    <span>${t.title}</span>
+                    <span>${fmt(t.count)} مشتری (%${fmt(pct)})</span>
+                </div>
+                <div class="seg-bar-bg">
+                    <div class="seg-bar-fill" style="width:${pct}%; background:${t.color};"></div>
+                </div>
+                <div style="font-size:0.78rem; display:flex; justify-content:space-between; color:#334155;">
+                    <span>مجموع ${metricLabel}: <b>${fmt(t.sum, 0)}</b></span>
+                    <span>سهم مالی: <b>%${fmt(sumShare)}</b></span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// ===== رسم ۵ نمودار تعاملی =====
+function destroyChart(key) {
+    if (CHARTS[key]) { CHARTS[key].destroy(); CHARTS[key] = null; }
+}
+
+function renderAllCharts(enriched, sortedCats, trendLabels, trendSeries, trendLine, st, metricLabel, dateCol) {
+    const palette = ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#64748b'];
+    Chart.defaults.font.family = "'Vazirmatn', 'Segoe UI', Tahoma, sans-serif";
+
+    // ۱. نمودار روند + خط رگرسیون
+    $('trendChartTitle').textContent = dateCol
+        ? `📈 روند زمانی «${metricLabel}» بر اساس (${dateCol}) + خط تشخیص روند`
+        : `📈 نمودار نوسان «${metricLabel}» در بین مشتریان + خط تشخیص روند`;
+
+    destroyChart('trend');
+    CHARTS.trend = new Chart($('chartTrend'), {
+        type: 'line',
+        data: {
+            labels: trendLabels,
+            datasets: [
+                {
+                    label: metricLabel,
+                    data: trendSeries,
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.12)',
+                    borderWidth: 3, fill: true, tension: 0.35, pointRadius: 4, pointHoverRadius: 6
+                },
+                {
+                    label: 'خط روند کلی (Trendline)',
+                    data: trendLine,
+                    borderColor: '#ef4444',
+                    borderWidth: 2, borderDash: [6, 6], pointRadius: 0, fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // ۲. نمودار دونات سهم دسته‌ها (حداکثر ۱۰ دسته برتر + سایر)
+    let pieCats = sortedCats.slice(0, 9);
+    if (sortedCats.length > 9) {
+        const restSum = sortedCats.slice(9).reduce((a, c) => a + c[1].sum, 0);
+        const restCnt = sortedCats.slice(9).reduce((a, c) => a + c[1].count, 0);
+        pieCats.push(['سایر دسته‌ها', { sum: restSum, count: restCnt }]);
+    }
+    const cLabels = pieCats.map(c => c[0]);
+    const cVals = pieCats.map(c => c[1].sum);
+    const cColors = cLabels.map((_, i) => palette[i % palette.length]);
+
+    destroyChart('pie');
+    CHARTS.pie = new Chart($('chartPie'), {
+        type: 'doughnut',
+        data: { labels: cLabels, datasets: [{ data: cVals, backgroundColor: cColors, borderWidth: 2, borderColor: '#fff' }] },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+
+    // ۳. نمودار میله‌ای مقایسه دسته‌ها
+    destroyChart('bar');
+    CHARTS.bar = new Chart($('chartBar'), {
+        type: 'bar',
+        data: {
+            labels: cLabels,
+            datasets: [{ label: metricLabel, data: cVals, backgroundColor: cColors, borderRadius: 8 }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // ۴. نمودار افقی ۱۰ مشتری/رکورد برتر
+    const top10 = [...enriched].sort((a, b) => b.val - a.val).slice(0, 10);
+    destroyChart('top');
+    CHARTS.top = new Chart($('chartTop'), {
+        type: 'bar',
+        data: {
+            labels: top10.map(t => t.name.slice(0, 22)),
+            datasets: [{ label: metricLabel, data: top10.map(t => t.val), backgroundColor: '#10b981', borderRadius: 6 }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true } }
+        }
+    });
+
+    // ۵. هیستوگرام توزیع بازه‌های مقادیر
+    destroyChart('hist');
+    const bucketCount = Math.min(6, Math.max(3, Math.ceil(Math.sqrt(enriched.length))));
+    let hLabels = [], hCounts = [];
+
+    if (st.max === st.min) {
+        hLabels = [`مقدار ${fmt(st.max)}`];
+        hCounts = [enriched.length];
+    } else {
+        const step = (st.max - st.min) / bucketCount;
+        hCounts = Array(bucketCount).fill(0);
+        hLabels = Array.from({ length: bucketCount }, (_, i) => {
+            const from = Math.round(st.min + i * step);
+            const to = Math.round(st.min + (i + 1) * step);
+            return `${fmt(from)} تا ${fmt(to)}`;
+        });
+        enriched.forEach(e => {
+            let idx = Math.floor((e.val - st.min) / step);
+            if (idx >= bucketCount) idx = bucketCount - 1;
+            if (idx < 0) idx = 0;
+            hCounts[idx]++;
+        });
+    }
+
+    CHARTS.hist = new Chart($('chartHist'), {
+        type: 'bar',
+        data: {
+            labels: hLabels,
+            datasets: [{ label: 'تعداد مشتری در این بازه', data: hCounts, backgroundColor: '#8b5cf6', borderRadius: 8 }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+
+// ===== تب ۲: کالبدشکافی خودکار همه ستون‌ها و جدول تقاطعی =====
+function renderDeepExplorerTab() {
+    // ۱. جدول تمام ستون‌های عددی
+    const numCols = STATE.profiles.filter(p => p.type === 'metric');
+    if (!numCols.length) {
+        $('allMetricsCard').style.display = 'none';
+    } else {
+        $('allMetricsCard').style.display = 'block';
+        $('allMetricsBody').innerHTML = numCols.map(p => {
+            const nums = STATE.rows.map(r => parseSmartNumber(r[p.header])).filter(n => !isNaN(n));
+            const s = calcStats(nums);
+            return `<tr>
+                <td><b>💰 ${p.header}</b></td>
+                <td>${fmt(s.count)}</td>
+                <td style="color:var(--emerald); font-weight:800;">${fmt(s.sum, 1)}</td>
+                <td>${fmt(s.mean, 1)}</td>
+                <td>${fmt(s.median, 1)}</td>
+                <td>${fmt(s.std, 1)}</td>
+                <td>${fmt(s.min, 1)}</td>
+                <td>${fmt(s.max, 1)}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    // ۲. کارت‌های بصری برای تک‌تک ستون‌های دسته‌بندی (یا متنی)
+    const catCols = STATE.profiles.filter(p => p.type === 'category');
+    const targetCols = catCols.length ? catCols : STATE.profiles.filter(p => p.type === 'entity').slice(0, 2);
+    const metricCol = STATE.selected.metric;
+    const isCount = metricCol === COUNT_MODE;
+    const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'];
+
+    $('autoCatsContainer').innerHTML = targetCols.map((col, cIdx) => {
+        const map = {};
+        let totalSum = 0;
+        STATE.rows.forEach(r => {
+            const key = r[col.header] || 'نامشخص';
+            const v = getRowMetricValue(r, metricCol);
+            if (!map[key]) map[key] = { count: 0, sum: 0 };
+            map[key].count++;
+            map[key].sum += v;
+            totalSum += v;
+        });
+
+        const entries = Object.entries(map).sort((a, b) => b[1].sum - a[1].sum).slice(0, 8);
+        const color = colors[cIdx % colors.length];
+
+        const barsHtml = entries.map(([k, info]) => {
+            const pct = totalSum > 0 ? ((info.sum / totalSum) * 100).toFixed(1) : '0.0';
+            return `
+                <div class="prog-row" onclick="selectAndFilterCategory('${col.header.replace(/'/g, "\\'")}', '${k.replace(/'/g, "\\'")}')">
+                    <div class="prog-top">
+                        <span class="prog-label">${k} <small style="color:var(--text-muted)">(${fmt(info.count)} مورد)</small></span>
+                        <span><b>${isCount ? '' : fmt(info.sum, 0) + ' | '}</b>%${pct}</span>
+                    </div>
+                    <div class="prog-track">
+                        <div class="prog-fill" style="width:${pct}%; background:${color};"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <div class="card" style="margin-bottom:0;">
+                <div class="card-header">
+                    <div class="card-title">🏷️ توزیع ستون «${col.header}»</div>
+                    <span class="card-sub">${fmt(col.uniqueCount)} مقدار یکتا</span>
+                </div>
+                ${barsHtml}
+            </div>
+        `;
+    }).join('');
+
+    // ۳. جدول تقاطعی حرارتی (Pivot Table) اگر حداقل ۲ ستون دسته‌بندی وجود داشته باشد
+    if (catCols.length >= 2) {
+        $('pivotCard').style.display = 'block';
+        const rowCol = catCols[0].header;
+        const colCol = catCols[1].header;
+        $('pivotTitle').textContent = `🔥 ماتریس تقاطعی «${rowCol}» در برابر «${colCol}»`;
+
+        const rKeysSet = new Set(), cKeysSet = new Set();
+        const matrix = {};
+        let maxCell = 0;
+
+        STATE.rows.forEach(r => {
+            const rk = r[rowCol] || 'نامشخص';
+            const ck = r[colCol] || 'نامشخص';
+            rKeysSet.add(rk); cKeysSet.add(ck);
+            const v = getRowMetricValue(r, metricCol);
+            matrix[rk] = matrix[rk] || {};
+            matrix[rk][ck] = (matrix[rk][ck] || 0) + v;
+            if (matrix[rk][ck] > maxCell) maxCell = matrix[rk][ck];
+        });
+
+        const rKeys = [...rKeysSet].slice(0, 15);
+        const cKeys = [...cKeysSet].slice(0, 10);
+
+        let html = `<table><thead><tr><th>${rowCol} \\ ${colCol}</th>${cKeys.map(c => `<th>${c}</th>`).join('')}<th>جمع کل سطر</th></tr></thead><tbody>`;
+        rKeys.forEach(rk => {
+            let rowTotal = 0;
+            const cells = cKeys.map(ck => {
+                const val = matrix[rk]?.[ck] || 0;
+                rowTotal += val;
+                const alpha = maxCell > 0 ? (val / maxCell) * 0.45 : 0;
+                const bg = val > 0 ? `rgba(79, 70, 229, ${alpha.toFixed(2)})` : 'transparent';
+                return `<td style="background:${bg}; font-weight:${alpha > 0.25 ? '800' : '500'};">${fmt(val, 0)}</td>`;
+            }).join('');
+            html += `<tr><td><b>${rk}</b></td>${cells}<td style="font-weight:800; color:var(--primary);">${fmt(rowTotal, 0)}</td></tr>`;
+        });
+        html += `</tbody></table>`;
+        $('pivotContainer').innerHTML = html;
+    } else {
+        $('pivotCard').style.display = 'none';
+    }
+}
+
+window.selectAndFilterCategory = function(colName, valName) {
+    $('selCategory').value = colName;
+    ACTIVE_FILTER = { type: 'cat', value: valName, label: `${colName}: ${valName}` };
+    switchTab('tabOverview');
+    runSmartAnalytics();
+    showToast(`🎯 گزارش بر اساس «${valName}» فیلتر شد`);
+};
+
+// ===== تب ۳: جدول کامل داده‌ها با جستجو، مرتب‌سازی، صفحه‌بندی و حذف تکی =====
+function renderDataTable() {
+    const q = ($('inpSearch').value || '').trim().toLowerCase();
+
+    $('dataThead').innerHTML = `<tr>
+        <th>#</th>
+        ${STATE.headers.map(h => {
+            const arrow = TABLE_STATE.sortCol === h ? (TABLE_STATE.sortAsc ? ' ▲' : ' ▼') : '';
+            return `<th onclick="sortTableBy('${h.replace(/'/g, "\\'")}')">${h}${arrow}</th>`;
+        }).join('')}
+        <th class="no-print">حذف</th>
+    </tr>`;
+
+    let indexed = STATE.rows.map((row, idx) => ({ row, idx }));
+
+    // اعمال فیلتر زنده و جستجو
+    if (ACTIVE_FILTER.type === 'cat' && STATE.selected.cat) {
+        indexed = indexed.filter(({ row }) => (row[STATE.selected.cat] || 'نامشخص') === ACTIVE_FILTER.value);
+    }
+    if (q) {
+        indexed = indexed.filter(({ row }) => STATE.headers.some(h => String(row[h] ?? '').toLowerCase().includes(q)));
+    }
+
+    // مرتب‌سازی ستون
+    if (TABLE_STATE.sortCol) {
+        const col = TABLE_STATE.sortCol;
+        const dir = TABLE_STATE.sortAsc ? 1 : -1;
+        indexed.sort((a, b) => {
+            const na = parseSmartNumber(a.row[col]), nb = parseSmartNumber(b.row[col]);
+            if (!isNaN(na) && !isNaN(nb)) return (na - nb) * dir;
+            return String(a.row[col] ?? '').localeCompare(String(b.row[col] ?? ''), 'fa') * dir;
+        });
+    }
+
+    const total = indexed.length;
+    const maxPage = Math.max(1, Math.ceil(total / TABLE_STATE.pageSize));
+    if (TABLE_STATE.page > maxPage) TABLE_STATE.page = maxPage;
+
+    const start = (TABLE_STATE.page - 1) * TABLE_STATE.pageSize;
+    const pageItems = indexed.slice(start, start + TABLE_STATE.pageSize);
+
+    $('dataTbody').innerHTML = pageItems.map(({ row, idx }, i) => {
+        const colsHtml = STATE.headers.map(h => {
+            const v = row[h];
+            const prof = STATE.profiles.find(p => p.header === h);
+            if (prof?.type === 'metric' && v !== '' && !isNaN(parseSmartNumber(v))) {
+                return `<td style="font-weight:700;">${fmt(parseSmartNumber(v), 1)}</td>`;
+            }
+            return `<td>${v || '-'}</td>`;
+        }).join('');
+
+        return `<tr>
+            <td>${fmt(start + i + 1)}</td>
+            ${colsHtml}
+            <td class="no-print"><button class="btn-rose" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteCustomerRow(${idx})">🗑️</button></td>
+        </tr>`;
+    }).join('');
+
+    $('pageInfo').textContent = `نمایش ${fmt(total ? start + 1 : 0)} تا ${fmt(Math.min(total, start + TABLE_STATE.pageSize))} از ${fmt(total)} رکورد (صفحه ${fmt(TABLE_STATE.page)} از ${fmt(maxPage)})`;
+    $('btnPrevPage').disabled = TABLE_STATE.page <= 1;
+    $('btnNextPage').disabled = TABLE_STATE.page >= maxPage;
+}
+
+window.sortTableBy = function(col) {
+    if (TABLE_STATE.sortCol === col) TABLE_STATE.sortAsc = !TABLE_STATE.sortAsc;
+    else { TABLE_STATE.sortCol = col; TABLE_STATE.sortAsc = false; }
+    renderDataTable();
+};
+
+window.deleteCustomerRow = function(rowIndex) {
+    STATE.rows.splice(rowIndex, 1);
+    const sheetMat = STATE.sheets[STATE.activeSheet];
+    if (sheetMat) {
+        const mIdx = STATE.hasHeader ? rowIndex + 1 : rowIndex;
+        sheetMat.splice(mIdx, 1);
+    }
+
+    if (!STATE.rows.length) {
+        deleteAllCurrentData();
+        return;
+    }
+
+    STATE.profiles = profileAllColumns(STATE.headers, STATE.rows);
+    $('lblTotalRows').textContent = fmt(STATE.rows.length);
+    renderDataDNA();
+    runSmartAnalytics();
+    renderDeepExplorerTab();
+    persistState();
+    showToast('🗑️ رکورد حذف شد و تمام نمودارها بروزرسانی شدند');
+};
+
+// ===== مدیریت آرشیو در IndexedDB =====
+function loadArchiveList() {
+    if (!DB) return;
+    const tx = DB.transaction('archives', 'readonly');
+    const req = tx.objectStore('archives').getAll();
+    req.onsuccess = () => {
+        const list = req.result || [];
+        if (!list.length) { $('archiveCard').style.display = 'none'; return; }
+        $('archiveCard').style.display = 'block';
+        $('archiveList').innerHTML = list.sort((a, b) => b.savedAt - a.savedAt).map(item => `
+            <div class="archive-chip" onclick="openArchivedDataset(${item.id})">
+                <span>📄 <b>${item.fileName}</b> (${fmt(item.rows.length)} رکورد)</span>
+                <button class="btn-rose" style="padding:2px 7px; font-size:0.72rem;" onclick="event.stopPropagation(); removeArchivedDataset(${item.id})">✕</button>
+            </div>
+        `).join('');
+    };
+}
+
+window.openArchivedDataset = function(id) {
+    if (!DB) return;
+    const req = DB.transaction('archives', 'readonly').objectStore('archives').get(id);
+    req.onsuccess = () => {
+        const d = req.result;
+        if (!d) return;
+        STATE = {
+            fileName: d.fileName,
+            sheets: d.sheets || {},
+            activeSheet: d.activeSheet || '',
+            hasHeader: d.hasHeader ?? true,
+            headers: d.headers,
+            rows: d.rows,
+            profiles: profileAllColumns(d.headers, d.rows),
+            selected: d.selected
+        };
+        ACTIVE_FILTER = { type: null, value: null, label: '' };
+        renderEverything();
+        persistState();
+        showToast(`📂 فایل آرشیوی "${d.fileName}" بازخوانی شد`);
+    };
+};
+
+window.removeArchivedDataset = function(id) {
+    if (!DB) return;
+    const tx = DB.transaction('archives', 'readwrite');
+    tx.objectStore('archives').delete(id);
+    tx.oncomplete = () => { loadArchiveList(); showToast('🗑️ فایل از آرشیو حذف شد'); };
+};
+
+// ===== نمایشگر JSON و دانلود خروجی‌ها =====
+function refreshJSONDrawer() {
+    if ($('jsonDrawer').style.display !== 'none') {
+        $('jsonViewerPre').textContent = JSON.stringify({
+            fileName: STATE.fileName,
+            activeSheet: STATE.activeSheet,
+            recordCount: STATE.rows.length,
+            detectedColumns: STATE.profiles.map(p => ({ name: p.header, type: p.type })),
+            customers: STATE.rows.slice(0, 150)
+        }, null, 2);
+    }
+}
+
+function downloadFile(content, mime, filename) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+function deleteAllCurrentData() {
+    STATE = { fileName: '', sheets: {}, activeSheet: '', hasHeader: true, headers: [], rows: [], profiles: [], selected: { metric: '', cat: '', entity: '', date: '' } };
+    ACTIVE_FILTER = { type: null, value: null, label: '' };
+    wipeSavedState();
+    $('fileInput').value = '';
+    $('jsonDrawer').style.display = 'none';
+    Object.keys(CHARTS).forEach(destroyChart);
+    renderEverything();
+}
+
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+    $(tabId).style.display = 'block';
+}
+
+// ===== راه‌اندازی و اتصال رویدادها =====
+window.addEventListener('DOMContentLoaded', async () => {
+    await initDB();
+    loadArchiveList();
+
+    // بازیابی خودکار اطلاعات بعد از رفرش صفحه
+    const saved = await restoreState();
+    if (saved && saved.rows?.length) {
+        STATE = {
+            fileName: saved.fileName,
+            sheets: saved.sheets || {},
+            activeSheet: saved.activeSheet || '',
+            hasHeader: saved.hasHeader ?? true,
+            headers: saved.headers,
+            rows: saved.rows,
+            profiles: profileAllColumns(saved.headers, saved.rows),
+            selected: saved.selected
+        };
+        renderEverything();
+        setStatus('saved', `✅ بازیابی خودکار JSON (${fmt(STATE.rows.length)} رکورد)`);
+    }
+
+    // رویدادهای آپلود
+    const dz = $('dropZone');
+    dz.addEventListener('click', () => $('fileInput').click());
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = '#4f46e5'; });
+    dz.addEventListener('dragleave', () => { dz.style.borderColor = '#94a3b8'; });
+    dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.style.borderColor = '#94a3b8';
+        if (e.dataTransfer.files[0]) parseUploadedFile(e.dataTransfer.files[0]);
     });
     $('fileInput').addEventListener('change', e => {
-        if (e.target.files[0]) handleFile(e.target.files[0]);
+        if (e.target.files[0]) parseUploadedFile(e.target.files[0]);
+    });
+    $('btnUploadNew').addEventListener('click', () => $('fileInput').click());
+
+    // تغییر تب‌ها
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // ۲. تغییر شیت یا تیک هدر یا ستون‌ها (بروزرسانی آنی)
-    $('sheetSelect').addEventListener('change', e => {
-        HAS_HEADER = detectIfFirstRowIsHeader(SHEETS[e.target.value]);
-        $('chkHasHeader').checked = HAS_HEADER;
-        loadSheetGrid(e.target.value, true);
-    });
-
-    $('chkHasHeader').addEventListener('change', e => {
-        HAS_HEADER = e.target.checked;
-        loadSheetGrid(ACTIVE_SHEET, true);
-    });
-
-    ['selCat', 'selVal', 'selName', 'selDate'].forEach(id => {
+    // تغییر کنترلرهای تحلیلی
+    ['selMetric', 'selCategory', 'selEntity', 'selDate'].forEach(id => {
         $(id).addEventListener('change', () => {
-            runAnalysis();
-            saveActiveState();
+            ACTIVE_FILTER = { type: null, value: null, label: '' };
+            runSmartAnalytics();
+            renderDeepExplorerTab();
+            persistState();
         });
     });
 
-    // ۳. جستجو و صفحه‌بندی جدول
-    $('inpSearch').addEventListener('input', filterAndRenderRows);
-    $('selPageSize').addEventListener('change', filterAndRenderRows);
+    $('chkHeader').addEventListener('change', e => {
+        STATE.hasHeader = e.target.checked;
+        buildActiveSheetModel(false);
+        renderEverything();
+        persistState();
+    });
 
-    // ۴. دکمه‌های JSON و آرشیو و CSV
+    $('btnResetFilter').addEventListener('click', () => applyQuickFilter(null, null, ''));
+
+    // ذخیره در آرشیو
+    $('btnSaveArchive').addEventListener('click', () => {
+        if (!DB || !STATE.rows.length) return;
+        const copy = JSON.parse(JSON.stringify(STATE));
+        delete copy.profiles;
+        copy.savedAt = Date.now();
+        const tx = DB.transaction('archives', 'readwrite');
+        tx.objectStore('archives').add(copy);
+        tx.oncomplete = () => { loadArchiveList(); showToast('📌 فایل فعلی در آرشیو مرورگر ذخیره شد'); };
+    });
+
+    // نمایش JSON
     $('btnShowJSON').addEventListener('click', () => {
-        const cleanExport = JSON_DATA.map(({ __idx, ...rest }) => rest);
-        $('jsonViewer').textContent = JSON.stringify(cleanExport, null, 2);
-        $('jsonModal').style.display = 'flex';
+        const d = $('jsonDrawer');
+        d.style.display = d.style.display === 'none' ? 'block' : 'none';
+        refreshJSONDrawer();
     });
 
-    $('btnCopyJSON').addEventListener('click', () => {
-        navigator.clipboard.writeText($('jsonViewer').textContent);
-        showToast('✅ کد JSON کپی شد!');
-    });
+    // جستجو و صفحه‌بندی جدول
+    $('inpSearch').addEventListener('input', () => { TABLE_STATE.page = 1; renderDataTable(); });
+    $('btnPrevPage').addEventListener('click', () => { if (TABLE_STATE.page > 1) { TABLE_STATE.page--; renderDataTable(); } });
+    $('btnNextPage').addEventListener('click', () => { TABLE_STATE.page++; renderDataTable(); });
 
-    $('btnDownloadJSON').addEventListener('click', () => {
-        const cleanExport = JSON_DATA.map(({ __idx, ...rest }) => rest);
-        const blob = new Blob([JSON.stringify({ fileName: FILE_NAME, count: cleanExport.length, data: cleanExport }, null, 2)], { type: 'application/json;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${FILE_NAME.replace(/\.[^.]+$/, '') || 'customers'}.json`;
-        a.click();
-        showToast('✅ فایل JSON دانلود شد.');
-    });
+    // خروجی JSON و CSV
+    const exportJSON = () => {
+        const out = JSON.stringify({
+            fileName: STATE.fileName,
+            exportDate: new Date().toISOString(),
+            totalRecords: STATE.rows.length,
+            customers: STATE.rows
+        }, null, 2);
+        downloadFile(out, 'application/json;charset=utf-8', `customers-bi-${Date.now()}.json`);
+        showToast('📥 فایل JSON دانلود شد');
+    };
+    $('btnDownloadJSONTop').addEventListener('click', exportJSON);
+    $('btnExportJSON').addEventListener('click', exportJSON);
 
     $('btnExportCSV').addEventListener('click', () => {
-        let csv = '\uFEFF' + HEADERS.join(',') + '\n';
-        JSON_DATA.forEach(r => {
-            csv += HEADERS.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',') + '\n';
+        let csv = '\uFEFF' + STATE.headers.join(',') + '\n';
+        STATE.rows.forEach(r => {
+            csv += STATE.headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',') + '\n';
         });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `report-${Date.now()}.csv`;
-        a.click();
-        showToast('✅ فایل اکسل (CSV) دانلود شد.');
+        downloadFile(csv, 'text/csv;charset=utf-8', `customers-bi-${Date.now()}.csv`);
+        showToast('📥 فایل اکسل (CSV) دانلود شد');
     });
 
-    $('btnArchive').addEventListener('click', async () => {
-        if (!JSON_DATA.length) return;
-        await dbSave('archive', {
-            id: 'ds_' + Date.now(),
-            fileName: FILE_NAME,
-            rowCount: JSON_DATA.length,
-            sheets: SHEETS,
-            activeSheet: ACTIVE_SHEET,
-            hasHeader: HAS_HEADER,
-            settings: {
-                cat: $('selCat').value,
-                val: $('selVal').value,
-                name: $('selName').value,
-                date: $('selDate').value
-            },
-            savedAt: Date.now()
-        });
-        renderArchiveList();
-        showToast('✅ در آرشیو مرورگر ذخیره شد!');
+    // مودال حذف
+    $('btnOpenDelete').addEventListener('click', () => { $('deleteModal').style.display = 'flex'; });
+    $('btnCancelDelete').addEventListener('click', () => { $('deleteModal').style.display = 'none'; });
+    $('btnConfirmDelete').addEventListener('click', () => {
+        deleteAllCurrentData();
+        $('deleteModal').style.display = 'none';
+        showToast('🗑️ تمام اطلاعات پاک شد');
     });
-
-    // ۵. حذف اطلاعات
-    $('btnOpenDelete').addEventListener('click', () => {
-        $('chkDelCurrent').checked = true;
-        $('chkDelArchive').checked = false;
-        $('deleteModal').style.display = 'flex';
-    });
-
-    $('btnConfirmDelete').addEventListener('click', async () => {
-        if ($('chkDelCurrent').checked) {
-            await dbRemove('state', 'active_session');
-            resetWorkspace();
-        }
-        if ($('chkDelArchive').checked) {
-            await dbRemove('archive');
-            renderArchiveList();
-        }
-        closeModals();
-        showToast('🗑️ اطلاعات انتخاب شده با موفقیت پاک شد.');
-    });
-
-    // ۶. بازیابی خودکار اطلاعات بعد از رفرش صفحه
-    await initDB();
-    await renderArchiveList();
-
-    const saved = await dbGet('state', 'active_session');
-    if (saved && saved.sheets && saved.activeSheet) {
-        FILE_NAME = saved.fileName;
-        SHEETS = saved.sheets;
-        ACTIVE_SHEET = saved.activeSheet;
-        HAS_HEADER = saved.hasHeader;
-        $('chkHasHeader').checked = HAS_HEADER;
-        setupSheetSelector();
-        loadSheetGrid(ACTIVE_SHEET, false, saved.settings);
-    }
 });
 </script>
 </body>
