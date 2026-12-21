@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📊 داشبورد هوشمند تحلیل جامع مشتریان (BI)</title>
-
-    <!-- فونت وزیرمتن برای زیبایی بصری فارسی -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <!-- کتابخانه‌های اکسل و نمودار -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
@@ -43,7 +40,6 @@
             line-height: 1.6;
         }
 
-        /* هدر مدرن */
         .hero-header {
             background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #6d28d9 100%);
             color: #fff;
@@ -68,7 +64,6 @@
 
         .container { max-width: 1320px; margin: -18px auto 0; padding: 0 16px; }
 
-        /* کارت‌های پایه */
         .card {
             background: var(--bg-card);
             border-radius: var(--radius);
@@ -84,7 +79,6 @@
         .card-title { font-size: 1.02rem; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
         .card-sub { font-size: 0.8rem; color: var(--text-muted); }
 
-        /* دکمه‌ها */
         button {
             font-family: inherit; border: none; cursor: pointer;
             padding: 8px 14px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
@@ -99,7 +93,6 @@
         .btn-outline { background: #f8fafc; color: var(--text-dark); border: 1px solid var(--border); }
         .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
 
-        /* باکس آپلود */
         .upload-zone {
             background: #fff; border: 2.5px dashed #94a3b8; border-radius: 22px;
             padding: 55px 25px; text-align: center; cursor: pointer;
@@ -113,7 +106,6 @@
         .format-tags { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
         .format-tags span { background: #f1f5f9; padding: 4px 12px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; color: #475569; }
 
-        /* نوار ابزار فایل و شیت‌ها */
         .file-toolbar {
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
@@ -131,7 +123,6 @@
         }
         .sheet-btn.active { background: var(--primary); color: #fff; }
 
-        /* ناوبری تب‌های تحلیلی */
         .nav-tabs {
             display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
             background: #fff; padding: 8px; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--border);
@@ -145,7 +136,6 @@
             color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
         }
 
-        /* نوار فیلتر زنده (Drill-down) */
         .filter-bar {
             background: linear-gradient(to left, #eef2ff, #f8fafc);
             border: 1px solid #c7d2fe; border-radius: 14px; padding: 12px 18px;
@@ -159,7 +149,6 @@
         .chip:hover { border-color: var(--primary); color: var(--primary); }
         .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        /* شناسنامه بصری ستون‌ها (Data DNA) */
         .dna-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px;
         }
@@ -184,7 +173,6 @@
         .dna-name { font-weight: 800; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .dna-stats { font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; }
 
-        /* کارت‌های KPI */
         .kpi-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 18px;
         }
@@ -203,7 +191,6 @@
         .c-rose { color: var(--rose); }
         .c-cyan { color: var(--cyan); }
 
-        /* باکس تحلیلگر هوشمند (AI Insights) */
         .insights-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
         }
@@ -222,7 +209,6 @@
         .insight-body h4 { font-size: 0.88rem; font-weight: 800; margin-bottom: 3px; }
         .insight-body p { font-size: 0.8rem; color: #475569; line-height: 1.55; }
 
-        /* بخش‌بندی مشتریان (Segmentation) */
         .seg-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
         }
@@ -237,14 +223,12 @@
         .seg-bar-bg { height: 7px; background: rgba(0,0,0,0.08); border-radius: 99px; overflow: hidden; margin: 8px 0; }
         .seg-bar-fill { height: 100%; border-radius: 99px; }
 
-        /* گرید نمودارها */
         .charts-grid {
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px;
         }
         .chart-full { grid-column: 1 / -1; }
         .canvas-box { position: relative; height: 300px; width: 100%; }
 
-        /* کنترلر تنظیمات سریع */
         .controls-row {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end;
             background: #f8fafc; padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px;
@@ -255,7 +239,6 @@
             font-family: inherit; font-size: 0.84rem; background: #fff; font-weight: 600;
         }
 
-        /* کارت‌های کاوشگر خودکار همه دسته‌ها */
         .auto-cats-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;
         }
@@ -265,7 +248,6 @@
         .prog-track { height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
         .prog-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
 
-        /* جداول */
         .table-wrap { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
         table { width: 100%; border-collapse: collapse; }
         thead { position: sticky; top: 0; z-index: 5; }
@@ -284,14 +266,12 @@
         }
         .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.82rem; }
 
-        /* نمایشگر JSON */
         .json-box {
             background: #0f172a; color: #86efac; padding: 16px; border-radius: 12px;
             font-family: monospace; font-size: 0.8rem; direction: ltr; text-align: left;
             max-height: 320px; overflow: auto; white-space: pre-wrap; margin-top: 12px;
         }
 
-        /* آرشیو */
         .archive-bar { display: flex; gap: 8px; flex-wrap: wrap; }
         .archive-chip {
             background: #f8fafc; border: 1px solid var(--border); padding: 7px 12px;
@@ -299,7 +279,6 @@
         }
         .archive-chip:hover { border-color: var(--primary); background: var(--primary-light); }
 
-        /* مودال */
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px);
             display: none; align-items: center; justify-content: center; z-index: 9999;
@@ -308,7 +287,6 @@
             background: #fff; border-radius: 20px; padding: 28px; max-width: 420px; width: 92%; text-align: center;
         }
 
-        /* Toast */
         .toast {
             position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
             background: #0f172a; color: #fff; padding: 12px 24px; border-radius: 12px;
@@ -346,7 +324,6 @@
 
 <div class="container">
 
-    <!-- آرشیو دیتاست‌های ذخیره شده -->
     <div class="card no-print" id="archiveCard" style="display:none;">
         <div class="card-header" style="margin-bottom:10px;">
             <div class="card-title">🗂️ آرشیو فایل‌های ذخیره شده در مرورگر</div>
@@ -355,7 +332,6 @@
         <div class="archive-bar" id="archiveList"></div>
     </div>
 
-    <!-- ناحیه آپلود اولیه -->
     <div class="upload-zone no-print" id="dropZone">
         <div class="icon">🚀</div>
         <h2>هر نوع فایل اکسل، CSV یا JSON را اینجا رها کنید یا کلیک کنید</h2>
@@ -366,10 +342,8 @@
         <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm,.csv,.tsv,.txt,.json" hidden>
     </div>
 
-    <!-- پنل اصلی پس از بارگذاری داده -->
     <div id="appWorkspace" style="display:none;">
 
-        <!-- نوار مدیریت فایل و شیت‌ها -->
         <div class="card no-print">
             <div class="file-toolbar">
                 <div class="meta-badges">
@@ -387,20 +361,17 @@
                 </div>
             </div>
 
-            <!-- انتخابگر شیت‌های اکسل (اگر بیش از ۱ شیت باشد) -->
             <div class="sheet-tabs" id="sheetTabs" style="display:none;"></div>
 
-            <!-- پنل نمایش زنده JSON -->
             <div id="jsonDrawer" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="font-size:0.85rem;">📦 ساختار JSON ذخیره‌شده در حافظه مرورگر:</strong>
+                    <strong style="font-size:0.85rem;">📦 ساختار JSON ذخیره‌شده:</strong>
                     <button class="btn-amber" id="btnDownloadJSONTop">📥 دانلود فایل JSON</button>
                 </div>
                 <pre class="json-box" id="jsonViewerPre"></pre>
             </div>
         </div>
 
-        <!-- کنترلر تنظیمات هوشمند ستون‌ها -->
         <div class="controls-row no-print">
             <div class="ctrl-item">
                 <label>🔢 معیار سنجش و تحلیل عددی:</label>
@@ -425,23 +396,20 @@
             </div>
         </div>
 
-        <!-- نوار فیلتر زنده (Drill-down روی دسته‌ها یا طبقات مشتری) -->
         <div class="filter-bar no-print" id="liveFilterBar" style="display:none;">
             <div class="filter-chips" id="filterChipsContainer"></div>
             <button class="btn-outline" id="btnResetFilter" style="font-size:0.76rem; padding:5px 12px;">🔄 نمایش همه داده‌ها</button>
         </div>
 
-        <!-- تب‌های دسته‌بندی بصری گزارش‌ها -->
         <div class="nav-tabs no-print">
             <button class="nav-tab active" data-tab="tabOverview">🧠 خلاصه هوشمند، روندها و نمودارها</button>
             <button class="nav-tab" data-tab="tabDeep">🧩 کالبدشکافی همه ستون‌ها و جدول تقاطعی</button>
             <button class="nav-tab" data-tab="tabData">📋 جدول مشتریان، جستجو و حذف تکی</button>
         </div>
 
-        <!-- ==================== تب ۱: نمای کلی و هوش تحلیلی ==================== -->
+        <!-- تب ۱ -->
         <div id="tabOverview" class="tab-pane">
 
-            <!-- شناسنامه بصری ستون‌ها (Data DNA) -->
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">🧬 شناسنامه بصری داده‌های اکسل (تشخیص خودکار ماهیت ستون‌ها)</div>
@@ -450,7 +418,6 @@
                 <div class="dna-grid" id="dnaContainer"></div>
             </div>
 
-            <!-- شاخص‌های کلیدی عملکرد (KPIs) -->
             <div class="kpi-grid">
                 <div class="kpi-card">
                     <div class="kpi-label">👥 تعداد رکورد فعال</div>
@@ -479,7 +446,6 @@
                 </div>
             </div>
 
-            <!-- یافته‌های تحلیلگر هوشمند -->
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">💡 یافته‌های کلیدی و تحلیل خودکار داده‌ها</div>
@@ -488,7 +454,6 @@
                 <div class="insights-grid" id="insightsContainer"></div>
             </div>
 
-            <!-- بخش‌بندی مشتریان (Segmentation) -->
             <div class="card" id="segmentationCard">
                 <div class="card-header">
                     <div class="card-title">👑 بخش‌بندی هوشمند سطح مشتریان (Customer Segmentation)</div>
@@ -497,9 +462,7 @@
                 <div class="seg-grid" id="segmentationContainer"></div>
             </div>
 
-            <!-- نمودارهای اصلی -->
             <div class="charts-grid">
-                <!-- نمودار روند و خط رگرسیون -->
                 <div class="card chart-full">
                     <div class="card-header">
                         <div class="card-title" id="trendChartTitle">📈 نمودار روند داده‌ها + خط تشخیص روند (Trendline)</div>
@@ -508,7 +471,6 @@
                     <div class="canvas-box"><canvas id="chartTrend"></canvas></div>
                 </div>
 
-                <!-- نمودار سهم دسته‌ها -->
                 <div class="card">
                     <div class="card-header">
                         <div class="card-title" id="pieChartTitle">🍩 توزیع و سهم هر دسته</div>
@@ -516,7 +478,6 @@
                     <div class="canvas-box"><canvas id="chartPie"></canvas></div>
                 </div>
 
-                <!-- نمودار مقایسه دسته‌ها -->
                 <div class="card">
                     <div class="card-header">
                         <div class="card-title" id="barChartTitle">📊 مقایسه عملکرد دسته‌بندی‌ها</div>
@@ -524,7 +485,6 @@
                     <div class="canvas-box"><canvas id="chartBar"></canvas></div>
                 </div>
 
-                <!-- رتبه‌بندی برترین مشتریان -->
                 <div class="card">
                     <div class="card-header">
                         <div class="card-title">🏅 ۱۰ رکورد / مشتری برتر (Top Performers)</div>
@@ -532,7 +492,6 @@
                     <div class="canvas-box"><canvas id="chartTop"></canvas></div>
                 </div>
 
-                <!-- هیستوگرام توزیع بازه‌ها -->
                 <div class="card">
                     <div class="card-header">
                         <div class="card-title">📉 توزیع فراوانی بازه‌های مقادیر (Histogram)</div>
@@ -543,10 +502,8 @@
             </div>
         </div>
 
-        <!-- ==================== تب ۲: کالبدشکافی همه ستون‌ها ==================== -->
+        <!-- تب ۲ -->
         <div id="tabDeep" class="tab-pane" style="display:none;">
-
-            <!-- مقایسه آماری تمام ستون‌های عددی -->
             <div class="card" id="allMetricsCard">
                 <div class="card-header">
                     <div class="card-title">🔢 تحلیل آماری تمام ستون‌های عددی موجود در فایل</div>
@@ -571,7 +528,6 @@
                 </div>
             </div>
 
-            <!-- کاوشگر بصری تمام ستون‌های دسته‌بندی -->
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">🧩 کالبدشکافی بصری تمام دسته‌بندی‌های فایل</div>
@@ -580,7 +536,6 @@
                 <div class="auto-cats-grid" id="autoCatsContainer"></div>
             </div>
 
-            <!-- جدول تقاطعی حرارتی (Pivot Heatmap) -->
             <div class="card" id="pivotCard" style="display:none;">
                 <div class="card-header">
                     <div class="card-title" id="pivotTitle">🔥 ماتریس تقاطعی هوشمند (ارتباط دو دسته‌بندی)</div>
@@ -590,7 +545,7 @@
             </div>
         </div>
 
-        <!-- ==================== تب ۳: جدول داده‌ها و مدیریت ==================== -->
+        <!-- تب ۳ -->
         <div id="tabData" class="tab-pane" style="display:none;">
             <div class="card">
                 <div class="card-header">
@@ -639,29 +594,25 @@
 
 <script>
 // =========================================================================
-//  موتور هوشمند تحلیل جامع اکسل و مدیریت پایدار JSON
+//  موتور هوشمند تحلیل جامع اکسل - نسخه نهایی اصلاح‌شده
+//  پشتیبانی ویژه گزارش 4065 - سابقه خرید مشتری
 // =========================================================================
 const $ = id => document.getElementById(id);
-const COUNT_MODE = '__COUNT_MODE__';
+const COUNT_MODE = 'COUNT_MODE';
 const LS_CURRENT_KEY = 'BI_CUSTOMER_CURRENT_V2';
 
 let DB = null;
 let CHARTS = {};
 let TABLE_STATE = { page: 1, pageSize: 100, sortCol: null, sortAsc: true };
-let ACTIVE_FILTER = { type: null, value: null, label: '' }; // فیلتر زنده دسته‌بندی یا طبقه مشتری
+let ACTIVE_FILTER = { type: null, value: null, label: '' };
 
 let STATE = {
-    fileName: '',
-    sheets: {},          // نگهداری تمام شیت‌ها به صورت آرایه دوبعدی خام
-    activeSheet: '',
-    hasHeader: true,
-    headers: [],
-    rows: [],            // آرایه آبجکت‌های JSON
-    profiles: [],        // شناسنامه تحلیلی هر ستون
+    fileName: '', sheets: {}, activeSheet: '', hasHeader: true,
+    headers: [], rows: [], profiles: [],
     selected: { metric: '', cat: '', entity: '', date: '' }
 };
 
-// ===== توابع کمکی اعداد و متن فارسی =====
+// ==================== ابزار کمکی ====================
 function toEnDigits(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -674,15 +625,10 @@ function parseSmartNumber(val) {
     if (val === null || val === undefined) return NaN;
     let s = toEnDigits(String(val)).trim();
     if (!s) return NaN;
-
-    // فرمت حسابداری منفی مثل (500)
     let isNeg = false;
     if (/^\([\d,.\s]+\)$/.test(s)) { isNeg = true; s = s.slice(1, -1); }
-
-    // حذف واحدهای پولی و جداکننده‌ها
     s = s.replace(/[,٬\s]|تومان|ریال|هزار|میلیون|دلار|\$|€|%/gi, '');
     if (!s || !/^[-+]?\d*\.?\d+$/.test(s)) return NaN;
-
     const num = Number(s);
     return isFinite(num) ? (isNeg ? -num : num) : NaN;
 }
@@ -694,17 +640,19 @@ function fmt(num, decimals = 0) {
 
 function showToast(msg, type = 'ok') {
     const t = $('toast');
+    if (!t) return;
     t.textContent = msg;
     t.className = `toast show ${type}`;
     setTimeout(() => t.className = 'toast', 3200);
 }
 
 function setStatus(state, text) {
-    $('statusDot').className = `dot ${state}`;
-    $('statusText').textContent = text;
+    const dot = $('statusDot'), txt = $('statusText');
+    if (dot) dot.className = `dot ${state}`;
+    if (txt) txt.textContent = text;
 }
 
-// ===== تشخیص هوشمند تاریخ (شمسی و میلادی) و نرمال‌سازی برای مرتب‌سازی دقیق =====
+// ==================== تاریخ شمسی/میلادی ====================
 const PERSIAN_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 
 function isSmartDate(val) {
@@ -712,51 +660,331 @@ function isSmartDate(val) {
     const s = toEnDigits(String(val)).trim();
     if (/^(13|14|19|20)\d{2}[\/\-\.]\d{1,2}([\/\-\.]\d{1,2})?/.test(s)) return true;
     if (/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](13|14|19|20)\d{2}/.test(s)) return true;
-    if (PERSIAN_MONTHS.some(m => s.includes(m))) return true;
-    return false;
+    return PERSIAN_MONTHS.some(m => s.includes(m));
 }
 
 function normalizeDateKey(val) {
     if (!val) return '';
     const s = toEnDigits(String(val)).trim();
-    // تبدیل 1402/2/5 به 1402/02/05 برای مرتب‌سازی زمانی صحیح
     const m1 = s.match(/^((?:13|14|19|20)\d{2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{1,2}))?/);
     if (m1) {
         const y = m1[1], mo = m1[2].padStart(2, '0'), d = m1[3] ? m1[3].padStart(2, '0') : '';
         return d ? `${y}/${mo}/${d}` : `${y}/${mo}`;
     }
     const m2 = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.]((?:13|14|19|20)\d{2})/);
-    if (m2) {
-        return `${m2[3]}/${m2[2].padStart(2, '0')}/${m2[1].padStart(2, '0')}`;
-    }
-    const pIdx = PERSIAN_MONTHS.findIndex(m => s.includes(m));
-    if (pIdx !== -1) return `${String(pIdx + 1).padStart(2, '0')} - ${PERSIAN_MONTHS[pIdx]}`;
+    if (m2) return `${m2[3]}/${m2[2].padStart(2, '0')}/${m2[1].padStart(2, '0')}`;
     return s;
 }
 
-// ===== تشخیص شماره تلفن، کد ملی و ردیف ترتیبی (جلوگیری از اشتباه با مبلغ!) =====
+// ==================== تشخیص ستون شناسه/تلفن ====================
 function isPhoneOrID(headerName, values) {
     const h = headerName.toLowerCase();
-    if (/تلفن|موبایل|همراه|کد\s*ملی|کدملی|شماره\s*تماس|کد\s*پستی|شناسه|کد\s*مشتری|ردیف|phone|mobile|id|row|code/.test(h)) {
-        return true;
-    }
+    if (/تلفن|موبایل|همراه|کد\s*ملی|کدملی|شماره\s*تماس|کد\s*پستی|phone|mobile/.test(h)) return true;
     const nonEmpty = values.map(v => toEnDigits(String(v)).trim()).filter(Boolean);
     if (!nonEmpty.length) return false;
-
-    // تشخیص شماره موبایل
     const phoneMatches = nonEmpty.filter(v => /^(09|\+989|989|9)\d{9}$/.test(v.replace(/[\s\-]/g, ''))).length;
-    if (phoneMatches / nonEmpty.length > 0.5) return true;
-
-    // تشخیص ستون ردیف ترتیبی 1, 2, 3, 4... (اگر بیش از ۳ ردیف باشد)
-    if (nonEmpty.length >= 4) {
-        const nums = nonEmpty.map(Number);
-        const isSequential = nums.every((n, i) => i === 0 ? (n === 1 || n === 100 || n === 1000) : n === nums[i - 1] + 1);
-        if (isSequential) return true;
-    }
-    return false;
+    return phoneMatches / nonEmpty.length > 0.5;
 }
 
-// ===== ذخیره‌سازی پایدار IndexedDB + LocalStorage =====
+// ==================== ★ تشخیص و پردازش گزارش 4065 ====================
+function isReport4065Format(matrix) {
+    if (!matrix || matrix.length < 5) return false;
+    const all = matrix.flat().map(c => String(c ?? '')).join(' ');
+    return /نام مشتري/.test(all) && /نام فروشگاه/.test(all) && /كد مشتري/.test(all);
+}
+
+function isCustomerBlockRow(row) {
+    return row && row.some(c => /: نام مشتري|: كد مشتري|: نام فروشگاه/.test(String(c ?? '')));
+}
+
+function isSummaryRow(row) {
+    return row && row.some(c => /جمع کل|جمع كل/.test(String(c ?? '')));
+}
+
+function isSubHeaderRow(row) {
+    if (!row) return false;
+    const j = row.map(c => String(c ?? '')).join(' ');
+    return /کارتن\s*:?\s*ظرف|: ظرف|مبلغ\s+قيمت\s+خالص|كد كالا\s+رديف|نام كالا\s+رديف/.test(j);
+}
+
+function extractCustomerFromAdjacent(matrix, idx) {
+    const info = { code: '', name: '', store: '' };
+    for (let i = Math.max(0, idx - 5); i < Math.min(matrix.length, idx + 3); i++) {
+        const cells = (matrix[i] || []).map(c => String(c ?? '').trim());
+        cells.forEach(cell => {
+            if (!cell) return;
+            const s = toEnDigits(cell);
+            if (/^\d{6,10}$/.test(s) && !info.code && !/تاريخ/.test(cell)) info.code = s;
+        });
+        for (let j = 0; j < cells.length - 1; j++) {
+            const cur = cells[j], next = cells[j + 1] || '';
+            if (/نام مشتري/.test(cur) && next && next.length > 1 && !/نام مشتري|كد|فروشگاه/.test(next))
+                info.name = info.name || next;
+            if (/نام فروشگاه/.test(cur) && next && next.length > 1 && !/نام فروشگاه|كد|مشتري/.test(next))
+                info.store = info.store || next;
+            if (/كد مشتري/.test(cur) && next && /^\d{6,10}$/.test(toEnDigits(next)))
+                info.code = info.code || toEnDigits(next);
+        }
+    }
+    return info;
+}
+
+function buildReport4065Model(matrix) {
+    const headers = [
+        'رديف','كد كالا','نام كالا','شماره فاکتور','تاريخ فاکتور',
+        'نام فروشنده','دفتر فروش','انبار','نوع پرداخت','مدت پرداخت',
+        'تعداد خريد','تعداد برگشتي','خالص خريد',
+        'قيمت','مبلغ','كد مشتري','نام مشتري','نام فروشگاه'
+    ];
+    const rows = [];
+    let cust = { code: '', name: '', store: '' };
+
+    for (let i = 0; i < matrix.length; i++) {
+        const row = matrix[i];
+        const cells = row.map(c => String(c ?? '').trim());
+        const nonEmpty = cells.filter(c => c !== '').length;
+
+        if (isCustomerBlockRow(row)) { cust = extractCustomerFromAdjacent(matrix, i); continue; }
+        if (isSubHeaderRow(row)) continue;
+        if (isSummaryRow(row)) continue;
+        if (nonEmpty < 3) continue;
+
+        const obj = {};
+        for (const v of cells) {
+            if (!v) continue;
+            if (!obj['رديف'] && /^\d{1,3}$/.test(toEnDigits(v)) && v === cells[cells.length - 1]) obj['رديف'] = toEnDigits(v);
+            if (!obj['كد كالا'] && /^\d{6}$/.test(toEnDigits(v))) obj['كد كالا'] = toEnDigits(v);
+            if (!obj['نام كالا'] && /[آ-ی]/.test(v) && v.length > 3 && !/انبار|دفتر|نقد|چک|حواله|تلفن|قاسمي|خدام|نيازي|مدت|تعداد|خالص/.test(v)) obj['نام كالا'] = v;
+            if (!obj['تاريخ فاکتور'] && isSmartDate(v)) obj['تاريخ فاکتور'] = v;
+            if (!obj['نام فروشنده'] && /تلفن|قاسمي|خدام|نيازي/.test(v)) obj['نام فروشنده'] = v;
+            if (!obj['انبار'] && /انبار/.test(v)) obj['انبار'] = v;
+            if (!obj['دفتر فروش'] && /دفتر/.test(v)) obj['دفتر فروش'] = v;
+            if (!obj['نوع پرداخت'] && /^(نقد|چک|حواله|اعتباري)$/.test(v)) obj['نوع پرداخت'] = v;
+        }
+
+        const bigNums = cells.map(c => parseSmartNumber(c)).filter(n => !isNaN(n) && n > 1000).sort((a, b) => b - a);
+        if (bigNums.length >= 2) { obj['مبلغ'] = bigNums[0]; obj['قيمت'] = bigNums[1]; }
+        else if (bigNums.length === 1) { obj['مبلغ'] = bigNums[0]; }
+
+        const midNums = cells.map(c => parseSmartNumber(c)).filter(n => !isNaN(n) && n > 100 && n < 10000 && n !== obj['مبلغ'] && n !== obj['قيمت']);
+        if (midNums.length > 0) obj['شماره فاکتور'] = midNums[midNums.length - 1];
+
+        const payDur = cells.map(c => parseSmartNumber(c)).find(n => !isNaN(n) && n >= 1 && n <= 180 && Number.isInteger(n));
+        if (payDur !== undefined) obj['مدت پرداخت'] = payDur;
+
+        obj['تعداد خريد'] = 1; obj['تعداد برگشتي'] = 0; obj['خالص خريد'] = 1;
+        obj['كد مشتري'] = cust.code; obj['نام مشتري'] = cust.name; obj['نام فروشگاه'] = cust.store;
+        headers.forEach(h => { if (obj[h] === undefined) obj[h] = ''; });
+        rows.push(obj);
+    }
+    return { headers, rows };
+}
+
+// ==================== پاکسازی و تشخیص سربرگ ====================
+function cleanSheetMatrix(rawRows) {
+    let cleaned = rawRows.filter(r => Array.isArray(r) && r.some(c => String(c ?? '').trim() !== ''));
+    while (cleaned.length > 2) {
+        const f0 = cleaned[0].filter(c => String(c ?? '').trim() !== '').length;
+        const f1 = cleaned[1].filter(c => String(c ?? '').trim() !== '').length;
+        if (f0 === 1 && f1 >= 3) cleaned.shift(); else break;
+    }
+    return cleaned;
+}
+
+function detectHasHeader(matrix) {
+    if (!matrix || matrix.length < 2) return false;
+    const row0 = matrix[0].map(c => String(c ?? '').trim());
+    const row1 = matrix[1].map(c => String(c ?? '').trim());
+    const r0Num = row0.some(c => c !== '' && (!isNaN(parseSmartNumber(c)) || isSmartDate(c)));
+    if (r0Num) return false;
+    const kw = /نام|فامیل|مشتری|شهر|استان|مبلغ|قیمت|تعداد|جمع|فروش|تاریخ|تلفن|موبایل|وضعیت|محصول|کالا|شرح|ردیف|کد|جنسیت|سن|name|city|price|amount|date|total|status|product/i;
+    if (row0.some(c => kw.test(c))) return true;
+    return row1.some(c => c !== '' && !isNaN(parseSmartNumber(c)));
+}
+
+// ==================== پروفایلینگ ستون‌ها ====================
+function profileAllColumns(hdrs, rows) {
+    const total = rows.length || 1;
+    return hdrs.map(h => {
+        const vals = rows.map(r => r[h]);
+        const nonEmpty = vals.filter(v => v !== '' && v !== null && v !== undefined);
+        const fillRate = Math.round((nonEmpty.length / total) * 100);
+        const uniqueCount = new Set(nonEmpty.map(v => String(v).trim())).size;
+        const dateCount = nonEmpty.filter(isSmartDate).length;
+        const numCount = nonEmpty.filter(v => !isNaN(parseSmartNumber(v))).length;
+        const phoneId = isPhoneOrID(h, nonEmpty.slice(0, 80));
+
+        let type = 'entity', typeLabel = '👤 نام / شرح متنی';
+        if (nonEmpty.length > 0 && dateCount / nonEmpty.length >= 0.6) { type = 'date'; typeLabel = '📅 تاریخ / زمان'; }
+        else if (phoneId && numCount / (nonEmpty.length || 1) >= 0.5) { type = 'id'; typeLabel = '📞 شناسه / کد'; }
+        else if (nonEmpty.length > 0 && numCount / nonEmpty.length >= 0.65) { type = 'metric'; typeLabel = '💰 عدد / مقدار تحلیلی'; }
+        else if (nonEmpty.length > 0 && (uniqueCount <= Math.min(25, Math.ceil(nonEmpty.length * 0.75)) || (nonEmpty.length <= 10 && uniqueCount < nonEmpty.length))) { type = 'category'; typeLabel = '🏷️ دسته‌بندی / گروه'; }
+
+        if (/مبلغ|قيمت/.test(h) && type !== 'metric') { type = 'metric'; typeLabel = '💰 عدد / مقدار تحلیلی'; }
+        if (/تاريخ/.test(h) && type !== 'date') { type = 'date'; typeLabel = '📅 تاریخ / زمان'; }
+
+        return { header: h, type, typeLabel, fillRate, uniqueCount, emptyCount: total - nonEmpty.length };
+    });
+}
+
+// ==================== ساخت مدل شیت فعال ====================
+function buildActiveSheetModel(preserveSelections = false) {
+    const matrix = STATE.sheets[STATE.activeSheet] || [];
+    if (!matrix.length) return;
+
+    if (isReport4065Format(matrix)) {
+        const model = buildReport4065Model(matrix);
+        STATE.headers = model.headers;
+        STATE.rows = model.rows;
+        STATE.profiles = profileAllColumns(model.headers, model.rows);
+        if (!preserveSelections) {
+            STATE.selected = { metric: 'مبلغ', cat: 'نام مشتري', entity: 'نام كالا', date: 'تاريخ فاکتور' };
+        }
+    } else {
+        let hdrs = [], body = [];
+        if (STATE.hasHeader && matrix.length > 1) {
+            hdrs = matrix[0].map((c, i) => String(c ?? '').trim() || `ستون ${i + 1}`);
+            body = matrix.slice(1);
+        } else {
+            const maxCols = Math.max(...matrix.map(r => r.length));
+            hdrs = Array.from({ length: maxCols }, (_, i) => `ستون ${i + 1}`);
+            body = matrix;
+        }
+        const counts = {};
+        hdrs = hdrs.map(h => { if (counts[h]) { counts[h]++; return `${h} (${counts[h]})`; } counts[h] = 1; return h; });
+        const rows = body.map(r => {
+            const obj = {};
+            hdrs.forEach((h, i) => { obj[h] = r[i] !== undefined && r[i] !== null ? String(r[i]).trim() : ''; });
+            return obj;
+        });
+        STATE.headers = hdrs; STATE.rows = rows;
+        STATE.profiles = profileAllColumns(hdrs, rows);
+        if (!preserveSelections) {
+            const metrics = STATE.profiles.filter(p => p.type === 'metric');
+            const cats = STATE.profiles.filter(p => p.type === 'category');
+            const entities = STATE.profiles.filter(p => p.type === 'entity');
+            const dates = STATE.profiles.filter(p => p.type === 'date');
+            const pref = metrics.find(m => /مبلغ|جمع|کل|فروش|قیمت|سود|خالص|total|amount|price|sales/i.test(m.header)) || metrics[0];
+            STATE.selected = {
+                metric: pref ? pref.header : COUNT_MODE,
+                cat: cats[0]?.header || entities[0]?.header || hdrs[0] || '',
+                entity: entities[0]?.header || cats[0]?.header || hdrs[0] || '',
+                date: dates[0]?.header || ''
+            };
+        }
+    }
+    ACTIVE_FILTER = { type: null, value: null, label: '' };
+    TABLE_STATE.page = 1;
+}
+
+// ==================== خواندن فایل ====================
+function parseUploadedFile(file) {
+    const name = file.name.toLowerCase();
+    const reader = new FileReader();
+    reader.onload = e => {
+        try {
+            const sheetsMap = {};
+            if (name.endsWith('.json')) {
+                const txt = new TextDecoder('utf-8').decode(e.target.result);
+                const parsed = JSON.parse(txt);
+                const arr = Array.isArray(parsed) ? parsed : (parsed.customers || parsed.rows || parsed.data || Object.values(parsed).find(Array.isArray) || []);
+                if (!arr.length) throw new Error('فایل JSON فاقد رکورد است');
+                const cols = Object.keys(arr[0]);
+                sheetsMap['JSON_Data'] = [cols, ...arr.map(o => cols.map(c => o[c] ?? ''))];
+            } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.xlsm')) {
+                const bytes = new Uint8Array(e.target.result);
+                const wb = XLSX.read(bytes, { type: 'array', cellDates: true });
+                wb.SheetNames.forEach(sn => {
+                    const raw = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
+                    const cleaned = cleanSheetMatrix(raw);
+                    if (cleaned.length > 0) sheetsMap[sn] = cleaned;
+                });
+            } else {
+                const txt = new TextDecoder('utf-8').decode(e.target.result);
+                const lines = txt.split(/\r?\n/).filter(l => l.trim() !== '');
+                let sep = ',';
+                if (lines[0]?.split('\t').length > lines[0]?.split(',').length) sep = '\t';
+                else if (lines[0]?.split(';').length > lines[0]?.split(',').length) sep = ';';
+                const raw = lines.map(line => {
+                    const out = []; let cur = '', q = false;
+                    for (const ch of line) {
+                        if (ch === '"') q = !q;
+                        else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; }
+                        else cur += ch;
+                    }
+                    out.push(cur.trim()); return out;
+                });
+                sheetsMap['CSV_Data'] = cleanSheetMatrix(raw);
+            }
+            const sheetNames = Object.keys(sheetsMap);
+            if (!sheetNames.length) throw new Error('هیچ داده معتبری پیدا نشد!');
+            STATE.fileName = file.name;
+            STATE.sheets = sheetsMap;
+            STATE.activeSheet = sheetNames[0];
+            STATE.hasHeader = detectHasHeader(sheetsMap[STATE.activeSheet]);
+            buildActiveSheetModel(false);
+            renderEverything();
+            persistState();
+            showToast(`✅ فایل "${file.name}" تحلیل شد!`);
+        } catch (err) {
+            console.error(err);
+            setStatus('error', 'خطا در پردازش');
+            showToast('❌ ' + err.message, 'err');
+        }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+// ==================== توابع آماری ====================
+function calcStats(nums) {
+    if (!nums.length) return { count: 0, sum: 0, mean: 0, median: 0, min: 0, max: 0, std: 0 };
+    const sorted = [...nums].sort((a, b) => a - b);
+    const count = nums.length, sum = nums.reduce((a, b) => a + b, 0), mean = sum / count;
+    const mid = Math.floor(count / 2);
+    const median = count % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    const variance = nums.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0) / count;
+    return { count, sum, mean, median, min: sorted[0], max: sorted[count - 1], std: Math.sqrt(variance) };
+}
+
+function calcLinearRegression(y) {
+    const n = y.length;
+    if (n < 2) return { slope: 0, trendPoints: y, pctChange: 0 };
+    let sx = 0, sy = 0, sxy = 0, sxx = 0;
+    for (let i = 0; i < n; i++) { sx += i; sy += y[i]; sxy += i * y[i]; sxx += i * i; }
+    const den = (n * sxx - sx * sx) || 1;
+    const slope = (n * sxy - sx * sy) / den;
+    const intercept = (sy - slope * sx) / n;
+    const trendPoints = y.map((_, i) => Math.max(0, intercept + slope * i));
+    const half = Math.floor(n / 2);
+    const fAvg = y.slice(0, half).reduce((a, b) => a + b, 0) / (half || 1);
+    const sAvg = y.slice(half).reduce((a, b) => a + b, 0) / ((n - half) || 1);
+    const pctChange = fAvg !== 0 ? ((sAvg - fAvg) / Math.abs(fAvg)) * 100 : 0;
+    return { slope, trendPoints, pctChange };
+}
+
+function calcCorrelation(ax, ay) {
+    const n = ax.length;
+    if (n < 3) return 0;
+    const mx = ax.reduce((a, b) => a + b, 0) / n, my = ay.reduce((a, b) => a + b, 0) / n;
+    let num = 0, dx2 = 0, dy2 = 0;
+    for (let i = 0; i < n; i++) { const dx = ax[i] - mx, dy = ay[i] - my; num += dx * dy; dx2 += dx * dx; dy2 += dy * dy; }
+    return (dx2 && dy2) ? num / Math.sqrt(dx2 * dy2) : 0;
+}
+
+function getRowMetricValue(row, metricCol) {
+    if (metricCol === COUNT_MODE) return 1;
+    const v = parseSmartNumber(row[metricCol]);
+    return isNaN(v) ? 0 : v;
+}
+
+function classifyCustomerTier(val, stats) {
+    if (stats.std === 0) return 'mid';
+    if (val >= stats.mean + 0.35 * stats.std) return 'vip';
+    if (val < stats.mean - 0.35 * stats.std) return 'low';
+    return 'mid';
+}
+
+// ==================== IndexedDB ====================
 function initDB() {
     return new Promise(resolve => {
         try {
@@ -773,35 +1001,10 @@ function initDB() {
 }
 
 function persistState() {
-    const snapshot = {
-        id: 'current',
-        fileName: STATE.fileName,
-        sheets: STATE.sheets,
-        activeSheet: STATE.activeSheet,
-        hasHeader: STATE.hasHeader,
-        headers: STATE.headers,
-        rows: STATE.rows,
-        selected: STATE.selected,
-        savedAt: Date.now()
-    };
-
-    // ۱. ذخیره در IndexedDB (بدون محدودیت حجم)
-    if (DB) {
-        try {
-            const tx = DB.transaction('state', 'readwrite');
-            tx.objectStore('state').put(snapshot);
-        } catch (e) { console.warn(e); }
-    }
-
-    // ۲. ذخیره پشتیبان در localStorage (اگر حجم مناسب باشد)
-    try {
-        const str = JSON.stringify(snapshot);
-        if (str.length < 4 * 1024 * 1024) localStorage.setItem(LS_CURRENT_KEY, str);
-    } catch {}
-
-    if (STATE.rows.length) {
-        setStatus('saved', `✅ ذخیره خودکار JSON (${fmt(STATE.rows.length)} رکورد)`);
-    }
+    const snap = { id: 'current', fileName: STATE.fileName, sheets: STATE.sheets, activeSheet: STATE.activeSheet, hasHeader: STATE.hasHeader, headers: STATE.headers, rows: STATE.rows, selected: STATE.selected, savedAt: Date.now() };
+    if (DB) { try { DB.transaction('state', 'readwrite').objectStore('state').put(snap); } catch (e) { console.warn(e); } }
+    try { const s = JSON.stringify(snap); if (s.length < 4 * 1024 * 1024) localStorage.setItem(LS_CURRENT_KEY, s); } catch {}
+    if (STATE.rows.length) setStatus('saved', `✅ ذخیره (${fmt(STATE.rows.length)} رکورد)`);
     refreshJSONDrawer();
 }
 
@@ -809,12 +1012,8 @@ function restoreState() {
     return new Promise(resolve => {
         if (DB) {
             try {
-                const tx = DB.transaction('state', 'readonly');
-                const req = tx.objectStore('state').get('current');
-                req.onsuccess = () => {
-                    if (req.result && req.result.rows?.length) return resolve(req.result);
-                    resolve(restoreFromLS());
-                };
+                const req = DB.transaction('state', 'readonly').objectStore('state').get('current');
+                req.onsuccess = () => { if (req.result && req.result.rows?.length) resolve(req.result); else resolve(restoreFromLS()); };
                 req.onerror = () => resolve(restoreFromLS());
                 return;
             } catch {}
@@ -823,278 +1022,10 @@ function restoreState() {
     });
 }
 
-function restoreFromLS() {
-    try {
-        const raw = localStorage.getItem(LS_CURRENT_KEY);
-        return raw ? JSON.parse(raw) : null;
-    } catch { return null; }
-}
+function restoreFromLS() { try { const r = localStorage.getItem(LS_CURRENT_KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+function wipeSavedState() { try { localStorage.removeItem(LS_CURRENT_KEY); } catch {} if (DB) { try { DB.transaction('state', 'readwrite').objectStore('state').delete('current'); } catch {} } }
 
-function wipeSavedState() {
-    try { localStorage.removeItem(LS_CURRENT_KEY); } catch {}
-    if (DB) {
-        try { DB.transaction('state', 'readwrite').objectStore('state').delete('current'); } catch {}
-    }
-}
-
-// ===== تشخیص هوشمند سربرگ و ردیف‌های عنوان اضافی بالای اکسل =====
-function cleanSheetMatrix(rawRows) {
-    let cleaned = rawRows.filter(r => Array.isArray(r) && r.some(c => String(c ?? '').trim() !== ''));
-    // حذف ردیف بنر تکی بالای اکسل (مثلاً ردیف اول نوشته شده "گزارش فروش سالانه" در ۱ سلول ولی بقیه جدول ۵ ستون دارد)
-    while (cleaned.length > 2) {
-        const filled0 = cleaned[0].filter(c => String(c ?? '').trim() !== '').length;
-        const filled1 = cleaned[1].filter(c => String(c ?? '').trim() !== '').length;
-        if (filled0 === 1 && filled1 >= 3) cleaned.shift();
-        else break;
-    }
-    return cleaned;
-}
-
-function detectHasHeader(matrix) {
-    if (!matrix || matrix.length < 2) return false;
-    const row0 = matrix[0].map(c => String(c ?? '').trim());
-    const row1 = matrix[1].map(c => String(c ?? '').trim());
-
-    // اگر ردیف اول عدد خالص یا تاریخ دارد (مثل 300 | علی رستمی | اصفهان)، قطعاً داده است نه سربرگ!
-    const r0HasNumOrDate = row0.some(c => c !== '' && (!isNaN(parseSmartNumber(c)) || isSmartDate(c)));
-    if (r0HasNumOrDate) return false;
-
-    // کلمات کلیدی رایج سربرگ
-    const headerKeywords = /نام|فامیل|مشتری|شهر|استان|مبلغ|قیمت|تعداد|جمع|فروش|تاریخ|تلفن|موبایل|وضعیت|محصول|کالا|شرح|ردیف|کد|جنسیت|سن|name|city|price|amount|date|total|status|product/i;
-    if (row0.some(c => headerKeywords.test(c))) return true;
-
-    // اگر ردیف دوم عدد دارد ولی ردیف اول تماماً متن است، ردیف اول سربرگ است
-    const r1HasNum = row1.some(c => c !== '' && !isNaN(parseSmartNumber(c)));
-    if (!r0HasNumOrDate && r1HasNum) return true;
-
-    return true;
-}
-
-// ===== پروفایلینگ و کالبدشکافی تمام ستون‌ها (Data DNA) =====
-function profileAllColumns(headers, rows) {
-    const total = rows.length || 1;
-    const rawProfiles = headers.map(h => {
-        const vals = rows.map(r => r[h]);
-        const nonEmpty = vals.filter(v => v !== '' && v !== null && v !== undefined);
-        const fillRate = Math.round((nonEmpty.length / total) * 100);
-        const uniqueSet = new Set(nonEmpty.map(v => String(v).trim()));
-        const uniqueCount = uniqueSet.size;
-
-        const dateCount = nonEmpty.filter(isSmartDate).length;
-        const numCount = nonEmpty.filter(v => !isNaN(parseSmartNumber(v))).length;
-        const phoneId = isPhoneOrID(h, nonEmpty.slice(0, 80));
-
-        let type = 'entity'; // پیش‌فرض: متن/نام
-        let typeLabel = '👤 نام / شرح متنی';
-
-        if (nonEmpty.length > 0 && dateCount / nonEmpty.length >= 0.6) {
-            type = 'date';
-            typeLabel = '📅 تاریخ / زمان';
-        } else if (phoneId && numCount / (nonEmpty.length || 1) >= 0.5) {
-            type = 'id';
-            typeLabel = '📞 شناسه / کد / تماس';
-        } else if (nonEmpty.length > 0 && numCount / nonEmpty.length >= 0.65) {
-            type = 'metric';
-            typeLabel = '💰 عدد / مقدار تحلیلی';
-        } else if (
-            nonEmpty.length > 0 &&
-            (uniqueCount <= Math.min(25, Math.ceil(nonEmpty.length * 0.75)) || (nonEmpty.length <= 10 && uniqueCount < nonEmpty.length))
-        ) {
-            type = 'category';
-            typeLabel = '🏷️ دسته‌بندی / گروه';
-        }
-
-        return { header: h, type, typeLabel, fillRate, uniqueCount, emptyCount: total - nonEmpty.length };
-    });
-
-    // اگر فقط یک ستون عددی داریم که به عنوان ردیف تشخیص داده شده و هیچ متریک دیگری نیست، اجازه بده تحلیل شود
-    const hasMetric = rawProfiles.some(p => p.type === 'metric');
-    if (!hasMetric) {
-        const fallbackNum = rawProfiles.find(p => p.type === 'id' && !/تلفن|موبایل|phone/i.test(p.header));
-        if (fallbackNum) {
-            fallbackNum.type = 'metric';
-            fallbackNum.typeLabel = '🔢 مقدار عددی';
-        }
-    }
-
-    return rawProfiles;
-}
-
-function buildActiveSheetModel(preserveSelections = false) {
-    const matrix = STATE.sheets[STATE.activeSheet] || [];
-    if (!matrix.length) return;
-
-    let headers = [];
-    let bodyRows = [];
-
-    if (STATE.hasHeader && matrix.length > 1) {
-        headers = matrix[0].map((c, i) => String(c ?? '').trim() || `ستون ${i + 1}`);
-        bodyRows = matrix.slice(1);
-    } else {
-        const maxCols = Math.max(...matrix.map(r => r.length));
-        headers = Array.from({ length: maxCols }, (_, i) => {
-            const sample = String(matrix[0]?.[i] ?? '').trim().slice(0, 14);
-            return `ستون ${i + 1}${sample ? ` (${sample})` : ''}`;
-        });
-        bodyRows = matrix;
-    }
-
-    // یکتاسازی نام ستون‌ها
-    const counts = {};
-    headers = headers.map(h => {
-        if (counts[h]) { counts[h]++; return `${h} (${counts[h]})`; }
-        counts[h] = 1;
-        return h;
-    });
-
-    const rows = bodyRows.map(r => {
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = r[i] !== undefined && r[i] !== null ? String(r[i]).trim() : ''; });
-        return obj;
-    });
-
-    STATE.headers = headers;
-    STATE.rows = rows;
-    STATE.profiles = profileAllColumns(headers, rows);
-
-    if (!preserveSelections) {
-        const metrics = STATE.profiles.filter(p => p.type === 'metric');
-        const cats = STATE.profiles.filter(p => p.type === 'category');
-        const entities = STATE.profiles.filter(p => p.type === 'entity');
-        const dates = STATE.profiles.filter(p => p.type === 'date');
-
-        // اگر چند ستون عددی هست، ستونی که نامش مبلغ/فروش/جمع است اولویت دارد
-        const preferredMetric = metrics.find(m => /مبلغ|جمع|کل|فروش|قیمت|سود|خالص|total|amount|price|sales/i.test(m.header)) || metrics[0];
-
-        STATE.selected = {
-            metric: preferredMetric ? preferredMetric.header : COUNT_MODE,
-            cat: cats[0]?.header || entities[0]?.header || headers[0] || '',
-            entity: entities[0]?.header || cats[0]?.header || headers[0] || '',
-            date: dates[0]?.header || ''
-        };
-    }
-
-    ACTIVE_FILTER = { type: null, value: null, label: '' };
-    TABLE_STATE.page = 1;
-}
-
-// ===== خواندن هر نوع فایل ورودی =====
-function parseUploadedFile(file) {
-    const name = file.name.toLowerCase();
-    const reader = new FileReader();
-
-    reader.onload = e => {
-        try {
-            const sheetsMap = {};
-
-            if (name.endsWith('.json')) {
-                const txt = new TextDecoder('utf-8').decode(e.target.result);
-                const parsed = JSON.parse(txt);
-                const arr = Array.isArray(parsed) ? parsed : (parsed.customers || parsed.rows || parsed.data || Object.values(parsed).find(Array.isArray) || []);
-                if (!arr.length) throw new Error('فایل JSON فاقد رکورد است');
-                const cols = Object.keys(arr[0]);
-                sheetsMap['JSON_Data'] = [cols, ...arr.map(o => cols.map(c => o[c] ?? ''))];
-
-            } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.xlsm')) {
-                const bytes = new Uint8Array(e.target.result);
-                const wb = XLSX.read(bytes, { type: 'array', cellDates: true });
-                wb.SheetNames.forEach(sn => {
-                    const raw = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
-                    const cleaned = cleanSheetMatrix(raw);
-                    if (cleaned.length > 0) sheetsMap[sn] = cleaned;
-                });
-
-            } else {
-                const txt = new TextDecoder('utf-8').decode(e.target.result);
-                const lines = txt.split(/\r?\n/).filter(l => l.trim() !== '');
-                let sep = ',';
-                if (lines[0]?.split('\t').length > lines[0]?.split(',').length) sep = '\t';
-                else if (lines[0]?.split(';').length > lines[0]?.split(',').length) sep = ';';
-                const raw = lines.map(line => {
-                    const out = []; let cur = '', q = false;
-                    for (const ch of line) {
-                        if (ch === '"') q = !q;
-                        else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; }
-                        else cur += ch;
-                    }
-                    out.push(cur.trim());
-                    return out;
-                });
-                sheetsMap['CSV_Data'] = cleanSheetMatrix(raw);
-            }
-
-            const sheetNames = Object.keys(sheetsMap);
-            if (!sheetNames.length) throw new Error('هیچ داده معتبری در فایل پیدا نشد!');
-
-            STATE.fileName = file.name;
-            STATE.sheets = sheetsMap;
-            STATE.activeSheet = sheetNames[0];
-            STATE.hasHeader = detectHasHeader(sheetsMap[STATE.activeSheet]);
-
-            buildActiveSheetModel(false);
-            renderEverything();
-            persistState();
-            showToast(`✅ فایل "${file.name}" هوشمندانه تحلیل و ذخیره شد!`);
-
-        } catch (err) {
-            console.error(err);
-            setStatus('error', 'خطا در پردازش فایل');
-            showToast('❌ ' + err.message, 'err');
-        }
-    };
-
-    reader.readAsArrayBuffer(file);
-}
-
-// ===== توابع آماری پیشرفته =====
-function calcStats(nums) {
-    if (!nums.length) return { count: 0, sum: 0, mean: 0, median: 0, min: 0, max: 0, std: 0 };
-    const sorted = [...nums].sort((a, b) => a - b);
-    const count = nums.length;
-    const sum = nums.reduce((a, b) => a + b, 0);
-    const mean = sum / count;
-    const mid = Math.floor(count / 2);
-    const median = count % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-    const variance = nums.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0) / count;
-    return { count, sum, mean, median, min: sorted[0], max: sorted[count - 1], std: Math.sqrt(variance) };
-}
-
-function calcLinearRegression(yValues) {
-    const n = yValues.length;
-    if (n < 2) return { slope: 0, trendPoints: yValues, pctChange: 0 };
-    let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
-    for (let i = 0; i < n; i++) {
-        sumX += i; sumY += yValues[i];
-        sumXY += i * yValues[i]; sumXX += i * i;
-    }
-    const denom = (n * sumXX - sumX * sumX) || 1;
-    const slope = (n * sumXY - sumX * sumY) / denom;
-    const intercept = (sumY - slope * sumX) / n;
-    const trendPoints = yValues.map((_, i) => Math.max(0, intercept + slope * i));
-
-    // مقایسه میانگین نیمه دوم نسبت به نیمه اول
-    const half = Math.floor(n / 2);
-    const firstHalfAvg = yValues.slice(0, half).reduce((a, b) => a + b, 0) / (half || 1);
-    const secondHalfAvg = yValues.slice(half).reduce((a, b) => a + b, 0) / ((n - half) || 1);
-    const pctChange = firstHalfAvg !== 0 ? ((secondHalfAvg - firstHalfAvg) / Math.abs(firstHalfAvg)) * 100 : 0;
-
-    return { slope, trendPoints, pctChange };
-}
-
-function calcCorrelation(arrX, arrY) {
-    const n = arrX.length;
-    if (n < 3) return 0;
-    const meanX = arrX.reduce((a, b) => a + b, 0) / n;
-    const meanY = arrY.reduce((a, b) => a + b, 0) / n;
-    let num = 0, denX = 0, denY = 0;
-    for (let i = 0; i < n; i++) {
-        const dx = arrX[i] - meanX, dy = arrY[i] - meanY;
-        num += dx * dy; denX += dx * dx; denY += dy * dy;
-    }
-    return (denX && denY) ? num / Math.sqrt(denX * denY) : 0;
-}
-
-// ===== رندر کل داشبورد =====
+// ==================== رندر کل داشبورد ====================
 function renderEverything() {
     if (!STATE.rows.length) {
         $('dropZone').style.display = 'block';
@@ -1102,21 +1033,14 @@ function renderEverything() {
         setStatus('idle', 'آماده دریافت فایل');
         return;
     }
-
     $('dropZone').style.display = 'none';
     $('appWorkspace').style.display = 'block';
-
-    // متادیتای بالا
     $('lblFileName').textContent = STATE.fileName;
     $('lblTotalRows').textContent = fmt(STATE.rows.length);
     $('lblTotalCols').textContent = fmt(STATE.headers.length);
     $('chkHeader').checked = STATE.hasHeader;
-
-    const avgHealth = STATE.profiles.length
-        ? Math.round(STATE.profiles.reduce((a, p) => a + p.fillRate, 0) / STATE.profiles.length)
-        : 100;
-    $('lblHealthBadge').textContent = `🩺 تکمیل داده: %${fmt(avgHealth)}`;
-
+    const avgHealth = STATE.profiles.length ? Math.round(STATE.profiles.reduce((a, p) => a + p.fillRate, 0) / STATE.profiles.length) : 100;
+    $('lblHealthBadge').textContent = `🩺 تکمیل: %${fmt(avgHealth)}`;
     renderSheetTabs();
     renderSelectControls();
     renderDataDNA();
@@ -1129,60 +1053,37 @@ function renderSheetTabs() {
     const box = $('sheetTabs');
     if (names.length <= 1) { box.style.display = 'none'; return; }
     box.style.display = 'flex';
-    box.innerHTML = `<span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">📑 شیت‌های اکسل:</span>` +
+    box.innerHTML = `<span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">📑 شیت‌ها:</span>` +
         names.map(sn => `<button class="sheet-btn ${sn === STATE.activeSheet ? 'active' : ''}" onclick="switchSheet('${sn.replace(/'/g, "\\'")}')">${sn}</button>`).join('');
 }
 
-window.switchSheet = function(sheetName) {
-    STATE.activeSheet = sheetName;
-    STATE.hasHeader = detectHasHeader(STATE.sheets[sheetName]);
+window.switchSheet = function(sn) {
+    STATE.activeSheet = sn;
+    STATE.hasHeader = detectHasHeader(STATE.sheets[sn]);
     buildActiveSheetModel(false);
-    renderEverything();
-    persistState();
-    showToast(`📑 شیت "${sheetName}" فعال و تحلیل شد`);
+    renderEverything(); persistState();
 };
 
 function renderSelectControls() {
-    const metricOpts = `<option value="${COUNT_MODE}" ${STATE.selected.metric === COUNT_MODE ? 'selected' : ''}>📊 تعداد رکوردها (فراوانی مشتریان)</option>` +
+    $('selMetric').innerHTML = `<option value="${COUNT_MODE}" ${STATE.selected.metric === COUNT_MODE ? 'selected' : ''}>📊 تعداد رکوردها</option>` +
         STATE.headers.map(h => `<option value="${h}" ${STATE.selected.metric === h ? 'selected' : ''}>💰 ${h}</option>`).join('');
-    $('selMetric').innerHTML = metricOpts;
-
-    const makeOpts = (sel, allowEmpty = false) =>
-        (allowEmpty ? '<option value="">— ندارد / خودکار —</option>' : '') +
-        STATE.headers.map(h => `<option value="${h}" ${sel === h ? 'selected' : ''}>${h}</option>`).join('');
-
-    $('selCategory').innerHTML = makeOpts(STATE.selected.cat, true);
-    $('selEntity').innerHTML = makeOpts(STATE.selected.entity, true);
-    $('selDate').innerHTML = makeOpts(STATE.selected.date, true);
+    const opts = (sel) => '<option value="">— ندارد —</option>' + STATE.headers.map(h => `<option value="${h}" ${sel === h ? 'selected' : ''}>${h}</option>`).join('');
+    $('selCategory').innerHTML = opts(STATE.selected.cat);
+    $('selEntity').innerHTML = opts(STATE.selected.entity);
+    $('selDate').innerHTML = opts(STATE.selected.date);
 }
 
 function renderDataDNA() {
-    $('dnaContainer').innerHTML = STATE.profiles.map(p => `
-        <div class="dna-card dna-${p.type}">
+    $('dnaContainer').innerHTML = STATE.profiles.map(p =>
+        `<div class="dna-card dna-${p.type}">
             <span class="dna-type">${p.typeLabel}</span>
             <div class="dna-name" title="${p.header}">${p.header}</div>
-            <div class="dna-stats">
-                <span>یکتا: <b>${fmt(p.uniqueCount)}</b></span>
-                <span>پر بودن: <b>%${fmt(p.fillRate)}</b></span>
-            </div>
-        </div>
-    `).join('');
+            <div class="dna-stats"><span>یکتا: <b>${fmt(p.uniqueCount)}</b></span><span>پر: <b>%${fmt(p.fillRate)}</b></span></div>
+        </div>`
+    ).join('');
 }
 
-// ===== هسته اصلی محاسبات، روندها، بخش‌بندی و نمودارها =====
-function getRowMetricValue(row, metricCol) {
-    if (metricCol === COUNT_MODE) return 1;
-    const v = parseSmartNumber(row[metricCol]);
-    return isNaN(v) ? 0 : v;
-}
-
-function classifyCustomerTier(val, stats) {
-    if (stats.std === 0) return 'mid';
-    if (val >= stats.mean + 0.35 * stats.std) return 'vip';
-    if (val < stats.mean - 0.35 * stats.std) return 'low';
-    return 'mid';
-}
-
+// ==================== هسته تحلیل ====================
 function runSmartAnalytics() {
     const metricCol = $('selMetric').value;
     const catCol = $('selCategory').value;
@@ -1190,33 +1091,24 @@ function runSmartAnalytics() {
     const dateCol = $('selDate').value;
     const isCountMode = metricCol === COUNT_MODE;
     const metricLabel = isCountMode ? 'تعداد مشتریان' : metricCol;
-
     STATE.selected = { metric: metricCol, cat: catCol, entity: entityCol, date: dateCol };
 
-    // آمار پایه روی کل داده‌ها (برای طبقه‌بندی مشتریان و چیپ‌های فیلتر)
     const allValues = STATE.rows.map(r => getRowMetricValue(r, metricCol));
     const globalStats = calcStats(allValues);
 
-    // ساخت نوار فیلتر زنده
     renderLiveFilterChips(catCol);
 
-    // اعمال فیلتر زنده در صورت انتخاب کاربر
     const activeRows = STATE.rows.filter(r => {
         if (!ACTIVE_FILTER.type) return true;
-        if (ACTIVE_FILTER.type === 'cat' && catCol) {
-            return (r[catCol] || 'نامشخص') === ACTIVE_FILTER.value;
-        }
-        if (ACTIVE_FILTER.type === 'tier') {
-            const v = getRowMetricValue(r, metricCol);
-            return classifyCustomerTier(v, globalStats) === ACTIVE_FILTER.value;
-        }
+        if (ACTIVE_FILTER.type === 'cat' && catCol) return (r[catCol] || 'نامشخص') === ACTIVE_FILTER.value;
+        if (ACTIVE_FILTER.type === 'tier') return classifyCustomerTier(getRowMetricValue(r, metricCol), globalStats) === ACTIVE_FILTER.value;
         return true;
     });
 
     const enriched = activeRows.map((r, i) => ({
         raw: r,
         val: getRowMetricValue(r, metricCol),
-        cat: catCol ? (r[catCol] || 'نامشخص') : 'کل داده‌ها',
+        cat: catCol ? (r[catCol] || 'نامشخص') : 'کل',
         name: entityCol ? (r[entityCol] || `ردیف ${i + 1}`) : `ردیف ${i + 1}`,
         dateRaw: dateCol ? r[dateCol] : '',
         dateNorm: dateCol ? normalizeDateKey(r[dateCol]) : ''
@@ -1225,89 +1117,71 @@ function runSmartAnalytics() {
     const vals = enriched.map(e => e.val);
     const st = calcStats(vals);
 
-    // ۱. بروزرسانی کارت‌های KPI
     $('kpiCount').textContent = fmt(st.count);
-    $('kpiCountSub').textContent = ACTIVE_FILTER.type ? `فیلتر فعال: ${ACTIVE_FILTER.label}` : `از کل ${fmt(STATE.rows.length)} رکورد فایل`;
+    $('kpiCountSub').textContent = ACTIVE_FILTER.type ? `فیلتر: ${ACTIVE_FILTER.label}` : `از ${fmt(STATE.rows.length)} رکورد`;
     $('kpiSumTitle').textContent = isCountMode ? '📊 مجموع فراوانی' : `💰 مجموع (${metricCol})`;
     $('kpiSum').textContent = fmt(st.sum, 1);
-    $('kpiSumSub').textContent = isCountMode ? 'بر اساس شمارش رکوردها' : `انحراف معیار: ${fmt(st.std, 1)}`;
+    $('kpiSumSub').textContent = isCountMode ? 'بر اساس شمارش' : `انحراف معیار: ${fmt(st.std, 1)}`;
     $('kpiAvg').textContent = isCountMode ? '۱' : fmt(st.mean, 1);
-    $('kpiMedianSub').textContent = `میانه (وسط داده‌ها): ${fmt(st.median, 1)}`;
+    $('kpiMedianSub').textContent = `میانه: ${fmt(st.median, 1)}`;
     $('kpiMax').textContent = fmt(st.max, 1);
-    $('kpiMinSub').textContent = `کمترین مقدار: ${fmt(st.min, 1)}`;
+    $('kpiMinSub').textContent = `کمترین: ${fmt(st.min, 1)}`;
 
-    // ۲. آماده‌سازی سری زمانی / ترتیب رکوردها برای کشف روند
     let trendLabels = [], trendSeries = [];
     if (dateCol) {
         const dMap = {};
-        enriched.filter(e => e.dateNorm).forEach(e => {
-            dMap[e.dateNorm] = (dMap[e.dateNorm] || 0) + e.val;
-        });
+        enriched.filter(e => e.dateNorm).forEach(e => { dMap[e.dateNorm] = (dMap[e.dateNorm] || 0) + e.val; });
         trendLabels = Object.keys(dMap).sort();
         trendSeries = trendLabels.map(k => dMap[k]);
     }
     if (trendLabels.length < 2) {
-        const sampleSlice = enriched.slice(0, 60);
-        trendLabels = sampleSlice.map(e => e.name.slice(0, 18));
-        trendSeries = sampleSlice.map(e => e.val);
+        const slice = enriched.slice(0, 60);
+        trendLabels = slice.map(e => e.name.slice(0, 18));
+        trendSeries = slice.map(e => e.val);
     }
 
     const reg = calcLinearRegression(trendSeries);
-    if (Math.abs(reg.pctChange) < 4 || isCountMode && !dateCol) {
+    if (Math.abs(reg.pctChange) < 4 || (isCountMode && !dateCol)) {
         $('kpiTrend').textContent = '⚖️ متعادل';
         $('kpiTrend').className = 'kpi-val c-amber';
-        $('kpiTrendSub').textContent = 'نوسان یکنواخت در طول داده‌ها';
+        $('kpiTrendSub').textContent = 'نوسان یکنواخت';
     } else if (reg.pctChange > 0) {
         $('kpiTrend').textContent = `📈 صعودی (+%${fmt(Math.abs(reg.pctChange), 1)})`;
         $('kpiTrend').className = 'kpi-val c-emerald';
-        $('kpiTrendSub').textContent = 'رشد نیمه دوم نسبت به نیمه اول';
+        $('kpiTrendSub').textContent = 'رشد نیمه دوم';
     } else {
         $('kpiTrend').textContent = `📉 نزولی (-%${fmt(Math.abs(reg.pctChange), 1)})`;
         $('kpiTrend').className = 'kpi-val c-rose';
-        $('kpiTrendSub').textContent = 'کاهش نیمه دوم نسبت به نیمه اول';
+        $('kpiTrendSub').textContent = 'کاهش نیمه دوم';
     }
 
-    // ۳. گروه‌بندی دسته‌بندی اصلی
     const catGroups = {};
     enriched.forEach(e => {
         if (!catGroups[e.cat]) catGroups[e.cat] = { count: 0, sum: 0 };
-        catGroups[e.cat].count++;
-        catGroups[e.cat].sum += e.val;
+        catGroups[e.cat].count++; catGroups[e.cat].sum += e.val;
     });
     const sortedCats = Object.entries(catGroups).sort((a, b) => b[1].sum - a[1].sum);
 
-    // ۴. تولید تحلیل‌های هوشمند نوشتاری (Smart Insights)
     renderSmartInsights(enriched, st, sortedCats, reg, isCountMode, metricLabel, dateCol);
-
-    // ۵. بخش‌بندی مشتریان (Segmentation)
     renderCustomerSegmentation(isCountMode, globalStats, metricLabel);
-
-    // ۶. رسم ۵ نمودار تحلیلی
     renderAllCharts(enriched, sortedCats, trendLabels, trendSeries, reg.trendPoints, st, metricLabel, dateCol);
-
-    // ۷. بروزرسانی جدول کامل
     renderDataTable();
 }
 
 function renderLiveFilterChips(catCol) {
     const bar = $('liveFilterBar');
     if (!catCol) { bar.style.display = 'none'; return; }
-
     const counts = {};
-    STATE.rows.forEach(r => {
-        const k = r[catCol] || 'نامشخص';
-        counts[k] = (counts[k] || 0) + 1;
-    });
+    STATE.rows.forEach(r => { const k = r[catCol] || 'نامشخص'; counts[k] = (counts[k] || 0) + 1; });
     const topCats = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 12);
     if (topCats.length <= 1 && !ACTIVE_FILTER.type) { bar.style.display = 'none'; return; }
-
     bar.style.display = 'flex';
     $('filterChipsContainer').innerHTML =
-        `<span style="font-size:0.8rem; font-weight:800; color:var(--primary);">🎯 فیلتر فوری (${catCol}):</span>` +
-        `<span class="chip ${!ACTIVE_FILTER.type ? 'active' : ''}" onclick="applyQuickFilter(null, null, '')">همه (${fmt(STATE.rows.length)})</span>` +
-        topCats.map(([cName, cnt]) => {
-            const isAct = ACTIVE_FILTER.type === 'cat' && ACTIVE_FILTER.value === cName;
-            return `<span class="chip ${isAct ? 'active' : ''}" onclick="applyQuickFilter('cat', '${cName.replace(/'/g, "\\'")}', '${cName.replace(/'/g, "\\'")}')">${cName} (${fmt(cnt)})</span>`;
+        `<span style="font-size:0.8rem;font-weight:800;color:var(--primary);">🎯 فیلتر (${catCol}):</span>` +
+        `<span class="chip ${!ACTIVE_FILTER.type ? 'active' : ''}" onclick="applyQuickFilter(null,null,'')">همه (${fmt(STATE.rows.length)})</span>` +
+        topCats.map(([n, c]) => {
+            const act = ACTIVE_FILTER.type === 'cat' && ACTIVE_FILTER.value === n;
+            return `<span class="chip ${act ? 'active' : ''}" onclick="applyQuickFilter('cat','${n.replace(/'/g, "\\'")}','${n.replace(/'/g, "\\'")}')">${n} (${fmt(c)})</span>`;
         }).join('');
 }
 
@@ -1317,439 +1191,336 @@ window.applyQuickFilter = function(type, value, label) {
     runSmartAnalytics();
 };
 
-// ===== تولید خودکار جملات تحلیلی هوشمند =====
+// ==================== ★ تحلیل هوشمند 4065 ====================
 function renderSmartInsights(enriched, st, sortedCats, reg, isCountMode, metricLabel, dateCol) {
     const insights = [];
 
-    // ۱. تحلیل قطب برتر دسته‌بندی
     if (sortedCats.length > 1 && st.sum > 0) {
-        const [topName, topInfo] = sortedCats[0];
-        const share = ((topInfo.sum / st.sum) * 100).toFixed(1);
-        const [lowName, lowInfo] = sortedCats[sortedCats.length - 1];
-        insights.push({
-            cls: 'ins-info', icon: '🏆',
-            title: `قطب اول داده‌ها: «${topName}»`,
-            desc: `دسته «${topName}» با مجموع ${fmt(topInfo.sum, 1)} (${fmt(topInfo.count)} رکورد) به تنهایی %${share} از کل ${metricLabel} را در اختیار دارد. کمترین سهم مربوط به «${lowName}» (${fmt(lowInfo.sum, 1)}) است.`
-        });
+        const [topN, topI] = sortedCats[0];
+        const share = ((topI.sum / st.sum) * 100).toFixed(1);
+        const [lowN, lowI] = sortedCats[sortedCats.length - 1];
+        insights.push({ cls: 'ins-info', icon: '🏆', title: `قطب اول: «${topN}»`,
+            desc: `دسته «${topN}» با ${fmt(topI.sum, 1)} (${fmt(topI.count)} رکورد) %${share} از کل ${metricLabel} را دارد. کمترین: «${lowN}» (${fmt(lowI.sum, 1)}).` });
     }
 
-    // ۲. تحلیل روند زمانی یا ترتیبی
     if (enriched.length >= 3) {
         if (Math.abs(reg.pctChange) >= 4) {
             const up = reg.pctChange > 0;
-            insights.push({
-                cls: up ? 'ins-up' : 'ins-down',
-                icon: up ? '📈' : '📉',
-                title: up ? 'تشخیص روند صعودی در داده‌ها' : 'تشخیص روند کاهشی در داده‌ها',
-                desc: `بر اساس خط روند ${dateCol ? `زمانی (${dateCol})` : 'رکوردها'}، میانگین مقادیر در نیمه دوم داده‌ها %${fmt(Math.abs(reg.pctChange), 1)} ${up ? 'افزایش' : 'کاهش'} نسبت به نیمه اول نشان می‌دهد.`
-            });
+            insights.push({ cls: up ? 'ins-up' : 'ins-down', icon: up ? '📈' : '📉',
+                title: up ? 'روند صعودی' : 'روند کاهشی',
+                desc: `میانگین نیمه دوم %${fmt(Math.abs(reg.pctChange), 1)} ${up ? 'افزایش' : 'کاهش'} نشان می‌دهد.` });
         } else {
-            insights.push({
-                cls: 'ins-info', icon: '⚖️',
-                title: 'پایداری و تعادل روند',
-                desc: `مقادیر ${metricLabel} دارای ثبات نسبی حول میانگین ${fmt(st.mean, 1)} هستند و نوسان شدید صعودی یا نزولی در کل بازه دیده نمی‌شود.`
-            });
+            insights.push({ cls: 'ins-info', icon: '⚖️', title: 'پایداری روند',
+                desc: `مقادیر حول میانگین ${fmt(st.mean, 1)} ثبات دارند.` });
         }
     }
 
-    // ۳. تحلیل تمرکز پارتو (۸۰/۲۰) و برترین مشتری
     if (!isCountMode && enriched.length >= 4 && st.sum > 0) {
-        const sortedByVal = [...enriched].sort((a, b) => b.val - a.val);
-        const top20Count = Math.max(1, Math.ceil(enriched.length * 0.2));
-        const top20Sum = sortedByVal.slice(0, top20Count).reduce((a, b) => a + b.val, 0);
-        const paretoShare = ((top20Sum / st.sum) * 100).toFixed(1);
-        const bestRec = sortedByVal[0];
-
-        insights.push({
-            cls: 'ins-warn', icon: '👑',
-            title: `تحلیل تمرکز و پارتو (رکورد برتر: ${bestRec.name})`,
-            desc: `${fmt(top20Count)} رکورد برتر (۲۰٪ بالایی) مجموعاً %${paretoShare} از کل ${metricLabel} را تشکیل می‌دهند. بالاترین رکورد متعلق به «${bestRec.name}» با مقدار ${fmt(bestRec.val, 1)} است.`
-        });
+        const sorted = [...enriched].sort((a, b) => b.val - a.val);
+        const top20 = Math.max(1, Math.ceil(enriched.length * 0.2));
+        const top20Sum = sorted.slice(0, top20).reduce((a, b) => a + b.val, 0);
+        const pct = ((top20Sum / st.sum) * 100).toFixed(1);
+        insights.push({ cls: 'ins-warn', icon: '👑', title: `پارتو - برترین: ${sorted[0].name}`,
+            desc: `${top20} رکورد برتر (۲۰٪) %${pct} از کل را دارند. بالاترین: «${sorted[0].name}» (${fmt(sorted[0].val, 1)}).` });
     }
 
-    // ۴. تشخیص نقاط غیرعادی (Outliers)
     if (!isCountMode && st.std > 0 && enriched.length >= 5) {
-        const threshold = st.mean + 1.8 * st.std;
-        const outliers = enriched.filter(e => e.val > threshold);
-        if (outliers.length > 0) {
-            insights.push({
-                cls: 'ins-up', icon: '⚡',
-                title: `شناسایی ${fmt(outliers.length)} رکورد استثنایی (جهش‌یافته)`,
-                desc: `مشتریانی مثل «${outliers.slice(0, 2).map(o => o.name).join('، ')}» مقداری بسیار بالاتر از میانگین عادی (${fmt(st.mean, 0)}) ثبت کرده‌اند که فرصت ویژه محسوب می‌شوند.`
-            });
+        const th = st.mean + 1.8 * st.std;
+        const outliers = enriched.filter(e => e.val > th);
+        if (outliers.length) {
+            insights.push({ cls: 'ins-up', icon: '⚡', title: `${outliers.length} رکورد استثنایی`,
+                desc: `مثل «${outliers.slice(0, 2).map(o => o.name).join('، ')}» با مقدار بالاتر از ${fmt(st.mean, 0)}.` });
         }
     }
 
-    // ۵. کشف همبستگی بین دو ستون عددی (اگر فایل بیش از ۱ ستون عددی داشته باشد)
+    const payCol = STATE.headers.find(h => /نوع پرداخت/.test(h));
+    if (payCol) {
+        const pm = {};
+        STATE.rows.forEach(r => {
+            const k = r[payCol] || 'نامشخص';
+            if (!pm[k]) pm[k] = { count: 0, sum: 0 };
+            pm[k].count++; pm[k].sum += getRowMetricValue(r, STATE.selected.metric);
+        });
+        const cash = pm['نقد'], check = pm['چک'];
+        if (cash && check) {
+            const total = st.sum || 1;
+            insights.push({ cls: 'ins-info', icon: '💳', title: 'ترکیب پرداخت نقد و چک',
+                desc: `نقد: ${cash.count} سفارش (${fmt(cash.sum, 0)} ریال / %${fmt((cash.sum / total) * 100)}) | چک: ${check.count} سفارش (${fmt(check.sum, 0)} ریال / %${fmt((check.sum / total) * 100)}). ${check.sum > cash.sum ? '⚠️ سهم چک بالاتر' : '✅ بیشتر نقدی'}.` });
+        }
+    }
+
+    const sellerCol = STATE.headers.find(h => /فروشنده/.test(h));
+    if (sellerCol) {
+        const sm = {};
+        STATE.rows.forEach(r => {
+            const k = (r[sellerCol] || '').split('-')[0].trim() || 'نامشخص';
+            if (!sm[k]) sm[k] = { count: 0, sum: 0 };
+            sm[k].count++; sm[k].sum += getRowMetricValue(r, STATE.selected.metric);
+        });
+        const sellers = Object.entries(sm).sort((a, b) => b[1].sum - a[1].sum);
+        if (sellers.length >= 1) {
+            const [n, i] = sellers[0];
+            insights.push({ cls: 'ins-up', icon: '👤', title: `برترین فروشنده: ${n}`,
+                desc: `${i.count} سفارش با مجموع ${fmt(i.sum, 0)} ریال${sellers.length > 1 ? ` | آخرین: ${sellers[sellers.length - 1][0]} (${fmt(sellers[sellers.length - 1][1].sum, 0)})` : ''}` });
+        }
+    }
+
+    const custCol = STATE.headers.find(h => /نام مشتري/.test(h));
+    if (custCol) {
+        const cm = {};
+        STATE.rows.forEach(r => {
+            const k = r[custCol] || 'نامشخص';
+            if (!cm[k]) cm[k] = { count: 0, sum: 0 };
+            cm[k].count++; cm[k].sum += getRowMetricValue(r, STATE.selected.metric);
+        });
+        const custs = Object.entries(cm).sort((a, b) => b[1].sum - a[1].sum);
+        if (custs.length >= 1) {
+            const [n, i] = custs[0];
+            const share = ((i.sum / (st.sum || 1)) * 100).toFixed(1);
+            insights.push({ cls: 'ins-warn', icon: '🏅', title: `برترین مشتری: ${n}`,
+                desc: `${i.count} خرید با ${fmt(i.sum, 0)} ریال (%${share} از کل فروش)${custs.length > 1 ? ` | ضعیف‌ترین: ${custs[custs.length - 1][0]}` : ''}` });
+        }
+    }
+
+    const priceCol = STATE.headers.find(h => h === 'قيمت' || /قیمت/.test(h));
+    const dateC = STATE.headers.find(h => /تاريخ|تاریخ/.test(h));
+    const prodCol = STATE.headers.find(h => /نام كالا|نام کالا/.test(h));
+    if (priceCol && dateC && prodCol) {
+        const pm = {};
+        STATE.rows.forEach(r => {
+            const prod = r[prodCol], price = parseSmartNumber(r[priceCol]), date = normalizeDateKey(r[dateC]);
+            if (prod && !isNaN(price) && date) {
+                if (!pm[prod]) pm[prod] = [];
+                pm[prod].push({ price, date });
+            }
+        });
+        const inflations = [];
+        Object.entries(pm).forEach(([prod, entries]) => {
+            if (entries.length < 2) return;
+            entries.sort((a, b) => a.date.localeCompare(b.date));
+            const first = entries[0].price, last = entries[entries.length - 1].price;
+            if (first > 0 && last > first) inflations.push({ prod, first, last, growth: ((last - first) / first * 100).toFixed(0) });
+        });
+        if (inflations.length > 0) {
+            inflations.sort((a, b) => b.growth - a.growth);
+            const t = inflations[0];
+            insights.push({ cls: 'ins-warn', icon: '📈', title: `تورم قیمت: ${t.prod} +%${t.growth}`,
+                desc: `قیمت از ${fmt(t.first)} به ${fmt(t.last)} رسید. ${inflations.length} محصول رشد داشته.` });
+        }
+    }
+
     const metricCols = STATE.profiles.filter(p => p.type === 'metric');
     if (metricCols.length >= 2 && STATE.rows.length >= 4) {
         const c1 = metricCols[0].header, c2 = metricCols[1].header;
-        const pairs = STATE.rows
-            .map(r => [parseSmartNumber(r[c1]), parseSmartNumber(r[c2])])
-            .filter(([a, b]) => !isNaN(a) && !isNaN(b));
+        const pairs = STATE.rows.map(r => [parseSmartNumber(r[c1]), parseSmartNumber(r[c2])]).filter(([a, b]) => !isNaN(a) && !isNaN(b));
         if (pairs.length >= 4) {
             const corr = calcCorrelation(pairs.map(p => p[0]), pairs.map(p => p[1]));
             const absC = Math.abs(corr);
-            const relation = absC > 0.65 ? (corr > 0 ? 'همبستگی مستقیم قوی' : 'همبستگی معکوس قوی')
-                           : absC > 0.3 ? 'رابطه نسبی' : 'مستقل از یکدیگر';
-            insights.push({
-                cls: 'ins-info', icon: '🔗',
-                title: `رابطه «${c1}» و «${c2}»`,
-                desc: `ضریب همبستگی بین این دو ستون ${(corr * 100).toFixed(0)}٪ است که نشان‌دهنده «${relation}» بین این دو شاخص در داده‌های شماست.`
-            });
+            const rel = absC > 0.65 ? (corr > 0 ? 'همبستگی مستقیم قوی' : 'همبستگی معکوس قوی') : absC > 0.3 ? 'رابطه نسبی' : 'مستقل';
+            insights.push({ cls: 'ins-info', icon: '🔗', title: `رابطه «${c1}» و «${c2}»`,
+                desc: `ضریب همبستگی: ${(corr * 100).toFixed(0)}٪ = «${rel}»` });
         }
     }
 
-    // ۶. بررسی سلامت و سلول‌های خالی
-    const incompleteCols = STATE.profiles.filter(p => p.emptyCount > 0);
-    if (incompleteCols.length > 0) {
-        insights.push({
-            cls: 'ins-warn', icon: '🩺',
-            title: 'کنترل کیفیت و نواقص فایل',
-            desc: `در ${fmt(incompleteCols.length)} ستون (از جمله «${incompleteCols[0].header}») مقادیر خالی وجود دارد که سیستم به صورت خودکار آن‌ها را مدیریت کرد.`
-        });
+    const inc = STATE.profiles.filter(p => p.emptyCount > 0);
+    if (inc.length > 0) {
+        insights.push({ cls: 'ins-warn', icon: '🩺', title: 'کنترل کیفیت',
+            desc: `${inc.length} ستون (مثل «${inc[0].header}») مقادیر خالی دارند.` });
     }
 
-    $('insightsContainer').innerHTML = insights.map(it => `
-        <div class="insight-box ${it.cls}">
+    $('insightsContainer').innerHTML = insights.map(it =>
+        `<div class="insight-box ${it.cls}">
             <div class="insight-icon">${it.icon}</div>
-            <div class="insight-body">
-                <h4>${it.title}</h4>
-                <p>${it.desc}</p>
-            </div>
-        </div>
-    `).join('');
+            <div class="insight-body"><h4>${it.title}</h4><p>${it.desc}</p></div>
+        </div>`
+    ).join('');
 }
 
-// ===== بخش‌بندی بصری مشتریان (VIP / نقره‌ای / برنزی) =====
+// ==================== بخش‌بندی مشتریان ====================
 function renderCustomerSegmentation(isCountMode, globalStats, metricLabel) {
     const card = $('segmentationCard');
-    if (isCountMode || globalStats.std === 0 || STATE.rows.length < 3) {
-        card.style.display = 'none';
-        return;
-    }
+    if (isCountMode || globalStats.std === 0 || STATE.rows.length < 3) { card.style.display = 'none'; return; }
     card.style.display = 'block';
-
     const metricCol = STATE.selected.metric;
     const tiers = {
-        vip: { key: 'vip', title: '👑 طبقه ویژه (طلایی / VIP)', color: '#d97706', cls: 'seg-vip', count: 0, sum: 0 },
-        mid: { key: 'mid', title: '⭐ طبقه میان‌رده (نقره‌ای)', color: '#475569', cls: 'seg-mid', count: 0, sum: 0 },
-        low: { key: 'low', title: '🌱 طبقه پایه (برنزی)', color: '#ea580c', cls: 'seg-low', count: 0, sum: 0 }
+        vip: { key: 'vip', title: '👑 طبقه ویژه (VIP)', color: '#d97706', cls: 'seg-vip', count: 0, sum: 0 },
+        mid: { key: 'mid', title: '⭐ طبقه میان‌رده', color: '#475569', cls: 'seg-mid', count: 0, sum: 0 },
+        low: { key: 'low', title: '🌱 طبقه پایه', color: '#ea580c', cls: 'seg-low', count: 0, sum: 0 }
     };
-
     STATE.rows.forEach(r => {
         const v = getRowMetricValue(r, metricCol);
         const t = classifyCustomerTier(v, globalStats);
-        tiers[t].count++;
-        tiers[t].sum += v;
+        tiers[t].count++; tiers[t].sum += v;
     });
-
     const total = STATE.rows.length || 1;
     $('segmentationContainer').innerHTML = Object.values(tiers).map(t => {
         const pct = Math.round((t.count / total) * 100);
-        const sumShare = globalStats.sum > 0 ? Math.round((t.sum / globalStats.sum) * 100) : 0;
-        const activeBorder = (ACTIVE_FILTER.type === 'tier' && ACTIVE_FILTER.value === t.key) ? 'outline: 3px solid var(--primary);' : '';
-        return `
-            <div class="seg-card ${t.cls}" style="${activeBorder}" onclick="applyQuickFilter('tier', '${t.key}', '${t.title}')">
-                <div class="seg-head">
-                    <span>${t.title}</span>
-                    <span>${fmt(t.count)} مشتری (%${fmt(pct)})</span>
-                </div>
-                <div class="seg-bar-bg">
-                    <div class="seg-bar-fill" style="width:${pct}%; background:${t.color};"></div>
-                </div>
-                <div style="font-size:0.78rem; display:flex; justify-content:space-between; color:#334155;">
-                    <span>مجموع ${metricLabel}: <b>${fmt(t.sum, 0)}</b></span>
-                    <span>سهم مالی: <b>%${fmt(sumShare)}</b></span>
-                </div>
+        const share = globalStats.sum > 0 ? Math.round((t.sum / globalStats.sum) * 100) : 0;
+        const act = (ACTIVE_FILTER.type === 'tier' && ACTIVE_FILTER.value === t.key) ? 'outline:3px solid var(--primary);' : '';
+        return `<div class="seg-card ${t.cls}" style="${act}" onclick="applyQuickFilter('tier','${t.key}','${t.title}')">
+            <div class="seg-head"><span>${t.title}</span><span>${fmt(t.count)} (%${fmt(pct)})</span></div>
+            <div class="seg-bar-bg"><div class="seg-bar-fill" style="width:${pct}%;background:${t.color};"></div></div>
+            <div style="font-size:0.78rem;display:flex;justify-content:space-between;color:#334155;">
+                <span>مجموع: <b>${fmt(t.sum, 0)}</b></span><span>سهم: <b>%${fmt(share)}</b></span>
             </div>
-        `;
+        </div>`;
     }).join('');
 }
 
-// ===== رسم ۵ نمودار تعاملی =====
-function destroyChart(key) {
-    if (CHARTS[key]) { CHARTS[key].destroy(); CHARTS[key] = null; }
-}
+// ==================== نمودارها ====================
+function destroyChart(key) { if (CHARTS[key]) { CHARTS[key].destroy(); CHARTS[key] = null; } }
 
 function renderAllCharts(enriched, sortedCats, trendLabels, trendSeries, trendLine, st, metricLabel, dateCol) {
     const palette = ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#64748b'];
     Chart.defaults.font.family = "'Vazirmatn', 'Segoe UI', Tahoma, sans-serif";
 
-    // ۱. نمودار روند + خط رگرسیون
-    $('trendChartTitle').textContent = dateCol
-        ? `📈 روند زمانی «${metricLabel}» بر اساس (${dateCol}) + خط تشخیص روند`
-        : `📈 نمودار نوسان «${metricLabel}» در بین مشتریان + خط تشخیص روند`;
-
+    $('trendChartTitle').textContent = dateCol ? `📈 روند «${metricLabel}» (${dateCol}) + خط روند` : `📈 نوسان «${metricLabel}» + خط روند`;
     destroyChart('trend');
     CHARTS.trend = new Chart($('chartTrend'), {
         type: 'line',
-        data: {
-            labels: trendLabels,
-            datasets: [
-                {
-                    label: metricLabel,
-                    data: trendSeries,
-                    borderColor: '#4f46e5',
-                    backgroundColor: 'rgba(79, 70, 229, 0.12)',
-                    borderWidth: 3, fill: true, tension: 0.35, pointRadius: 4, pointHoverRadius: 6
-                },
-                {
-                    label: 'خط روند کلی (Trendline)',
-                    data: trendLine,
-                    borderColor: '#ef4444',
-                    borderWidth: 2, borderDash: [6, 6], pointRadius: 0, fill: false
-                }
-            ]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { position: 'top' } },
-            scales: { y: { beginAtZero: true } }
-        }
+        data: { labels: trendLabels, datasets: [
+            { label: metricLabel, data: trendSeries, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.12)', borderWidth: 3, fill: true, tension: 0.35, pointRadius: 4, pointHoverRadius: 6 },
+            { label: 'خط روند', data: trendLine, borderColor: '#ef4444', borderWidth: 2, borderDash: [6, 6], pointRadius: 0, fill: false }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true } } }
     });
 
-    // ۲. نمودار دونات سهم دسته‌ها (حداکثر ۱۰ دسته برتر + سایر)
     let pieCats = sortedCats.slice(0, 9);
     if (sortedCats.length > 9) {
-        const restSum = sortedCats.slice(9).reduce((a, c) => a + c[1].sum, 0);
-        const restCnt = sortedCats.slice(9).reduce((a, c) => a + c[1].count, 0);
-        pieCats.push(['سایر دسته‌ها', { sum: restSum, count: restCnt }]);
+        const rs = sortedCats.slice(9).reduce((a, c) => a + c[1].sum, 0);
+        const rc = sortedCats.slice(9).reduce((a, c) => a + c[1].count, 0);
+        pieCats.push(['سایر', { sum: rs, count: rc }]);
     }
-    const cLabels = pieCats.map(c => c[0]);
-    const cVals = pieCats.map(c => c[1].sum);
-    const cColors = cLabels.map((_, i) => palette[i % palette.length]);
+    const cL = pieCats.map(c => c[0]), cV = pieCats.map(c => c[1].sum), cC = cL.map((_, i) => palette[i % palette.length]);
 
     destroyChart('pie');
     CHARTS.pie = new Chart($('chartPie'), {
         type: 'doughnut',
-        data: { labels: cLabels, datasets: [{ data: cVals, backgroundColor: cColors, borderWidth: 2, borderColor: '#fff' }] },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
-        }
+        data: { labels: cL, datasets: [{ data: cV, backgroundColor: cC, borderWidth: 2, borderColor: '#fff' }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
     });
 
-    // ۳. نمودار میله‌ای مقایسه دسته‌ها
     destroyChart('bar');
     CHARTS.bar = new Chart($('chartBar'), {
         type: 'bar',
-        data: {
-            labels: cLabels,
-            datasets: [{ label: metricLabel, data: cVals, backgroundColor: cColors, borderRadius: 8 }]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true } }
-        }
+        data: { labels: cL, datasets: [{ label: metricLabel, data: cV, backgroundColor: cC, borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
     });
 
-    // ۴. نمودار افقی ۱۰ مشتری/رکورد برتر
     const top10 = [...enriched].sort((a, b) => b.val - a.val).slice(0, 10);
     destroyChart('top');
     CHARTS.top = new Chart($('chartTop'), {
         type: 'bar',
-        data: {
-            labels: top10.map(t => t.name.slice(0, 22)),
-            datasets: [{ label: metricLabel, data: top10.map(t => t.val), backgroundColor: '#10b981', borderRadius: 6 }]
-        },
-        options: {
-            indexAxis: 'y',
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { x: { beginAtZero: true } }
-        }
+        data: { labels: top10.map(t => t.name.slice(0, 22)), datasets: [{ label: metricLabel, data: top10.map(t => t.val), backgroundColor: '#10b981', borderRadius: 6 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
     });
 
-    // ۵. هیستوگرام توزیع بازه‌های مقادیر
     destroyChart('hist');
-    const bucketCount = Math.min(6, Math.max(3, Math.ceil(Math.sqrt(enriched.length))));
-    let hLabels = [], hCounts = [];
-
-    if (st.max === st.min) {
-        hLabels = [`مقدار ${fmt(st.max)}`];
-        hCounts = [enriched.length];
-    } else {
-        const step = (st.max - st.min) / bucketCount;
-        hCounts = Array(bucketCount).fill(0);
-        hLabels = Array.from({ length: bucketCount }, (_, i) => {
-            const from = Math.round(st.min + i * step);
-            const to = Math.round(st.min + (i + 1) * step);
-            return `${fmt(from)} تا ${fmt(to)}`;
-        });
-        enriched.forEach(e => {
-            let idx = Math.floor((e.val - st.min) / step);
-            if (idx >= bucketCount) idx = bucketCount - 1;
-            if (idx < 0) idx = 0;
-            hCounts[idx]++;
-        });
+    const bc = Math.min(6, Math.max(3, Math.ceil(Math.sqrt(enriched.length))));
+    let hL = [], hC = [];
+    if (st.max === st.min) { hL = [`${fmt(st.max)}`]; hC = [enriched.length]; }
+    else {
+        const step = (st.max - st.min) / bc;
+        hC = Array(bc).fill(0);
+        hL = Array.from({ length: bc }, (_, i) => `${fmt(Math.round(st.min + i * step))} تا ${fmt(Math.round(st.min + (i + 1) * step))}`);
+        enriched.forEach(e => { let idx = Math.floor((e.val - st.min) / step); if (idx >= bc) idx = bc - 1; if (idx < 0) idx = 0; hC[idx]++; });
     }
-
     CHARTS.hist = new Chart($('chartHist'), {
         type: 'bar',
-        data: {
-            labels: hLabels,
-            datasets: [{ label: 'تعداد مشتری در این بازه', data: hCounts, backgroundColor: '#8b5cf6', borderRadius: 8 }]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-        }
+        data: { labels: hL, datasets: [{ label: 'فراوانی', data: hC, backgroundColor: '#8b5cf6', borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
     });
 }
 
-// ===== تب ۲: کالبدشکافی خودکار همه ستون‌ها و جدول تقاطعی =====
+// ==================== تب ۲: کالبدشکافی ====================
 function renderDeepExplorerTab() {
-    // ۱. جدول تمام ستون‌های عددی
     const numCols = STATE.profiles.filter(p => p.type === 'metric');
-    if (!numCols.length) {
-        $('allMetricsCard').style.display = 'none';
-    } else {
+    if (!numCols.length) { $('allMetricsCard').style.display = 'none'; }
+    else {
         $('allMetricsCard').style.display = 'block';
         $('allMetricsBody').innerHTML = numCols.map(p => {
             const nums = STATE.rows.map(r => parseSmartNumber(r[p.header])).filter(n => !isNaN(n));
             const s = calcStats(nums);
-            return `<tr>
-                <td><b>💰 ${p.header}</b></td>
-                <td>${fmt(s.count)}</td>
-                <td style="color:var(--emerald); font-weight:800;">${fmt(s.sum, 1)}</td>
-                <td>${fmt(s.mean, 1)}</td>
-                <td>${fmt(s.median, 1)}</td>
-                <td>${fmt(s.std, 1)}</td>
-                <td>${fmt(s.min, 1)}</td>
-                <td>${fmt(s.max, 1)}</td>
-            </tr>`;
+            return `<tr><td><b>💰 ${p.header}</b></td><td>${fmt(s.count)}</td><td style="color:var(--emerald);font-weight:800;">${fmt(s.sum, 1)}</td><td>${fmt(s.mean, 1)}</td><td>${fmt(s.median, 1)}</td><td>${fmt(s.std, 1)}</td><td>${fmt(s.min, 1)}</td><td>${fmt(s.max, 1)}</td></tr>`;
         }).join('');
     }
 
-    // ۲. کارت‌های بصری برای تک‌تک ستون‌های دسته‌بندی (یا متنی)
     const catCols = STATE.profiles.filter(p => p.type === 'category');
     const targetCols = catCols.length ? catCols : STATE.profiles.filter(p => p.type === 'entity').slice(0, 2);
     const metricCol = STATE.selected.metric;
     const isCount = metricCol === COUNT_MODE;
     const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'];
 
-    $('autoCatsContainer').innerHTML = targetCols.map((col, cIdx) => {
-        const map = {};
-        let totalSum = 0;
+    $('autoCatsContainer').innerHTML = targetCols.map((col, ci) => {
+        const map = {}; let totalSum = 0;
         STATE.rows.forEach(r => {
             const key = r[col.header] || 'نامشخص';
             const v = getRowMetricValue(r, metricCol);
             if (!map[key]) map[key] = { count: 0, sum: 0 };
-            map[key].count++;
-            map[key].sum += v;
-            totalSum += v;
+            map[key].count++; map[key].sum += v; totalSum += v;
         });
-
         const entries = Object.entries(map).sort((a, b) => b[1].sum - a[1].sum).slice(0, 8);
-        const color = colors[cIdx % colors.length];
-
+        const color = colors[ci % colors.length];
         const barsHtml = entries.map(([k, info]) => {
             const pct = totalSum > 0 ? ((info.sum / totalSum) * 100).toFixed(1) : '0.0';
-            return `
-                <div class="prog-row" onclick="selectAndFilterCategory('${col.header.replace(/'/g, "\\'")}', '${k.replace(/'/g, "\\'")}')">
-                    <div class="prog-top">
-                        <span class="prog-label">${k} <small style="color:var(--text-muted)">(${fmt(info.count)} مورد)</small></span>
-                        <span><b>${isCount ? '' : fmt(info.sum, 0) + ' | '}</b>%${pct}</span>
-                    </div>
-                    <div class="prog-track">
-                        <div class="prog-fill" style="width:${pct}%; background:${color};"></div>
-                    </div>
-                </div>
-            `;
+            return `<div class="prog-row" onclick="selectAndFilterCategory('${col.header.replace(/'/g, "\\'")}','${k.replace(/'/g, "\\'")}')">
+                <div class="prog-top"><span class="prog-label">${k} <small>(${fmt(info.count)})</small></span><span><b>${isCount ? '' : fmt(info.sum, 0) + ' | '}</b>%${pct}</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${color};"></div></div>
+            </div>`;
         }).join('');
-
-        return `
-            <div class="card" style="margin-bottom:0;">
-                <div class="card-header">
-                    <div class="card-title">🏷️ توزیع ستون «${col.header}»</div>
-                    <span class="card-sub">${fmt(col.uniqueCount)} مقدار یکتا</span>
-                </div>
-                ${barsHtml}
-            </div>
-        `;
+        return `<div class="card" style="margin-bottom:0;"><div class="card-header"><div class="card-title">🏷️ «${col.header}»</div><span class="card-sub">${fmt(col.uniqueCount)} مقدار یکتا</span></div>${barsHtml}</div>`;
     }).join('');
 
-    // ۳. جدول تقاطعی حرارتی (Pivot Table) اگر حداقل ۲ ستون دسته‌بندی وجود داشته باشد
     if (catCols.length >= 2) {
         $('pivotCard').style.display = 'block';
-        const rowCol = catCols[0].header;
-        const colCol = catCols[1].header;
-        $('pivotTitle').textContent = `🔥 ماتریس تقاطعی «${rowCol}» در برابر «${colCol}»`;
-
-        const rKeysSet = new Set(), cKeysSet = new Set();
-        const matrix = {};
-        let maxCell = 0;
-
+        const rowCol = catCols[0].header, colCol = catCols[1].header;
+        $('pivotTitle').textContent = `🔥 ماتریس «${rowCol}» × «${colCol}»`;
+        const rK = new Set(), cK = new Set(), mat = {}; let maxCell = 0;
         STATE.rows.forEach(r => {
-            const rk = r[rowCol] || 'نامشخص';
-            const ck = r[colCol] || 'نامشخص';
-            rKeysSet.add(rk); cKeysSet.add(ck);
+            const rk = r[rowCol] || 'نامشخص', ck = r[colCol] || 'نامشخص';
+            rK.add(rk); cK.add(ck);
             const v = getRowMetricValue(r, metricCol);
-            matrix[rk] = matrix[rk] || {};
-            matrix[rk][ck] = (matrix[rk][ck] || 0) + v;
-            if (matrix[rk][ck] > maxCell) maxCell = matrix[rk][ck];
+            if (!mat[rk]) mat[rk] = {};
+            mat[rk][ck] = (mat[rk][ck] || 0) + v;
+            if (mat[rk][ck] > maxCell) maxCell = mat[rk][ck];
         });
-
-        const rKeys = [...rKeysSet].slice(0, 15);
-        const cKeys = [...cKeysSet].slice(0, 10);
-
-        let html = `<table><thead><tr><th>${rowCol} \\ ${colCol}</th>${cKeys.map(c => `<th>${c}</th>`).join('')}<th>جمع کل سطر</th></tr></thead><tbody>`;
-        rKeys.forEach(rk => {
-            let rowTotal = 0;
-            const cells = cKeys.map(ck => {
-                const val = matrix[rk]?.[ck] || 0;
-                rowTotal += val;
+        const rkArr = [...rK].slice(0, 15), ckArr = [...cK].slice(0, 10);
+        let html = `<table><thead><tr><th>${rowCol} \\ ${colCol}</th>${ckArr.map(c => `<th>${c}</th>`).join('')}<th>جمع</th></tr></thead><tbody>`;
+        rkArr.forEach(r => {
+            let rt = 0;
+            const cells = ckArr.map(c => {
+                const val = mat[r]?.[c] || 0; rt += val;
                 const alpha = maxCell > 0 ? (val / maxCell) * 0.45 : 0;
-                const bg = val > 0 ? `rgba(79, 70, 229, ${alpha.toFixed(2)})` : 'transparent';
-                return `<td style="background:${bg}; font-weight:${alpha > 0.25 ? '800' : '500'};">${fmt(val, 0)}</td>`;
+                return `<td style="background:${val > 0 ? `rgba(79,70,229,${alpha.toFixed(2)})` : 'transparent'};font-weight:${alpha > 0.25 ? 800 : 500};">${fmt(val, 0)}</td>`;
             }).join('');
-            html += `<tr><td><b>${rk}</b></td>${cells}<td style="font-weight:800; color:var(--primary);">${fmt(rowTotal, 0)}</td></tr>`;
+            html += `<tr><td><b>${r}</b></td>${cells}<td style="font-weight:800;color:var(--primary);">${fmt(rt, 0)}</td></tr>`;
         });
-        html += `</tbody></table>`;
+        html += '</tbody></table>';
         $('pivotContainer').innerHTML = html;
-    } else {
-        $('pivotCard').style.display = 'none';
-    }
+    } else { $('pivotCard').style.display = 'none'; }
 }
 
 window.selectAndFilterCategory = function(colName, valName) {
     $('selCategory').value = colName;
     ACTIVE_FILTER = { type: 'cat', value: valName, label: `${colName}: ${valName}` };
-    switchTab('tabOverview');
-    runSmartAnalytics();
-    showToast(`🎯 گزارش بر اساس «${valName}» فیلتر شد`);
+    switchTab('tabOverview'); runSmartAnalytics();
+    showToast(`🎯 فیلتر: «${valName}»`);
 };
 
-// ===== تب ۳: جدول کامل داده‌ها با جستجو، مرتب‌سازی، صفحه‌بندی و حذف تکی =====
+// ==================== تب ۳: جدول ====================
 function renderDataTable() {
     const q = ($('inpSearch').value || '').trim().toLowerCase();
-
-    $('dataThead').innerHTML = `<tr>
-        <th>#</th>
-        ${STATE.headers.map(h => {
-            const arrow = TABLE_STATE.sortCol === h ? (TABLE_STATE.sortAsc ? ' ▲' : ' ▼') : '';
-            return `<th onclick="sortTableBy('${h.replace(/'/g, "\\'")}')">${h}${arrow}</th>`;
-        }).join('')}
-        <th class="no-print">حذف</th>
-    </tr>`;
+    $('dataThead').innerHTML = `<tr><th>#</th>${STATE.headers.map(h => {
+        const a = TABLE_STATE.sortCol === h ? (TABLE_STATE.sortAsc ? ' ▲' : ' ▼') : '';
+        return `<th onclick="sortTableBy('${h.replace(/'/g, "\\'")}')">${h}${a}</th>`;
+    }).join('')}<th class="no-print">حذف</th></tr>`;
 
     let indexed = STATE.rows.map((row, idx) => ({ row, idx }));
+    if (ACTIVE_FILTER.type === 'cat' && STATE.selected.cat) indexed = indexed.filter(({ row }) => (row[STATE.selected.cat] || 'نامشخص') === ACTIVE_FILTER.value);
+    if (q) indexed = indexed.filter(({ row }) => STATE.headers.some(h => String(row[h] ?? '').toLowerCase().includes(q)));
 
-    // اعمال فیلتر زنده و جستجو
-    if (ACTIVE_FILTER.type === 'cat' && STATE.selected.cat) {
-        indexed = indexed.filter(({ row }) => (row[STATE.selected.cat] || 'نامشخص') === ACTIVE_FILTER.value);
-    }
-    if (q) {
-        indexed = indexed.filter(({ row }) => STATE.headers.some(h => String(row[h] ?? '').toLowerCase().includes(q)));
-    }
-
-    // مرتب‌سازی ستون
     if (TABLE_STATE.sortCol) {
-        const col = TABLE_STATE.sortCol;
-        const dir = TABLE_STATE.sortAsc ? 1 : -1;
+        const col = TABLE_STATE.sortCol, dir = TABLE_STATE.sortAsc ? 1 : -1;
         indexed.sort((a, b) => {
             const na = parseSmartNumber(a.row[col]), nb = parseSmartNumber(b.row[col]);
             if (!isNaN(na) && !isNaN(nb)) return (na - nb) * dir;
@@ -1760,28 +1531,20 @@ function renderDataTable() {
     const total = indexed.length;
     const maxPage = Math.max(1, Math.ceil(total / TABLE_STATE.pageSize));
     if (TABLE_STATE.page > maxPage) TABLE_STATE.page = maxPage;
-
     const start = (TABLE_STATE.page - 1) * TABLE_STATE.pageSize;
-    const pageItems = indexed.slice(start, start + TABLE_STATE.pageSize);
+    const items = indexed.slice(start, start + TABLE_STATE.pageSize);
 
-    $('dataTbody').innerHTML = pageItems.map(({ row, idx }, i) => {
-        const colsHtml = STATE.headers.map(h => {
+    $('dataTbody').innerHTML = items.map(({ row, idx }, i) => {
+        const cols = STATE.headers.map(h => {
             const v = row[h];
-            const prof = STATE.profiles.find(p => p.header === h);
-            if (prof?.type === 'metric' && v !== '' && !isNaN(parseSmartNumber(v))) {
-                return `<td style="font-weight:700;">${fmt(parseSmartNumber(v), 1)}</td>`;
-            }
+            const p = STATE.profiles.find(x => x.header === h);
+            if (p?.type === 'metric' && v !== '' && !isNaN(parseSmartNumber(v))) return `<td style="font-weight:700;">${fmt(parseSmartNumber(v), 1)}</td>`;
             return `<td>${v || '-'}</td>`;
         }).join('');
-
-        return `<tr>
-            <td>${fmt(start + i + 1)}</td>
-            ${colsHtml}
-            <td class="no-print"><button class="btn-rose" style="padding:4px 9px; font-size:0.75rem;" onclick="deleteCustomerRow(${idx})">🗑️</button></td>
-        </tr>`;
+        return `<tr><td>${fmt(start + i + 1)}</td>${cols}<td class="no-print"><button class="btn-rose" style="padding:4px 9px;font-size:0.75rem;" onclick="deleteCustomerRow(${idx})">🗑️</button></td></tr>`;
     }).join('');
 
-    $('pageInfo').textContent = `نمایش ${fmt(total ? start + 1 : 0)} تا ${fmt(Math.min(total, start + TABLE_STATE.pageSize))} از ${fmt(total)} رکورد (صفحه ${fmt(TABLE_STATE.page)} از ${fmt(maxPage)})`;
+    $('pageInfo').textContent = `نمایش ${fmt(total ? start + 1 : 0)} تا ${fmt(Math.min(total, start + TABLE_STATE.pageSize))} از ${fmt(total)} (صفحه ${fmt(TABLE_STATE.page)}/${fmt(maxPage)})`;
     $('btnPrevPage').disabled = TABLE_STATE.page <= 1;
     $('btnNextPage').disabled = TABLE_STATE.page >= maxPage;
 }
@@ -1794,41 +1557,29 @@ window.sortTableBy = function(col) {
 
 window.deleteCustomerRow = function(rowIndex) {
     STATE.rows.splice(rowIndex, 1);
-    const sheetMat = STATE.sheets[STATE.activeSheet];
-    if (sheetMat) {
-        const mIdx = STATE.hasHeader ? rowIndex + 1 : rowIndex;
-        sheetMat.splice(mIdx, 1);
-    }
-
-    if (!STATE.rows.length) {
-        deleteAllCurrentData();
-        return;
-    }
-
+    const sm = STATE.sheets[STATE.activeSheet];
+    if (sm) sm.splice(STATE.hasHeader ? rowIndex + 1 : rowIndex, 1);
+    if (!STATE.rows.length) { deleteAllCurrentData(); return; }
     STATE.profiles = profileAllColumns(STATE.headers, STATE.rows);
     $('lblTotalRows').textContent = fmt(STATE.rows.length);
-    renderDataDNA();
-    runSmartAnalytics();
-    renderDeepExplorerTab();
-    persistState();
-    showToast('🗑️ رکورد حذف شد و تمام نمودارها بروزرسانی شدند');
+    renderDataDNA(); runSmartAnalytics(); renderDeepExplorerTab(); persistState();
+    showToast('🗑️ رکورد حذف شد');
 };
 
-// ===== مدیریت آرشیو در IndexedDB =====
+// ==================== آرشیو ====================
 function loadArchiveList() {
     if (!DB) return;
-    const tx = DB.transaction('archives', 'readonly');
-    const req = tx.objectStore('archives').getAll();
+    const req = DB.transaction('archives', 'readonly').objectStore('archives').getAll();
     req.onsuccess = () => {
         const list = req.result || [];
         if (!list.length) { $('archiveCard').style.display = 'none'; return; }
         $('archiveCard').style.display = 'block';
-        $('archiveList').innerHTML = list.sort((a, b) => b.savedAt - a.savedAt).map(item => `
-            <div class="archive-chip" onclick="openArchivedDataset(${item.id})">
+        $('archiveList').innerHTML = list.sort((a, b) => b.savedAt - a.savedAt).map(item =>
+            `<div class="archive-chip" onclick="openArchivedDataset(${item.id})">
                 <span>📄 <b>${item.fileName}</b> (${fmt(item.rows.length)} رکورد)</span>
-                <button class="btn-rose" style="padding:2px 7px; font-size:0.72rem;" onclick="event.stopPropagation(); removeArchivedDataset(${item.id})">✕</button>
-            </div>
-        `).join('');
+                <button class="btn-rose" style="padding:2px 7px;font-size:0.72rem;" onclick="event.stopPropagation();removeArchivedDataset(${item.id})">✕</button>
+            </div>`
+        ).join('');
     };
 }
 
@@ -1838,20 +1589,10 @@ window.openArchivedDataset = function(id) {
     req.onsuccess = () => {
         const d = req.result;
         if (!d) return;
-        STATE = {
-            fileName: d.fileName,
-            sheets: d.sheets || {},
-            activeSheet: d.activeSheet || '',
-            hasHeader: d.hasHeader ?? true,
-            headers: d.headers,
-            rows: d.rows,
-            profiles: profileAllColumns(d.headers, d.rows),
-            selected: d.selected
-        };
+        STATE = { fileName: d.fileName, sheets: d.sheets || {}, activeSheet: d.activeSheet || '', hasHeader: d.hasHeader ?? true, headers: d.headers, rows: d.rows, profiles: profileAllColumns(d.headers, d.rows), selected: d.selected };
         ACTIVE_FILTER = { type: null, value: null, label: '' };
-        renderEverything();
-        persistState();
-        showToast(`📂 فایل آرشیوی "${d.fileName}" بازخوانی شد`);
+        renderEverything(); persistState();
+        showToast(`📂 "${d.fileName}" بازخوانی شد`);
     };
 };
 
@@ -1859,15 +1600,14 @@ window.removeArchivedDataset = function(id) {
     if (!DB) return;
     const tx = DB.transaction('archives', 'readwrite');
     tx.objectStore('archives').delete(id);
-    tx.oncomplete = () => { loadArchiveList(); showToast('🗑️ فایل از آرشیو حذف شد'); };
+    tx.oncomplete = () => { loadArchiveList(); showToast('🗑️ حذف شد'); };
 };
 
-// ===== نمایشگر JSON و دانلود خروجی‌ها =====
+// ==================== JSON و خروجی ====================
 function refreshJSONDrawer() {
     if ($('jsonDrawer').style.display !== 'none') {
         $('jsonViewerPre').textContent = JSON.stringify({
-            fileName: STATE.fileName,
-            activeSheet: STATE.activeSheet,
+            fileName: STATE.fileName, activeSheet: STATE.activeSheet,
             recordCount: STATE.rows.length,
             detectedColumns: STATE.profiles.map(p => ({ name: p.header, type: p.type })),
             customers: STATE.rows.slice(0, 150)
@@ -1900,99 +1640,65 @@ function switchTab(tabId) {
     $(tabId).style.display = 'block';
 }
 
-// ===== راه‌اندازی و اتصال رویدادها =====
+// ==================== راه‌اندازی و رویدادها ====================
 window.addEventListener('DOMContentLoaded', async () => {
     await initDB();
     loadArchiveList();
 
-    // بازیابی خودکار اطلاعات بعد از رفرش صفحه
     const saved = await restoreState();
     if (saved && saved.rows?.length) {
-        STATE = {
-            fileName: saved.fileName,
-            sheets: saved.sheets || {},
-            activeSheet: saved.activeSheet || '',
-            hasHeader: saved.hasHeader ?? true,
-            headers: saved.headers,
-            rows: saved.rows,
-            profiles: profileAllColumns(saved.headers, saved.rows),
-            selected: saved.selected
-        };
+        STATE = { fileName: saved.fileName, sheets: saved.sheets || {}, activeSheet: saved.activeSheet || '', hasHeader: saved.hasHeader ?? true, headers: saved.headers, rows: saved.rows, profiles: profileAllColumns(saved.headers, saved.rows), selected: saved.selected };
         renderEverything();
-        setStatus('saved', `✅ بازیابی خودکار JSON (${fmt(STATE.rows.length)} رکورد)`);
+        setStatus('saved', `✅ بازیابی (${fmt(STATE.rows.length)} رکورد)`);
     }
 
-    // رویدادهای آپلود
     const dz = $('dropZone');
     dz.addEventListener('click', () => $('fileInput').click());
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = '#4f46e5'; });
     dz.addEventListener('dragleave', () => { dz.style.borderColor = '#94a3b8'; });
-    dz.addEventListener('drop', e => {
-        e.preventDefault(); dz.style.borderColor = '#94a3b8';
-        if (e.dataTransfer.files[0]) parseUploadedFile(e.dataTransfer.files[0]);
-    });
-    $('fileInput').addEventListener('change', e => {
-        if (e.target.files[0]) parseUploadedFile(e.target.files[0]);
-    });
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.style.borderColor = '#94a3b8'; if (e.dataTransfer.files[0]) parseUploadedFile(e.dataTransfer.files[0]); });
+    $('fileInput').addEventListener('change', e => { if (e.target.files[0]) parseUploadedFile(e.target.files[0]); });
     $('btnUploadNew').addEventListener('click', () => $('fileInput').click());
 
-    // تغییر تب‌ها
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-    // تغییر کنترلرهای تحلیلی
     ['selMetric', 'selCategory', 'selEntity', 'selDate'].forEach(id => {
         $(id).addEventListener('change', () => {
             ACTIVE_FILTER = { type: null, value: null, label: '' };
-            runSmartAnalytics();
-            renderDeepExplorerTab();
-            persistState();
+            runSmartAnalytics(); renderDeepExplorerTab(); persistState();
         });
     });
 
     $('chkHeader').addEventListener('change', e => {
         STATE.hasHeader = e.target.checked;
-        buildActiveSheetModel(false);
-        renderEverything();
-        persistState();
+        buildActiveSheetModel(false); renderEverything(); persistState();
     });
 
     $('btnResetFilter').addEventListener('click', () => applyQuickFilter(null, null, ''));
 
-    // ذخیره در آرشیو
     $('btnSaveArchive').addEventListener('click', () => {
         if (!DB || !STATE.rows.length) return;
         const copy = JSON.parse(JSON.stringify(STATE));
-        delete copy.profiles;
-        copy.savedAt = Date.now();
+        delete copy.profiles; copy.savedAt = Date.now();
         const tx = DB.transaction('archives', 'readwrite');
         tx.objectStore('archives').add(copy);
-        tx.oncomplete = () => { loadArchiveList(); showToast('📌 فایل فعلی در آرشیو مرورگر ذخیره شد'); };
+        tx.oncomplete = () => { loadArchiveList(); showToast('📌 ذخیره شد'); };
     });
 
-    // نمایش JSON
     $('btnShowJSON').addEventListener('click', () => {
         const d = $('jsonDrawer');
         d.style.display = d.style.display === 'none' ? 'block' : 'none';
         refreshJSONDrawer();
     });
 
-    // جستجو و صفحه‌بندی جدول
     $('inpSearch').addEventListener('input', () => { TABLE_STATE.page = 1; renderDataTable(); });
     $('btnPrevPage').addEventListener('click', () => { if (TABLE_STATE.page > 1) { TABLE_STATE.page--; renderDataTable(); } });
     $('btnNextPage').addEventListener('click', () => { TABLE_STATE.page++; renderDataTable(); });
 
-    // خروجی JSON و CSV
     const exportJSON = () => {
-        const out = JSON.stringify({
-            fileName: STATE.fileName,
-            exportDate: new Date().toISOString(),
-            totalRecords: STATE.rows.length,
-            customers: STATE.rows
-        }, null, 2);
+        const out = JSON.stringify({ fileName: STATE.fileName, exportDate: new Date().toISOString(), totalRecords: STATE.rows.length, customers: STATE.rows }, null, 2);
         downloadFile(out, 'application/json;charset=utf-8', `customers-bi-${Date.now()}.json`);
-        showToast('📥 فایل JSON دانلود شد');
+        showToast('📥 JSON دانلود شد');
     };
     $('btnDownloadJSONTop').addEventListener('click', exportJSON);
     $('btnExportJSON').addEventListener('click', exportJSON);
@@ -2003,16 +1709,15 @@ window.addEventListener('DOMContentLoaded', async () => {
             csv += STATE.headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',') + '\n';
         });
         downloadFile(csv, 'text/csv;charset=utf-8', `customers-bi-${Date.now()}.csv`);
-        showToast('📥 فایل اکسل (CSV) دانلود شد');
+        showToast('📥 CSV دانلود شد');
     });
 
-    // مودال حذف
     $('btnOpenDelete').addEventListener('click', () => { $('deleteModal').style.display = 'flex'; });
     $('btnCancelDelete').addEventListener('click', () => { $('deleteModal').style.display = 'none'; });
     $('btnConfirmDelete').addEventListener('click', () => {
         deleteAllCurrentData();
         $('deleteModal').style.display = 'none';
-        showToast('🗑️ تمام اطلاعات پاک شد');
+        showToast('🗑️ حذف شد');
     });
 });
 </script>
