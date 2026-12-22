@@ -66,7 +66,7 @@ button:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
 .pr{margin-bottom:10px;cursor:pointer}.pr:hover .pl{color:var(--p);font-weight:700}
 .pt{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px}
-.ptr{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden}.pf{height:100%;border-radius:99px;transition:width .5s ease}
+.ptr{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden}.pf{height:100%;border-radius:99px}
 .tw{max-height:500px;overflow:auto;border:1px solid var(--bd);border-radius:12px}
 table{width:100%;border-collapse:collapse}thead{position:sticky;top:0;z-index:5}
 th{background:#1e293b;color:#fff;padding:11px 14px;text-align:right;font-size:.8rem;font-weight:700;white-space:nowrap;cursor:pointer;user-select:none}
@@ -83,7 +83,7 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:var(--pl)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#0f172a;color:#fff;padding:12px 24px;border-radius:12px;font-size:.86rem;font-weight:600;opacity:0;transition:.3s;z-index:10000;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.ok{background:#059669}.toast.err{background:#dc2626}
 .tb{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:800}
-.ta{background:#d1fae5;color:#065f46}.tr{background:#fee2e2;color:#991b1b}.to{background:#e2e8f0;color:#475569}
+.ta{background:#d1fae5;color:#065f46}.tr2{background:#fee2e2;color:#991b1b}.to{background:#e2e8f0;color:#475569}
 .tu{color:#059669;font-weight:800}.tdn{color:#dc2626;font-weight:800}.ts{color:#d97706;font-weight:800}
 .cp2{border-radius:14px;border:1px solid var(--bd);overflow:hidden;margin-bottom:14px}
 .cp-h{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;cursor:pointer}
@@ -92,17 +92,18 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:var(--pl)}
 .psc{padding:14px;border-radius:12px;border:1px solid var(--bd);background:#fff}
 .psb{height:6px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin-top:8px}.psf{height:100%;border-radius:99px}
 .pf2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.search-box{padding:10px 16px;border:2px solid var(--bd);border-radius:12px;font-family:inherit;font-size:.95rem;width:100%;max-width:400px;margin-bottom:14px}
-.search-box:focus{outline:none;border-color:var(--p)}
+.s\boxed{padding:10px 16px;border:2px solid var(--bd);border-radius:12px;font-family:inherit;font-size:.95rem;width:100%;max-width:400px;margin-bottom:14px}
+.sbox:focus{outline:none;border-color:var(--p)}
+.seller-card{border-radius:12px;padding:14px 18px;border:1px solid var(--bd);background:#fff;margin-bottom:10px}
 @media(max-width:860px){.chg{grid-template-columns:1fr}.ag{grid-template-columns:1fr}.ps{grid-template-columns:1fr}}
 @media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="hero-inner"><div><h1>📊 تحلیل عمیق رفتار خرید هر مشتری</h1><p>روند خرید • ترجیحات محصول • پرداخت • فیلتر پیشرفته • تشخیص ریزش</p></div><div class="spill"><span class="dot idle" id="statusDot"></span><span id="statusText">آماده</span></div></div></header>
+<header class="hero"><div class="hero-inner"><div><h1>📊 تحلیل عمیق رفتار خرید هر مشتری</h1><p>روند خرید • ترجیحات محصول • پرداخت • فیلتر پیشرفته • تشخیص ریزش • فیلتر فروشنده</p></div><div class="spill"><span class="dot idle" id="statusDot"></span><span id="statusText">آماده</span></div></div></header>
 <div class="wrap">
 <div class="card no-print" id="archiveCard" style="display:none"><div class="ch" style="margin-bottom:10px"><div class="ct">🗂️ آرشیو</div></div><div class="ab" id="archiveList"></div></div>
-<div class="upl no-print" id="dropZone"><div class="ico">🚀</div><h2>فایل اکسل، CSV یا JSON را اینجا رها کنید</h2><p>تشخیص خودکار گزارش 4065 • تاریخ شمسی • بلوک‌های مشتری</p><div class="tags"><span>.XLSX</span><span>.XLS</span><span>.CSV</span><span>.JSON</span></div><input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm,.csv,.tsv,.txt,.json" hidden></div>
+<div class="upl no-print" id="dropZone"><div class="ico">🚀</div><h2>فایل اکسل، CSV یا JSON را اینجا رها کنید</h2><p>تشخیص خودکار گزارش 4065 • تاریخ شمسی • بلوک‌های مشتری • تشخیص ترتیبی ستون‌ها</p><div class="tags"><span>.XLSX</span><span>.XLS</span><span>.CSV</span><span>.JSON</span></div><input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm,.csv,.tsv,.txt,.json" hidden></div>
 <div id="appWorkspace" style="display:none">
 <div class="card no-print"><div class="ftool">
 <div class="mb"><span class="mbg">📄 <b id="lblFileName">-</b></span><span class="mbg">👥 <b id="lblTotalRows">0</b></span><span class="mbg">🧬 <b id="lblTotalCols">0</b></span><span class="mbg" id="lblHealthBadge">🩺</span></div>
@@ -118,6 +119,7 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:var(--pl)}
 <div class="fbar no-print" id="liveFilterBar" style="display:none"><div class="chips" id="filterChipsContainer"></div><button class="bo" id="btnResetFilter" style="font-size:.76rem;padding:5px 12px">🔄 همه</button></div>
 <div class="ntabs no-print">
 <button class="nt active" data-tab="tabBehavior">📊 رفتار خرید</button>
+<button class="nt" data-tab="tabSeller">👤 فروشندگان</button>
 <button class="nt" data-tab="tabProducts">📦 محصولات</button>
 <button class="nt" data-tab="tabPayments">💳 پرداخت</button>
 <button class="nt" data-tab="tabOverview">🧠 خلاصه</button>
@@ -126,22 +128,36 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:var(--pl)}
 
 <!-- تب رفتار خرید -->
 <div id="tabBehavior" class="tab-pane">
-<div class="card"><div class="ch"><div class="ct">🎯 فیلتر پیشرفته</div></div>
+<div class="card"><div class="ch"><div class="ct">🎯 فیلتر پیشرفته مشتریان</div></div>
 <div class="chips" id="behaviorFilters">
 <span class="chip active" data-bf="all">همه</span><span class="chip" data-bf="active">🟢 فعال</span><span class="chip" data-bf="inactive">🟡 غیرفعال</span><span class="chip" data-bf="stopped">🔴 متوقف</span><span class="chip" data-bf="growing">📈 رشد</span><span class="chip" data-bf="declining">📉 کاهش</span><span class="chip" data-bf="stable">⚖️ پایدار</span><span class="chip" data-bf="most-active">🔥 بیشترین فعالیت</span><span class="chip" data-bf="cash">💵 نقدی</span><span class="chip" data-bf="check">🧾 چکی</span>
 </div>
 <div class="pf2" id="payDurationFilter" style="margin-top:10px">
-<span class="chip active" data-pdf="all">همه مدت چک</span><span class="chip" data-pdf="0-30">تا ۳۰ روز</span><span class="chip" data-pdf="31-60">۳۱-۶۰</span><span class="chip" data-pdf="61-90">۶۱-۹۰</span><span class="chip" data-pdf="91+">بالای ۹۰</span>
-</div></div>
+<span class="chip active" data-pdf="all">همه مدت چک</span><span class="chip" data-pdf="0-30">تا ۳۰ روز</span><span class="chip" data-pdf="31-60">۳۱-۶۰</span><span class="chip" data-pdf="61-90">۶۶-۹۰</span><span class="chip" data-pdf="91+">بالای ۹۰</span>
+</div>
+<div class="pf2" id="sellerFilter" style="margin-top:10px">
+<span class="chip active" data-sf="all">👥 همه فروشندگان</span>
+</div>
+</div>
 <div class="kg" id="behaviorKpis"></div>
 <div class="card"><div class="ch"><div class="ct">🧠 یافته‌های رفتاری</div></div><div class="ig" id="behaviorInsights"></div></div>
-<div class="card"><div class="ch"><div class="ct">👤 پروفایل هر مشتری</div><span class="cs">جستجو و کلیک برای باز شدن</span></div>
-<input type="text" class="search-box" id="custSearch" placeholder="🔍 جستجوی نام مشتری...">
+<div class="card"><div class="ch"><div class="ct">👤 پروفایل هر مشتری</div><span class="cs">جستجو و کلیک</span></div>
+<input type="text" class="sbox" id="custSearch" placeholder="🔍 جستجوی نام مشتری...">
 <div id="customerProfiles"></div></div>
 <div class="chg">
 <div class="card cfull"><div class="ch"><div class="ct">📈 روند ماهانه مشتریان</div></div><div class="cb"><canvas id="chartCustTrend"></canvas></div></div>
 <div class="card"><div class="ch"><div class="ct">🔥 بیشترین فعالیت</div></div><div class="cb"><canvas id="chartTopActive"></canvas></div></div>
 <div class="card"><div class="ch"><div class="ct">📊 توزیع وضعیت</div></div><div class="cb"><canvas id="chartCustStatus"></canvas></div></div>
+</div></div>
+
+<!-- ★ تب فروشندگان -->
+<div id="tabSeller" class="tab-pane" style="display:none">
+<div class="card"><div class="ch"><div class="ct">👤 تحلیل فروشندگان (ویزیتورها)</div></div>
+<div class="ig" id="sellerInsights"></div></div>
+<div class="kg" id="sellerKpis"></div>
+<div class="card"><div class="ch"><div class="ct">📋 وضعیت مشتریان هر فروشنده</div></div><div id="sellerBreakdown"></div></div>
+<div class="chg">
+<div class="card cfull"><div class="ch"><div class="ct">📊 مقایسه فروش فروشندگان</div></div><div class="cb"><canvas id="chartSellerCompare"></canvas></div></div>
 </div></div>
 
 <!-- تب محصولات -->
@@ -187,1200 +203,687 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:var(--pl)}
 </div>
 
 </div></div>
-<div class="mo" id="deleteModal"><div class="mb2"><div style="font-size:2.5rem;margin-bottom:8px">⚠️</div><h3 style="margin-bottom:10px;color:var(--r)">حذف اطلاعات</h3><p style="font-size:.88rem;color:var(--tm);margin-bottom:20px">اطلاعات پاک می‌شود.</p><div style="display:flex;gap:10px"><button class="br" id="btnConfirmDelete" style="flex:1;justify-content:center">بله</button><button class="bo" id="btnCancelDelete" style="flex:1;justify-content:center">انصراف</button></div></div></div>
+<div class="mo" id="deleteModal"><div class="mb2"><div style="font-size:2.5rem;margin-bottom:8px">⚠️</div><h3 style="margin-bottom:10px;color:var(--r)">حذف</h3><p style="font-size:.88rem;color:var(--tm);margin-bottom:20px">اطلاعات پاک می‌شود.</p><div style="display:flex;gap:10px"><button class="br" id="btnConfirmDelete" style="flex:1;justify-content:center">بله</button><button class="bo" id="btnCancelDelete" style="flex:1;justify-content:center">انصراف</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 // =========================================================================
-//  تحلیل رفتار خرید مشتریان - نسخه نهایی
-//  ★ اصلاح: استخراج نام مشتری + تحلیل جداگانه هر مشتری
+//  تحلیل رفتار خرید مشتریان - نسخه نهایی V7
+//  ★ تشخیص ترتیبی ستون‌ها (فروشنده ≠ محصول)
+//  ★ فیلتر فروشنده + وضعیت مشتریان هر فروشنده
 // =========================================================================
 
 const $ = id => {
     const el = document.getElementById(id);
     if (el) return el;
     return {
-        style: { display: '', borderColor: '' },
-        textContent: '', innerHTML: '', value: '', className: '',
-        checked: false, disabled: false,
-        classList: { toggle(){}, add(){}, remove(){} },
-        addEventListener(){}, getContext(){ return null; }
+        style:{display:'',borderColor:''}, textContent:'',innerHTML:'',value:'',
+        className:'',checked:false,disabled:false,
+        classList:{toggle(){},add(){},remove(){}},
+        addEventListener(){},getContext(){return null;}
     };
 };
 
-const COUNT_MODE = 'COUNT_MODE';
-const LS_KEY = 'BI_FINAL_V6';
-let DB = null, CHARTS = {};
-let TABLE_STATE = { page: 1, pageSize: 100, sortCol: null, sortAsc: true };
-let ACTIVE_FILTER = { type: null, value: null, label: '' };
-let BEHAVIOR_FILTER = 'all', PAY_FILTER = 'all', CUST_SEARCH = '';
-let STATE = { fileName: '', sheets: {}, activeSheet: '', hasHeader: true, headers: [], rows: [], profiles: [], selected: { metric: '', cat: '', entity: '', date: '' } };
+const COUNT_MODE='COUNT_MODE';
+const LS_KEY='BI_V7_FINAL';
+let DB=null,CHARTS={},TABLE_STATE={page:1,pageSize:100,sortCol:null,sortAsc:true};
+let ACTIVE_FILTER={type:null,value:null,label:''};
+let BEHAVIOR_FILTER='all',PAY_FILTER='all',CUST_SEARCH='',SELLER_FILTER='all';
+let STATE={fileName:'',sheets:{},activeSheet:'',hasHeader:true,headers:[],rows:[],profiles:[],selected:{metric:'',cat:'',entity:'',date:''}};
 
 // ===== ابزار =====
-function toEnDigits(s) {
-    if (s == null) return '';
-    return String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-}
-function parseNum(v) {
-    if (typeof v === 'number') return isFinite(v) ? v : NaN;
-    if (v == null) return NaN;
-    let s = toEnDigits(String(v)).trim();
-    if (!s) return NaN;
-    let neg = false;
-    if (/^\([\d,.\s]+\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
-    s = s.replace(/[,٬\s]|تومان|ریال|هزار|میلیون|دلار|\$|€|%/gi, '');
-    if (!s || !/^[-+]?\d*\.?\d+$/.test(s)) return NaN;
-    const n = Number(s);
-    return isFinite(n) ? (neg ? -n : n) : NaN;
-}
-function fmt(n, d = 0) {
-    if (n == null || isNaN(n)) return '۰';
-    return Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d });
-}
-function showToast(msg, type = 'ok') {
-    try { const t = $('toast'); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => { t.className = 'toast'; }, 3200); } catch {}
-}
-function setStatus(state, text) {
-    try { $('statusDot').className = `dot ${state}`; $('statusText').textContent = text; } catch {}
-}
+function toEnDigits(s){if(s==null)return'';return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function parseNum(v){if(typeof v==='number')return isFinite(v)?v:NaN;if(v==null)return NaN;let s=toEnDigits(String(v)).trim();if(!s)return NaN;let neg=false;if(/^\([\d,.\s]+\)$/.test(s)){neg=true;s=s.slice(1,-1)}s=s.replace(/[,٬\s]|تومان|ریال|هزار|میلیون|دلار|\$|€|%/gi,'');if(!s||!/^[-+]?\d*\.?\d+$/.test(s))return NaN;const n=Number(s);return isFinite(n)?(neg?-n:n):NaN}
+function fmt(n,d=0){if(n==null||isNaN(n))return'۰';return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d})}
+function showToast(msg,type='ok'){try{const t=$('toast');t.textContent=msg;t.className=`toast show ${type}`;setTimeout(()=>{t.className='toast'},3200)}catch{}}
+function setStatus(state,text){try{$('statusDot').className=`dot ${state}`;$('statusText').textContent=text}catch{}}
 
 // ===== تاریخ =====
-const PM = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-function isSmartDate(v) {
-    if (!v) return false;
-    const s = toEnDigits(String(v)).trim();
-    if (/^(13|14|19|20)\d{2}[\/\-\.]\d{1,2}([\/\-\.]\d{1,2})?/.test(s)) return true;
-    if (/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](13|14|19|20)\d{2}/.test(s)) return true;
-    return PM.some(m => s.includes(m));
-}
-function normDate(v) {
-    if (!v) return '';
-    const s = toEnDigits(String(v)).trim();
-    const m = s.match(/^((?:13|14|19|20)\d{2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{1,2}))?/);
-    if (m) {
-        const y = m[1], mo = m[2].padStart(2, '0'), d = m[3] ? m[3].padStart(2, '0') : '';
-        return d ? `${y}/${mo}/${d}` : `${y}/${mo}`;
-    }
-    return s;
-}
-function dateNum(v) {
-    const s = normDate(v);
-    const p = s.split('/');
-    if (p.length < 2) return 0;
-    return (parseInt(p[0]) || 0) * 365 + (parseInt(p[1]) || 0) * 30 + (parseInt(p[2]) || 0);
-}
+const PM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function isSmartDate(v){if(!v)return false;const s=toEnDigits(String(v)).trim();if(/^(13|14|19|20)\d{2}[\/\-\.]\d{1,2}([\/\-\.]\d{1,2})?/.test(s))return true;if(/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](13|14|19|20)\d{2}/.test(s))return true;return PM.some(m=>s.includes(m))}
+function normDate(v){if(!v)return'';const s=toEnDigits(String(v)).trim();const m=s.match(/^((?:13|14|19|20)\d{2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{1,2}))?/);if(m){const y=m[1],mo=m[2].padStart(2,'0'),d=m[3]?m[3].padStart(2,'0'):'';return d?`${y}/${mo}/${d}`:`${y}/${mo}`}return s}
+function dateNum(v){const s=normDate(v);const p=s.split('/');if(p.length<2)return 0;return(parseInt(p[0])||0)*365+(parseInt(p[1])||0)*30+(parseInt(p[2])||0)}
+function isPhoneOrID(h,vals){const hl=h.toLowerCase();if(/تلفن|موبایل|همراه|کد\s*ملی|phone|mobile/.test(hl))return true;const ne=vals.map(v=>toEnDigits(String(v)).trim()).filter(Boolean);if(!ne.length)return false;const pm=ne.filter(v=>/^(09|\+989|989|9)\d{9}$/.test(v.replace(/[\s\-]/g,''))).length;return pm/ne.length>.5}
 
-function isPhoneOrID(h, vals) {
-    const hl = h.toLowerCase();
-    if (/تلفن|موبایل|همراه|کد\s*ملی|phone|mobile/.test(hl)) return true;
-    const ne = vals.map(v => toEnDigits(String(v)).trim()).filter(Boolean);
-    if (!ne.length) return false;
-    const pm = ne.filter(v => /^(09|\+989|989|9)\d{9}$/.test(v.replace(/[\s\-]/g, ''))).length;
-    return pm / ne.length > .5;
-}
+// ===== ★★★ تشخیص گزارش 4065 =====
+function isReport4065(m){if(!m||m.length<5)return false;const a=m.flat().map(c=>String(c??'')).join(' ');return /نام مشتري/.test(a)&&/نام فروشگاه/.test(a)&&/كد مشتري/.test(a)}
+function isBlockRow(r){return r&&r.some(c=>/: نام مشتري|: كد مشتري|: نام فروشگاه|نام مشتري\s*:/.test(String(c??'')))}
+function isSumRow(r){return r&&r.some(c=>/جمع کل|جمع كل/.test(String(c??'')))}
+function isSubHdr(r){if(!r)return false;const j=r.map(c=>String(c??'')).join(' ');return /کارتن\s*:?\s*ظرف|: ظرف|مبلغ\s+قيمت|قيمت\s+مبلغ|كد كالا\s+رديف|نام كالا\s+رديف|قيمت\s+خالص|قیمت\s+مبلغ/.test(j)}
 
-// ===== ★★★ تشخیص و پردازش گزارش 4065 =====
-function isReport4065(m) {
-    if (!m || m.length < 5) return false;
-    const a = m.flat().map(c => String(c ?? '')).join(' ');
-    return /نام مشتري/.test(a) && /نام فروشگاه/.test(a) && /كد مشتري/.test(a);
-}
-function isBlockRow(r) {
-    return r && r.some(c => {
-        const s = String(c ?? '').trim();
-        return /: نام مشتري|: كد مشتري|: نام فروشگاه|نام مشتري\s*:/.test(s);
-    });
-}
-function isSumRow(r) {
-    return r && r.some(c => /جمع کل|جمع كل/.test(String(c ?? '')));
-}
-function isSubHdr(r) {
-    if (!r) return false;
-    const j = r.map(c => String(c ?? '')).join(' ');
-    return /کارتن\s*:?\s*ظرف|: ظرف|مبلغ\s+قيمت|قيمت\s+مبلغ|كد كالا\s+رديف|نام كالا\s+رديف|قيمت\s+خالص/.test(j);
-}
-
-// ★★★ بهبود یافته: استخراج مشتری از ردیف بلوک
-function extractCust(matrix, blockIdx) {
-    const info = { code: '', name: '', store: '' };
-
-    // فقط ردیف بلوک رو بررسی کن
-    const row = matrix[blockIdx];
-    if (!row) return info;
-
-    const cells = row.map(c => String(c ?? '').trim());
-
-    // ★ روش ۱: جستجوی مستقیم در سلول‌ها (برچسب + مقدار بلافصله بعد)
-    for (let j = 0; j < cells.length; j++) {
-        const cur = cells[j];
-
-        // نام مشتری: برچسب رو ببین، مقدار بعدی رو بگیر
-        if (/نام مشتري/.test(cur)) {
-            // مقدار معمولاً یکی دو سلول بعدیه (ممکنه سلول خالی وسط باشه)
-            for (let k = j + 1; k < Math.min(cells.length, j + 5); k++) {
-                const v = cells[k];
-                if (!v || v === '' || /^\s*:\s*$/.test(v) || /نام مشتري|كد مشتري|فروشگاه|تاريخ|رديف|مبلغ|قيمت/.test(v)) continue;
-                if (v.length > 1) { info.name = v; break; }
+function extractCust(matrix,idx){
+    const info={code:'',name:'',store:''};
+    const row=matrix[idx];if(!row)return info;
+    const cells=row.map(c=>String(c??'').trim());
+    for(let j=0;j<cells.length;j++){
+        const cur=cells[j];
+        if(/نام مشتري/.test(cur)){
+            for(let k=j+1;k<Math.min(cells.length,j+5);k++){
+                const v=cells[k];
+                if(!v||/^\s*:\s*$/.test(v)||/نام مشتري|كد مشتري|فروشگاه|تاريخ|رديف|مبلغ|قيمت/.test(v))continue;
+                if(v.length>1){info.name=v;break}
             }
         }
-
-        // نام فروشگاه
-        if (/نام فروشگاه/.test(cur)) {
-            for (let k = j + 1; k < Math.min(cells.length, j + 5); k++) {
-                const v = cells[k];
-                if (!v || v === '' || /^\s*:\s*$/.test(v) || /نام فروشگاه|كد مشتري|مشتري|تاريخ|رديف/.test(v)) continue;
-                if (v.length > 1) { info.store = v; break; }
+        if(/نام فروشگاه/.test(cur)){
+            for(let k=j+1;k<Math.min(cells.length,j+5);k++){
+                const v=cells[k];
+                if(!v||/^\s*:\s*$/.test(v)||/نام فروشگاه|كد مشتري|مشتري|تاريخ|رديف/.test(v))continue;
+                if(v.length>1){info.store=v;break}
             }
         }
-
-        // کد مشتری
-        if (/كد مشتري/.test(cur)) {
-            for (let k = j + 1; k < Math.min(cells.length, j + 5); k++) {
-                const v = toEnDigits(cells[k]);
-                if (/^\d{5,10}$/.test(v)) { info.code = v; break; }
+        if(/كد مشتري/.test(cur)){
+            for(let k=j+1;k<Math.min(cells.length,j+5);k++){
+                const v=toEnDigits(cells[k]);
+                if(/^\d{5,10}$/.test(v)){info.code=v;break}
             }
         }
     }
-
-    // ★ روش ۲: اگر پیدا نشد، کل سطر رو بعنوان متن بگرد
-    if (!info.name) {
-        const allText = cells.filter(c => c && c !== '').join('|');
-        const nameMatch = allText.match(/نام مشتري[^آ-ی]*([آ-ی][آ-ی\s]{2,30})/);
-        if (nameMatch) info.name = nameMatch[1].trim();
-
-        const storeMatch = allText.match(/نام فروشگاه[^آ-ی]*([آ-ی][آ-ی\s]{1,30})/);
-        if (storeMatch) info.store = storeMatch[1].trim();
-
-        const codeMatch = allText.match(/كد مشتري[^0-9]*(\d{5,10})/);
-        if (codeMatch) info.code = codeMatch[1];
+    if(!info.name){
+        const all=cells.filter(c=>c).join('|');
+        const nm=all.match(/نام مشتري[^آ-ی]*([آ-ی][آ-ی\s]{2,30})/);
+        if(nm)info.name=nm[1].trim();
+        const st=all.match(/نام فروشگاه[^آ-ی]*([آ-ی][آ-ی\s]{1,30})/);
+        if(st)info.store=st[1].trim();
+        const cd=all.match(/كد مشتري[^0-9]*(\d{5,10})/);
+        if(cd)info.code=cd[1];
     }
-
-    // ★ روش ۳: ردیف‌های مجاور (قبل و بعد)
-    if (!info.name) {
-        for (let i = Math.max(0, blockIdx - 3); i < Math.min(matrix.length, blockIdx + 3); i++) {
-            if (i === blockIdx) continue;
-            const rc = (matrix[i] || []).map(c => String(c ?? '').trim());
-            const joined = rc.filter(c => c).join('|');
-            if (/نام مشتري/.test(joined) && !isSubHdr(matrix[i]) && !isSumRow(matrix[i])) {
-                const nm = joined.match(/نام مشتري[^آ-ی]*([آ-ی][آ-ی\s]{2,30})/);
-                if (nm) info.name = nm[1].trim();
-                const st = joined.match(/نام فروشگاه[^آ-ی]*([آ-ی][آ-ی\s]{1,30})/);
-                if (st) info.store = st[1].trim();
-                const cd = joined.match(/كد مشتري[^0-9]*(\d{5,10})/);
-                if (cd) info.code = cd[1];
-                break;
-            }
-        }
-    }
-
     return info;
 }
 
-// ★★★ ساخت مدل 4065 — اصلاح شده
-function build4065(matrix) {
-    // پیدا کردن ردیف سربرگ ستون‌ها
-    let headerIdx = -1;
-    let headerCells = [];
-
-    for (let i = 0; i < matrix.length; i++) {
-        const j = matrix[i].map(c => String(c ?? '')).join(' ');
-        if (/نام كالا/.test(j) && /رديف/.test(j)) {
-            headerIdx = i;
-            headerCells = matrix[i].map(c => String(c ?? '').trim());
-            break;
-        }
+// ===== ★★★ ساخت مدل 4065 — تشخیص ترتیبی =====
+function build4065(matrix){
+    // ۱. پیدا کردن ردیف سربرگ
+    let headerIdx=-1;
+    for(let i=0;i<matrix.length;i++){
+        const j=matrix[i].map(c=>String(c??'')).join(' ');
+        if(/نام كالا/.test(j)&&/رديف/.test(j)){headerIdx=i;break}
     }
 
-    // نقشه موقعیت ستون‌ها
-    const colPos = {};
-    if (headerIdx >= 0) {
-        headerCells.forEach((h, idx) => {
-            if (!h) return;
-            if (/^مبلغ/.test(h) && colPos['مبلغ'] === undefined) colPos['مبلغ'] = idx;
-            else if (/^قيمت/.test(h) && colPos['قيمت'] === undefined) colPos['قيمت'] = idx;
-            else if (/نام كالا/.test(h) && colPos['نام كالا'] === undefined) colPos['نام كالا'] = idx;
-            else if (/كد كالا/.test(h) && colPos['كد كالا'] === undefined) colPos['كد كالا'] = idx;
-            else if (/تاريخ/.test(h) && colPos['تاريخ فاکتور'] === undefined) colPos['تاريخ فاکتور'] = idx;
-            else if (/شماره فاکتور/.test(h) && colPos['شماره فاکتور'] === undefined) colPos['شماره فاکتور'] = idx;
-            else if (/نام فروشنده/.test(h) && colPos['نام فروشنده'] === undefined) colPos['نام فروشنده'] = idx;
-            else if (/دفتر/.test(h) && colPos['دفتر فروش'] === undefined) colPos['دفتر فروش'] = idx;
-            else if (/انبار/.test(h) && colPos['انبار'] === undefined) colPos['انبار'] = idx;
-            else if (/نوع پرداخت/.test(h) && colPos['نوع پرداخت'] === undefined) colPos['نوع پرداخت'] = idx;
-            else if (/مدت پرداخت/.test(h) && colPos['مدت پرداخت'] === undefined) colPos['مدت پرداخت'] = idx;
-            else if (/رديف/.test(h) && colPos['رديف'] === undefined) colPos['رديف'] = idx;
-            else if (/خالص/.test(h) && colPos['خالص خريد'] === undefined) colPos['خالص خريد'] = idx;
-            else if (/تعداد برگشتي/.test(h) && colPos['تعداد برگشتي'] === undefined) colPos['تعداد برگشتي'] = idx;
-            else if (/تعداد خريد/.test(h) && colPos['تعداد خريد'] === undefined) colPos['تعداد خريد'] = idx;
-        });
-    }
+    const H=['رديف','كد كالا','نام كالا','شماره فاکتور','تاريخ فاکتور','نام فروشنده','دفتر فروش','انبار','نوع پرداخت','مدت پرداخت','تعداد خريد','تعداد برگشتي','خالص خريد','قيمت','مبلغ','كد مشتري','نام مشتري','نام فروشگاه'];
 
-    const H = ['رديف','كد كالا','نام كالا','شماره فاکتور','تاريخ فاکتور','نام فروشنده','دفتر فروش','انبار','نوع پرداخت','مدت پرداخت','تعداد خريد','تعداد برگشتي','خالص خريد','قيمت','مبلغ','كد مشتري','نام مشتري','نام فروشگاه'];
+    const rows=[];
+    let cust={code:'',name:'',store:''};
 
-    const rows = [];
-    let cust = { code: '', name: '', store: '' };
+    for(let i=0;i<matrix.length;i++){
+        if(i===headerIdx)continue;
+        const row=matrix[i],cells=row.map(c=>String(c??'').trim()),ne=cells.filter(c=>c!=='').length;
 
-    for (let i = 0; i < matrix.length; i++) {
-        const row = matrix[i];
-        const cells = row.map(c => String(c ?? '').trim());
-        const ne = cells.filter(c => c !== '').length;
+        if(isBlockRow(row)){cust=extractCust(matrix,i);continue}
+        if(isSubHdr(row)||isSumRow(row)||ne<3)continue;
 
-        // ★ ردیف بلوک مشتری
-        if (isBlockRow(row)) {
-            cust = extractCust(matrix, i);
-            continue;
+        // ★★★ تشخیص ترتیبی: ابتدا تاریخ رو پیدا کن، بعد فیلدها رو بر اساس موقعیت نسبی تعیین کن
+        const obj={};
+
+        // پیدا کردن ایندکس تاریخ
+        let dateIdx=-1;
+        for(let ci=0;ci<cells.length;ci++){
+            if(isSmartDate(cells[ci])){dateIdx=ci;break}
         }
 
-        // ردیف سربرگ
-        if (i === headerIdx || isSubHdr(row) || isSumRow(row) || ne < 3) continue;
+        // ★ تشخیص بر اساس موقعیت نسبی تاریخ
+        if(dateIdx>=0){
+            // قبل از تاریخ = انبار، دفتر، فروشنده، پرداخت، مدت...
+            // بعد از تاریخ = شماره فاکتور، نام کالا، کد کالا، ردیف
 
-        const obj = {};
+            // فروشنده: آخرین متن فارسی بلند قبل از تاریخ (ولی نه انبار/دفتر/نقد/چک)
+            for(let ci=dateIdx-1;ci>=Math.max(0,dateIdx-5);ci--){
+                const v=cells[ci];
+                if(!v)continue;
+                if(/انبار/.test(v)){obj['انبار']=v;continue}
+                if(/دفتر/.test(v)){obj['دفتر فروش']=v;continue}
+                if(/^(نقد|چک|حواله|اعتباري)$/.test(v)){obj['نوع پرداخت']=v;continue}
+                // ★ متن فارسی بلند قبل از تاریخ = فروشنده
+                if(/^[آ-ی]/.test(v)&&v.length>2&&!obj['نام فروشنده']){
+                    obj['نام فروشنده']=v;
+                }
+            }
 
-        // ★ استخراج با موقعیت از سربرگ
-        if (Object.keys(colPos).length > 0) {
-            for (const [field, pos] of Object.entries(colPos)) {
-                if (pos < cells.length && cells[pos] && cells[pos] !== ':') {
-                    obj[field] = cells[pos];
+            obj['تاريخ فاکтор']=cells[dateIdx]||'';
+
+            // ★ نام کالا: اولین متن فارسی بلند بعد از تاریخ (نه فروشنده!)
+            for(let ci=dateIdx+1;ci<Math.min(cells.length,dateIdx+5);ci++){
+                const v=cells[ci];
+                if(!v)continue;
+                if(/^[آ-ی]/.test(v)&&v.length>2&&!obj['نام كالا']){
+                    obj['نام كالا']=v;
+                    break;
+                }
+            }
+
+            // شماره فاکتور: عدد بعد از تاریخ (قبل از نام کالا)
+            for(let ci=dateIdx+1;ci<Math.min(cells.length,dateIdx+3);ci++){
+                const n=parseNum(cells[ci]);
+                if(!isNaN(n)&&n>0&&n<100000&&!obj['شماره فاکتور']){
+                    obj['شماره فاکتور']=n;break;
                 }
             }
         }
 
-        // ★ fallback محتوایی برای فیلدهای خالی
-        for (const v of cells) {
-            if (!v) continue;
+        // ★ fallback: اگر تاریخ یافت نشد، از محتوا تشخیص بده
+        for(const v of cells){
+            if(!v)continue;
+            if(!obj['رديف']&&/^\d{1,3}$/.test(toEnDigits(v))&&v===cells[cells.length-1])obj['رديف']=toEnDigits(v);
+            if(!obj['كد كالا']&&/^\d{6}$/.test(toEnDigits(v)))obj['كد كالا']=toEnDigits(v);
+            if(!obj['تاريخ فاکتور']&&isSmartDate(v))obj['تاريخ فاکتور']=v;
+            if(!obj['نوع پرداخت']&&/^(نقد|چک|حواله|اعتباري)$/.test(v))obj['نوع پرداخت']=v;
+            if(!obj['انبار']&&/انبار/.test(v))obj['انبار']=v;
+            if(!obj['دفتر فروش']&&/دفتر/.test(v))obj['دفتر فروش']=v;
 
-            if (obj['رديف'] === undefined && /^\d{1,3}$/.test(toEnDigits(v)) && v === cells[cells.length - 1]) obj['رديف'] = toEnDigits(v);
-            if (obj['كد كالا'] === undefined && /^\d{6}$/.test(toEnDigits(v))) obj['كد كالا'] = toEnDigits(v);
-
-            // ★ اصلاح شده: نام کالا - فقط متن فارسی با طول مناسب
-            if (obj['نام كالا'] === undefined || obj['نام كالا'] === '—') {
-                if (/^[آ-ی]/.test(v) && v.length > 2 &&
-                    !/انبار|دفتر|نقد|چک|حواله|تلفن|قاسمي|خدام|نيازي|مدت|تعداد|خالص|مبلغ|قيمت|نام|كد|تاريخ|رديف|شماره|پرداخت|مشتري|فروشگاه|فروشنده/.test(v)) {
-                    obj['نام كالا'] = v;
-                }
+            // ★ فروشنده فقط اگر قبلاً از ترتیب پیدا نشده
+            if(!obj['نام فروشنده']&&/تلفن|قاسمي|خدام|نيازي|گرجي|نژاد/.test(v)){
+                obj['نام فروشنده']=v;
             }
 
-            if (obj['تاريخ فاکتور'] === undefined && isSmartDate(v)) obj['تاريخ فاکتور'] = v;
-            if (obj['نام فروشنده'] === undefined && /تلفن|قاسمي|خدام|نيازي/.test(v)) obj['نام فروشنده'] = v;
-            if (obj['انبار'] === undefined && /انبار/.test(v)) obj['انبار'] = v;
-            if (obj['دفتر فروش'] === undefined && /دفتر/.test(v)) obj['دفتر فروش'] = v;
-            if (obj['نوع پرداخت'] === undefined && /^(نقد|چک|حواله|اعتباري)$/.test(v)) obj['نوع پرداخت'] = v;
+            // ★ نام کالا فقط اگر از ترتیب پیدا نشده
+            if(!obj['نام كالا']&&/^[آ-ی]/.test(v)&&v.length>3){
+                if(!/انبار|دفتر|نقد|چک|حواله|تلفن|قاسمي|خدام|نيازي|گرجي|نژاد|مدت|تعداد|خالص|مبلغ|قيمت|نام|كد|تاريخ|رديف|شماره|پرداخت|مشتري|فروشگاه|فروشنده/.test(v)){
+                    obj['نام كالا']=v;
+                }
+            }
         }
 
         // ★ اعداد
-        if (obj['مبلغ'] === undefined || isNaN(parseNum(obj['مبلغ']))) {
-            const bn = cells.map(c => parseNum(c)).filter(n => !isNaN(n) && n > 1000).sort((a, b) => b - a);
-            if (bn.length >= 1) obj['مبلغ'] = bn[0];
+        const allNums=cells.map(c=>parseNum(c)).filter(n=>!isNaN(n)&&n>0);
+
+        if(obj['مبلغ']===undefined||isNaN(parseNum(obj['مبلغ']))){
+            const bn=allNums.filter(n=>n>1000).sort((a,b)=>b-a);
+            if(bn.length>=1)obj['مبلغ']=bn[0];
         }
-        if (obj['قيمت'] === undefined || isNaN(parseNum(obj['قيمت']))) {
-            const bn = cells.map(c => parseNum(c)).filter(n => !isNaN(n) && n > 1000 && n !== parseNum(obj['مبلغ'])).sort((a, b) => b - a);
-            if (bn.length >= 1) obj['قيمت'] = bn[0];
+        if(obj['قيمت']===undefined||isNaN(parseNum(obj['قيمت']))){
+            const bn=allNums.filter(n=>n>1000&&n!==parseNum(obj['مبلغ'])).sort((a,b)=>b-a);
+            if(bn.length>=1)obj['قيمت']=bn[0];
         }
-        if (obj['شماره فاکتور'] === undefined) {
-            const mn = cells.map(c => parseNum(c)).filter(n => !isNaN(n) && n > 100 && n < 10000 && n !== parseNum(obj['مبلغ']) && n !== parseNum(obj['قيمت']));
-            if (mn.length > 0) obj['شماره فاکتور'] = mn[mn.length - 1];
+        if(obj['شماره فاکتور']===undefined){
+            const mn=allNums.filter(n=>n>100&&n<10000&&n!==parseNum(obj['مبلغ'])&&n!==parseNum(obj['قيمت']));
+            if(mn.length>0)obj['شماره فاکتور']=mn[mn.length-1];
         }
-        if (obj['مدت پرداخت'] === undefined) {
-            const pd = cells.map(c => parseNum(c)).find(n => !isNaN(n) && n >= 1 && n <= 180 && Number.isInteger(n));
-            if (pd !== undefined) obj['مدت پرداخت'] = pd;
+        if(obj['مدت پرداخت']===undefined){
+            const pd=allNums.find(n=>n>=1&&n<=180&&Number.isInteger(n));
+            if(pd!==undefined)obj['مدت پرداخت']=pd;
         }
 
-        // ★ تبدیل اعداد
-        if (obj['مبلغ']) obj['مبلغ'] = parseNum(obj['مبلغ']) || 0;
-        if (obj['قيمت']) obj['قيمت'] = parseNum(obj['قيمت']) || 0;
-        if (obj['مدت پرداخت']) obj['مدت پرداخت'] = parseNum(obj['مدت پرداخت']) || 0;
+        // تبدیل اعداد
+        if(obj['مبلغ'])obj['مبلغ']=parseNum(obj['مبلغ'])||0;
+        if(obj['قيمت'])obj['قيمت']=parseNum(obj['قيمت'])||0;
+        if(obj['مدت پرداخت'])obj['مدت پرداخت']=parseNum(obj['مدت پرداخت'])||0;
 
-        obj['تعداد خريد'] = 1;
-        obj['تعداد برگشتي'] = 0;
-        obj['خالص خريد'] = 1;
+        obj['تعداد خريد']=1;obj['تعداد برگشتي']=0;obj['خالص خريد']=1;
+        obj['كد مشتري']=cust.code||'—';obj['نام مشتري']=cust.name||'—';obj['نام فروشگاه']=cust.store||'—';
+        if(!obj['نام كالا'])obj['نام كالا']='—';
+        if(!obj['نام فروشنده'])obj['نام فروشنده']='—';
 
-        // ★ اطلاعات مشتری
-        obj['كد مشتري'] = cust.code || '—';
-        obj['نام مشتري'] = cust.name || '—';
-        obj['نام فروشگاه'] = cust.store || '—';
-
-        if (!obj['نام كالا'] || obj['نام كالا'] === '—') obj['نام كالا'] = '—';
-
-        H.forEach(h => { if (obj[h] === undefined) obj[h] = '—'; });
+        H.forEach(h=>{if(obj[h]===undefined)obj[h]='—'});
         rows.push(obj);
     }
-
-    return { headers: H, rows };
+    return{headers:H,rows};
 }
 
-// ===== پاکسازی و تشخیص =====
-function cleanMatrix(r) {
-    let c = r.filter(x => Array.isArray(x) && x.some(v => String(v ?? '').trim() !== ''));
-    while (c.length > 2) {
-        const f0 = c[0].filter(v => String(v ?? '').trim() !== '').length;
-        const f1 = c[1].filter(v => String(v ?? '').trim() !== '').length;
-        if (f0 === 1 && f1 >= 3) c.shift(); else break;
-    }
-    return c;
-}
-function detectHdr(m) {
-    if (!m || m.length < 2) return false;
-    const r0 = m[0].map(c => String(c ?? '').trim());
-    if (r0.some(c => c !== '' && (!isNaN(parseNum(c)) || isSmartDate(c)))) return false;
-    const kw = /نام|فامیل|مشتری|شهر|استان|مبلغ|قیمت|تعداد|جمع|فروش|تاریخ|تلفن|موبایل|وضعیت|محصول|کالا|شرح|ردیف|کد|name|city|price|amount|date|total/i;
-    return r0.some(c => kw.test(c));
-}
+// ===== پاکسازی =====
+function cleanMatrix(r){let c=r.filter(x=>Array.isArray(x)&&x.some(v=>String(v??'').trim()!==''));while(c.length>2){const f0=c[0].filter(v=>String(v??'').trim()!=='').length,f1=c[1].filter(v=>String(v??'').trim()!=='').length;if(f0===1&&f1>=3)c.shift();else break}return c}
+function detectHdr(m){if(!m||m.length<2)return false;const r0=m[0].map(c=>String(c??'').trim());if(r0.some(c=>c!==''&&(!isNaN(parseNum(c))||isSmartDate(c))))return false;const kw=/نام|فامیل|مشتری|شهر|استان|مبلغ|قیمت|تعداد|جمع|فروش|تاریخ|تلفن|موبایل|وضعیت|محصول|کالا|شرح|ردیف|کد|name|city|price|amount|date|total/i;return r0.some(c=>kw.test(c))}
 
-function profileCols(hdrs, rows) {
-    const t = rows.length || 1;
-    return hdrs.map(h => {
-        const vals = rows.map(r => r[h]);
-        const ne = vals.filter(v => v !== '' && v != null && v !== undefined && v !== '—');
-        const fill = Math.round(ne.length / t * 100);
-        const uc = new Set(ne.map(v => String(v).trim())).size;
-        const dc = ne.filter(isSmartDate).length;
-        const nc = ne.filter(v => !isNaN(parseNum(v))).length;
-        const ph = isPhoneOrID(h, ne.slice(0, 80));
-        let type = 'entity', tl = '👤 متنی';
-        if (ne.length > 0 && dc / ne.length >= .6) { type = 'date'; tl = '📅 تاریخ'; }
-        else if (ph && nc / (ne.length || 1) >= .5) { type = 'id'; tl = '📞 شناسه'; }
-        else if (ne.length > 0 && nc / ne.length >= .65) { type = 'metric'; tl = '💰 عددی'; }
-        else if (ne.length > 0 && (uc <= Math.min(25, Math.ceil(ne.length * .75)) || (ne.length <= 10 && uc < ne.length))) { type = 'category'; tl = '🏷️ دسته'; }
-        if (/مبلغ|قيمت/.test(h) && type !== 'metric') { type = 'metric'; tl = '💰 عددی'; }
-        if (/تاريخ/.test(h) && type !== 'date') { type = 'date'; tl = '📅 تاریخ'; }
-        return { header: h, type, typeLabel: tl, fillRate: fill, uniqueCount: uc, emptyCount: t - ne.length };
-    });
-}
+function profileCols(hdrs,rows){const t=rows.length||1;return hdrs.map(h=>{const vals=rows.map(r=>r[h]);const ne=vals.filter(v=>v!==''&&v!=null&&v!==undefined&&v!=='—');const fill=Math.round(ne.length/t*100);const uc=new Set(ne.map(v=>String(v).trim())).size;const dc=ne.filter(isSmartDate).length;const nc=ne.filter(v=>!isNaN(parseNum(v))).length;const ph=isPhoneOrID(h,ne.slice(0,80));let type='entity',tl='👤 متنی';if(ne.length>0&&dc/ne.length>=.6){type='date';tl='📅 تاریخ'}else if(ph&&nc/(ne.length||1)>=.5){type='id';tl='📞 شناسه'}else if(ne.length>0&&nc/ne.length>=.65){type='metric';tl='💰 عددی'}else if(ne.length>0&&(uc<=Math.min(25,Math.ceil(ne.length*.75))||(ne.length<=10&&uc<ne.length))){type='category';tl='🏷️ دسته'}if(/مبلغ|قيمت/.test(h)&&type!=='metric'){type='metric';tl='💰 عددی'}if(/تاريخ/.test(h)&&type!=='date'){type='date';tl='📅 تاریخ'}return{header:h,type,typeLabel:tl,fillRate:fill,uniqueCount:uc,emptyCount:t-ne.length}})}
 
-function buildModel(preserve = false) {
-    const matrix = STATE.sheets[STATE.activeSheet] || [];
-    if (!matrix.length) return;
-    if (isReport4065(matrix)) {
-        const model = build4065(matrix);
-        STATE.headers = model.headers;
-        STATE.rows = model.rows;
-        STATE.profiles = profileCols(model.headers, model.rows);
-        if (!preserve) STATE.selected = { metric: 'مبلغ', cat: 'نام مشتري', entity: 'نام كالا', date: 'تاريخ فاکتور' };
-    } else {
-        let hdrs = [], body = [];
-        if (STATE.hasHeader && matrix.length > 1) { hdrs = matrix[0].map((c, i) => String(c ?? '').trim() || `ستون ${i + 1}`); body = matrix.slice(1); }
-        else { const mc = Math.max(...matrix.map(r => r.length)); hdrs = Array.from({ length: mc }, (_, i) => `ستون ${i + 1}`); body = matrix; }
-        const cnt = {}; hdrs = hdrs.map(h => { if (cnt[h]) { cnt[h]++; return `${h} (${cnt[h]})`; } cnt[h] = 1; return h; });
-        const rows = body.map(r => { const o = {}; hdrs.forEach((h, i) => { o[h] = r[i] != null ? String(r[i]).trim() : ''; }); return o; });
-        STATE.headers = hdrs; STATE.rows = rows; STATE.profiles = profileCols(hdrs, rows);
-        if (!preserve) {
-            const ms = STATE.profiles.filter(p => p.type === 'metric');
-            const cs = STATE.profiles.filter(p => p.type === 'category');
-            const es = STATE.profiles.filter(p => p.type === 'entity');
-            const ds = STATE.profiles.filter(p => p.type === 'date');
-            const pf = ms.find(m => /مبلغ|جمع|کل|فروش|قیمت/i.test(m.header)) || ms[0];
-            STATE.selected = { metric: pf ? pf.header : COUNT_MODE, cat: cs[0]?.header || es[0]?.header || hdrs[0] || '', entity: es[0]?.header || cs[0]?.header || hdrs[0] || '', date: ds[0]?.header || '' };
-        }
-    }
-    ACTIVE_FILTER = { type: null, value: null, label: '' };
-    TABLE_STATE.page = 1;
-}
+function buildModel(preserve=false){
+    const matrix=STATE.sheets[STATE.activeSheet]||[];if(!matrix.length)return;
+    if(isReport4065(matrix)){const model=build4065(matrix);STATE.headers=model.headers;STATE.rows=model.rows;STATE.profiles=profileCols(model.headers,model.rows);if(!preserve)STATE.selected={metric:'مبلغ',cat:'نام مشتري',entity:'نام كالا',date:'تاريخ فاکتور'}}
+    else{let hdrs=[],body=[];if(STATE.hasHeader&&matrix.length>1){hdrs=matrix[0].map((c,i)=>String(c??'').trim()||`ستون ${i+1}`);body=matrix.slice(1)}else{const mc=Math.max(...matrix.map(r=>r.length));hdrs=Array.from({length:mc},(_,i)=>`ستون ${i+1}`);body=matrix}
+    const cnt={};hdrs=hdrs.map(h=>{if(cnt[h]){cnt[h]++;return`${h} (${cnt[h]})`}cnt[h]=1;return h});const rows=body.map(r=>{const o={};hdrs.forEach((h,i)=>{o[h]=r[i]!=null?String(r[i]).trim():''});return o});STATE.headers=hdrs;STATE.rows=rows;STATE.profiles=profileCols(hdrs,rows);
+    if(!preserve){const ms=STATE.profiles.filter(p=>p.type==='metric');const cs=STATE.profiles.filter(p=>p.type==='category');const es=STATE.profiles.filter(p=>p.type==='entity');const ds=STATE.profiles.filter(p=>p.type==='date');const pf=ms.find(m=>/مبلغ|جمع|کل|فروش|قیمت/i.test(m.header))||ms[0];STATE.selected={metric:pf?pf.header:COUNT_MODE,cat:cs[0]?.header||es[0]?.header||hdrs[0]||'',entity:es[0]?.header||cs[0]?.header||hdrs[0]||'',date:ds[0]?.header||''}}}
+    ACTIVE_FILTER={type:null,value:null,label:''};TABLE_STATE.page=1}
 
 // ===== خواندن فایل =====
-function parseFile(file) {
-    const name = file.name.toLowerCase();
-    const reader = new FileReader();
-    reader.onload = e => {
-        try {
-            const sheetsMap = {};
-            if (name.endsWith('.json')) {
-                const txt = new TextDecoder('utf-8').decode(e.target.result);
-                const parsed = JSON.parse(txt);
-                const arr = Array.isArray(parsed) ? parsed : (parsed.customers || parsed.rows || parsed.data || Object.values(parsed).find(Array.isArray) || []);
-                if (!arr.length) throw new Error('JSON خالی');
-                const cols = Object.keys(arr[0]);
-                sheetsMap['JSON'] = [cols, ...arr.map(o => cols.map(c => o[c] ?? ''))];
-            } else if (/\.(xlsx|xls|xlsm)$/.test(name)) {
-                const bytes = new Uint8Array(e.target.result);
-                const wb = XLSX.read(bytes, { type: 'array', cellDates: true });
-                wb.SheetNames.forEach(sn => {
-                    const raw = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
-                    const cl = cleanMatrix(raw);
-                    if (cl.length > 0) sheetsMap[sn] = cl;
-                });
-            } else {
-                const txt = new TextDecoder('utf-8').decode(e.target.result);
-                const lines = txt.split(/\r?\n/).filter(l => l.trim());
-                let sep = ',';
-                if (lines[0]?.split('\t').length > lines[0]?.split(',').length) sep = '\t';
-                else if (lines[0]?.split(';').length > lines[0]?.split(',').length) sep = ';';
-                const raw = lines.map(line => {
-                    const out = []; let cur = '', q = false;
-                    for (const ch of line) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; }
-                    out.push(cur.trim()); return out;
-                });
-                sheetsMap['CSV'] = cleanMatrix(raw);
-            }
-            const sn = Object.keys(sheetsMap);
-            if (!sn.length) throw new Error('داده یافت نشد');
-            STATE.fileName = file.name;
-            STATE.sheets = sheetsMap;
-            STATE.activeSheet = sn[0];
-            STATE.hasHeader = detectHdr(sheetsMap[sn[0]]);
-            buildModel(false);
-            renderAll();
-            persist();
-            showToast(`✅ "${file.name}" تحلیل شد`);
-        } catch (err) { console.error(err); setStatus('error', 'خطا'); showToast('❌ ' + err.message, 'err'); }
-    };
-    reader.readAsArrayBuffer(file);
-}
+function parseFile(file){const name=file.name.toLowerCase();const reader=new FileReader();reader.onload=e=>{try{const sheetsMap={};
+    if(name.endsWith('.json')){const txt=new TextDecoder('utf-8').decode(e.target.result);const parsed=JSON.parse(txt);const arr=Array.isArray(parsed)?parsed:(parsed.customers||parsed.rows||parsed.data||Object.values(parsed).find(Array.isArray)||[]);if(!arr.length)throw new Error('JSON خالی');const cols=Object.keys(arr[0]);sheetsMap['JSON']=[cols,...arr.map(o=>cols.map(c=>o[c]??''))]}
+    else if(/\.(xlsx|xls|xlsm)$/.test(name)){const bytes=new Uint8Array(e.target.result);const wb=XLSX.read(bytes,{type:'array',cellDates:true});wb.SheetNames.forEach(sn=>{const raw=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false});const cl=cleanMatrix(raw);if(cl.length>0)sheetsMap[sn]=cl})}
+    else{const txt=new TextDecoder('utf-8').decode(e.target.result);const lines=txt.split(/\r?\n/).filter(l=>l.trim());let sep=',';if(lines[0]?.split('\t').length>lines[0]?.split(',').length)sep='\t';else if(lines[0]?.split(';').length>lines[0]?.split(',').length)sep=';';const raw=lines.map(line=>{const out=[];let cur='',q=false;for(const ch of line){if(ch==='"')q=!q;else if(ch===sep&&!q){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out});sheetsMap['CSV']=cleanMatrix(raw)}
+    const sn=Object.keys(sheetsMap);if(!sn.length)throw new Error('داده یافت نشد');
+    STATE.fileName=file.name;STATE.sheets=sheetsMap;STATE.activeSheet=sn[0];STATE.hasHeader=detectHdr(sheetsMap[sn[0]]);
+    buildModel(false);renderAll();persist();showToast(`✅ "${file.name}" تحلیل شد`)}
+    catch(err){console.error(err);setStatus('error','خطا');showToast('❌ '+err.message,'err')}};reader.readAsArrayBuffer(file)}
 
 // ===== آمار =====
-function calcStats(nums) {
-    if (!nums.length) return { count: 0, sum: 0, mean: 0, median: 0, min: 0, max: 0, std: 0 };
-    const s = [...nums].sort((a, b) => a - b);
-    const c = nums.length, sum = nums.reduce((a, b) => a + b, 0), mean = sum / c;
-    const mid = Math.floor(c / 2);
-    const median = c % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
-    const varr = nums.reduce((a, n) => a + Math.pow(n - mean, 2), 0) / c;
-    return { count: c, sum, mean, median, min: s[0], max: s[c - 1], std: Math.sqrt(varr) };
-}
-function calcLR(y) {
-    const n = y.length;
-    if (n < 2) return { slope: 0, trendPoints: y, pctChange: 0 };
-    let sx = 0, sy = 0, sxy = 0, sxx = 0;
-    for (let i = 0; i < n; i++) { sx += i; sy += y[i]; sxy += i * y[i]; sxx += i * i; }
-    const den = (n * sxx - sx * sx) || 1;
-    const slope = (n * sxy - sx * sy) / den;
-    const int = (sy - slope * sx) / n;
-    const tp = y.map((_, i) => Math.max(0, int + slope * i));
-    const h = Math.floor(n / 2);
-    const fa = y.slice(0, h).reduce((a, b) => a + b, 0) / (h || 1);
-    const sa = y.slice(h).reduce((a, b) => a + b, 0) / ((n - h) || 1);
-    return { slope, trendPoints: tp, pctChange: fa !== 0 ? ((sa - fa) / Math.abs(fa)) * 100 : 0 };
-}
-function getVal(r, m) { if (m === COUNT_MODE) return 1; const v = parseNum(r[m]); return isNaN(v) ? 0 : v; }
+function calcStats(nums){if(!nums.length)return{count:0,sum:0,mean:0,median:0,min:0,max:0,std:0};const s=[...nums].sort((a,b)=>a-b);const c=nums.length,sum=nums.reduce((a,b)=>a+b,0),mean=sum/c;const mid=Math.floor(c/2);const median=c%2?s[mid]:(s[mid-1]+s[mid])/2;const varr=nums.reduce((a,n)=>a+Math.pow(n-mean,2),0)/c;return{count:c,sum,mean,median,min:s[0],max:s[c-1],std:Math.sqrt(varr)}}
+function calcLR(y){const n=y.length;if(n<2)return{slope:0,trendPoints:y,pctChange:0};let sx=0,sy=0,sxy=0,sxx=0;for(let i=0;i<n;i++){sx+=i;sy+=y[i];sxy+=i*y[i];sxx+=i*i}const den=(n*sxx-sx*sx)||1;const slope=(n*sxy-sx*sy)/den;const int=(sy-slope*sx)/n;const tp=y.map((_,i)=>Math.max(0,int+slope*i));const h=Math.floor(n/2);const fa=y.slice(0,h).reduce((a,b)=>a+b,0)/(h||1);const sa=y.slice(h).reduce((a,b)=>a+b,0)/((n-h)||1);return{slope,trendPoints:tp,pctChange:fa!==0?((sa-fa)/Math.abs(fa))*100:0}}
+function getVal(r,m){if(m===COUNT_MODE)return 1;const v=parseNum(r[m]);return isNaN(v)?0:v}
 
 // ===== IndexedDB =====
-function initDB() {
-    return new Promise(r => {
-        try {
-            const req = indexedDB.open('SmartBI_Final', 2);
-            req.onupgradeneeded = e => {
-                const db = e.target.result;
-                if (!db.objectStoreNames.contains('state')) db.createObjectStore('state', { keyPath: 'id' });
-                if (!db.objectStoreNames.contains('archives')) db.createObjectStore('archives', { keyPath: 'id', autoIncrement: true });
-            };
-            req.onsuccess = e => { DB = e.target.result; r(); };
-            req.onerror = () => r();
-        } catch { r(); }
-    });
-}
-function persist() {
-    const snap = { id: 'current', fileName: STATE.fileName, sheets: STATE.sheets, activeSheet: STATE.activeSheet, hasHeader: STATE.hasHeader, headers: STATE.headers, rows: STATE.rows, selected: STATE.selected, savedAt: Date.now() };
-    if (DB) { try { DB.transaction('state', 'readwrite').objectStore('state').put(snap); } catch {} }
-    try { const s = JSON.stringify(snap); if (s.length < 4 * 1024 * 1024) localStorage.setItem(LS_KEY, s); } catch {}
-    if (STATE.rows.length) setStatus('saved', `✅ ${fmt(STATE.rows.length)}`);
-    refreshJSON();
-}
-function restore() {
-    return new Promise(r => {
-        if (DB) {
-            try {
-                const req = DB.transaction('state', 'readonly').objectStore('state').get('current');
-                req.onsuccess = () => { if (req.result && req.result.rows?.length) r(req.result); else r(restoreLS()); };
-                req.onerror = () => r(restoreLS());
-                return;
-            } catch {}
-        }
-        r(restoreLS());
-    });
-}
-function restoreLS() { try { const r = localStorage.getItem(LS_KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
-function wipe() { try { localStorage.removeItem(LS_KEY); } catch {} if (DB) { try { DB.transaction('state', 'readwrite').objectStore('state').delete('current'); } catch {} } }
+function initDB(){return new Promise(r=>{try{const req=indexedDB.open('SmartBI_V7',2);req.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains('state'))db.createObjectStore('state',{keyPath:'id'});if(!db.objectStoreNames.contains('archives'))db.createObjectStore('archives',{keyPath:'id',autoIncrement:true})};req.onsuccess=e=>{DB=e.target.result;r()};req.onerror=()=>r()}catch{r()}})}
+function persist(){const snap={id:'current',fileName:STATE.fileName,sheets:STATE.sheets,activeSheet:STATE.activeSheet,hasHeader:STATE.hasHeader,headers:STATE.headers,rows:STATE.rows,selected:STATE.selected,savedAt:Date.now()};if(DB){try{DB.transaction('state','readwrite').objectStore('state').put(snap)}catch{}}try{const s=JSON.stringify(snap);if(s.length<4*1024*1024)localStorage.setItem(LS_KEY,s)}catch{}if(STATE.rows.length)setStatus('saved',`✅ ${fmt(STATE.rows.length)}`);refreshJSON()}
+function restore(){return new Promise(r=>{if(DB){try{const req=DB.transaction('state','readonly').objectStore('state').get('current');req.onsuccess=()=>{if(req.result&&req.result.rows?.length)r(req.result);else r(restoreLS())};req.onerror=()=>r(restoreLS());return}catch{}}r(restoreLS())})}
+function restoreLS(){try{const r=localStorage.getItem(LS_KEY);return r?JSON.parse(r):null}catch{return null}}
+function wipe(){try{localStorage.removeItem(LS_KEY)}catch{}if(DB){try{DB.transaction('state','readwrite').objectStore('state').delete('current')}catch{}}}
 
 // ===== رندر =====
-function renderAll() {
-    if (!STATE.rows.length) { $('dropZone').style.display = 'block'; $('appWorkspace').style.display = 'none'; setStatus('idle', 'آماده'); return; }
-    $('dropZone').style.display = 'none'; $('appWorkspace').style.display = 'block';
-    $('lblFileName').textContent = STATE.fileName;
-    $('lblTotalRows').textContent = fmt(STATE.rows.length);
-    $('lblTotalCols').textContent = fmt(STATE.headers.length);
-    $('chkHeader').checked = STATE.hasHeader;
-    const ah = STATE.profiles.length ? Math.round(STATE.profiles.reduce((a, p) => a + p.fillRate, 0) / STATE.profiles.length) : 100;
-    $('lblHealthBadge').textContent = `🩺 تکمیل: %${fmt(ah)}`;
-    renderTabs(); renderSelects(); renderDNA(); runAnalysis(); renderBehavior();
-}
+function renderAll(){if(!STATE.rows.length){$('dropZone').style.display='block';$('appWorkspace').style.display='none';setStatus('idle','آماده');return}
+    $('dropZone').style.display='none';$('appWorkspace').style.display='block';
+    $('lblFileName').textContent=STATE.fileName;$('lblTotalRows').textContent=fmt(STATE.rows.length);$('lblTotalCols').textContent=fmt(STATE.headers.length);$('chkHeader').checked=STATE.hasHeader;
+    const ah=STATE.profiles.length?Math.round(STATE.profiles.reduce((a,p)=>a+p.fillRate,0)/STATE.profiles.length):100;$('lblHealthBadge').textContent=`🩺 %${fmt(ah)}`;
+    renderTabs();renderSelects();renderDNA();runAnalysis();renderBehavior()}
 
-function renderTabs() {
-    const names = Object.keys(STATE.sheets);
-    const box = $('sheetTabs');
-    if (names.length <= 1) { box.style.display = 'none'; return; }
-    box.style.display = 'flex';
-    box.innerHTML = `<span style="font-size:.8rem;font-weight:700;color:var(--tm)">📑:</span>` + names.map(sn => `<button class="sb ${sn === STATE.activeSheet ? 'active' : ''}" onclick="switchSheet('${sn.replace(/'/g, "\\'")}')">${sn}</button>`).join('');
-}
-window.switchSheet = function(sn) { STATE.activeSheet = sn; STATE.hasHeader = detectHdr(STATE.sheets[sn]); buildModel(false); renderAll(); persist(); };
+function renderTabs(){const names=Object.keys(STATE.sheets);const box=$('sheetTabs');if(names.length<=1){box.style.display='none';return}box.style.display='flex';box.innerHTML=`<span style="font-size:.8rem;font-weight:700;color:var(--tm)">📑:</span>`+names.map(sn=>`<button class="sb ${sn===STATE.activeSheet?'active':''}" onclick="switchSheet('${sn.replace(/'/g,"\\'")}')">${sn}</button>`).join('')}
+window.switchSheet=function(sn){STATE.activeSheet=sn;STATE.hasHeader=detectHdr(STATE.sheets[sn]);buildModel(false);renderAll();persist()};
 
-function renderSelects() {
-    $('selMetric').innerHTML = `<option value="${COUNT_MODE}" ${STATE.selected.metric === COUNT_MODE ? 'selected' : ''}>📊 تعداد</option>` + STATE.headers.map(h => `<option value="${h}" ${STATE.selected.metric === h ? 'selected' : ''}>💰 ${h}</option>`).join('');
-    const opts = s => '<option value="">—</option>' + STATE.headers.map(h => `<option value="${h}" ${s === h ? 'selected' : ''}>${h}</option>`).join('');
-    $('selCategory').innerHTML = opts(STATE.selected.cat);
-    $('selEntity').innerHTML = opts(STATE.selected.entity);
-    $('selDate').innerHTML = opts(STATE.selected.date);
-}
+function renderSelects(){
+    $('selMetric').innerHTML=`<option value="${COUNT_MODE}" ${STATE.selected.metric===COUNT_MODE?'selected':''}>📊 تعداد</option>`+STATE.headers.map(h=>`<option value="${h}" ${STATE.selected.metric===h?'selected':''}>💰 ${h}</option>`).join('');
+    const opts=s=>'<option value="">—</option>'+STATE.headers.map(h=>`<option value="${h}" ${s===h?'selected':''}>${h}</option>`).join('');
+    $('selCategory').innerHTML=opts(STATE.selected.cat);$('selEntity').innerHTML=opts(STATE.selected.entity);$('selDate').innerHTML=opts(STATE.selected.date)}
 
-function renderDNA() {
-    $('dnaContainer').innerHTML = STATE.profiles.map(p => `<div class="dc ${p.type === 'metric' ? 'dm' : p.type === 'category' ? 'dk' : p.type === 'date' ? 'dd' : p.type === 'entity' ? 'de' : 'di'}"><span class="dt">${p.typeLabel}</span><div class="dn" title="${p.header}">${p.header}</div><div class="ds"><span>یکتا: <b>${fmt(p.uniqueCount)}</b></span><span>پر: <b>%${fmt(p.fillRate)}</b></span></div></div>`).join('');
-}
+function renderDNA(){$('dnaContainer').innerHTML=STATE.profiles.map(p=>`<div class="dc ${p.type==='metric'?'dm':p.type==='category'?'dk':p.type==='date'?'dd':p.type==='entity'?'de':'di'}"><span class="dt">${p.typeLabel}</span><div class="dn" title="${p.header}">${p.header}</div><div class="ds"><span>یکتا: <b>${fmt(p.uniqueCount)}</b></span><span>پر: <b>%${fmt(p.fillRate)}</b></span></div></div>`).join('')}
 
 // ===== تحلیل =====
-function runAnalysis() {
-    const mc = $('selMetric').value, cc = $('selCategory').value, ec = $('selEntity').value, dc = $('selDate').value;
-    const icm = mc === COUNT_MODE, ml = icm ? 'تعداد' : mc;
-    STATE.selected = { metric: mc, cat: cc, entity: ec, date: dc };
-    const av = STATE.rows.map(r => getVal(r, mc));
-    const gs = calcStats(av);
-    renderChips(cc);
-    const ar = STATE.rows.filter(r => {
-        if (!ACTIVE_FILTER.type) return true;
-        if (ACTIVE_FILTER.type === 'cat' && cc) return (r[cc] || '') === ACTIVE_FILTER.value;
-        return true;
-    });
-    const en = ar.map((r, i) => ({
-        raw: r, val: getVal(r, mc),
-        cat: cc ? (r[cc] || '—') : 'کل',
-        name: ec ? (r[ec] || `ردیف ${i + 1}`) : `ردیف ${i + 1}`,
-        dateNorm: dc ? normDate(r[dc]) : ''
-    }));
-    const vals = en.map(e => e.val);
-    const st = calcStats(vals);
-    $('kpiCount').textContent = fmt(st.count);
-    $('kpiCountSub').textContent = `از ${fmt(STATE.rows.length)}`;
-    $('kpiSumTitle').textContent = icm ? '📊 فراوانی' : `💰 مجموع (${mc})`;
-    $('kpiSum').textContent = fmt(st.sum, 1);
-    $('kpiSumSub').textContent = `انحراف: ${fmt(st.std, 1)}`;
-    $('kpiAvg').textContent = icm ? '۱' : fmt(st.mean, 1);
-    $('kpiMedianSub').textContent = `میانه: ${fmt(st.median, 1)}`;
-    $('kpiMax').textContent = fmt(st.max, 1);
-    $('kpiMinSub').textContent = `کمترین: ${fmt(st.min, 1)}`;
-    let tl = [], ts = [];
-    if (dc) {
-        const dm = {};
-        en.filter(e => e.dateNorm).forEach(e => { dm[e.dateNorm] = (dm[e.dateNorm] || 0) + e.val; });
-        tl = Object.keys(dm).sort(); ts = tl.map(k => dm[k]);
-    }
-    if (tl.length < 2) { const sl = en.slice(0, 60); tl = sl.map(e => e.name.slice(0, 18)); ts = sl.map(e => e.val); }
-    const reg = calcLR(ts);
-    if (Math.abs(reg.pctChange) < 4) { $('kpiTrend').textContent = '⚖️ متعادل'; $('kpiTrend').className = 'kv ca'; $('kpiTrendSub').textContent = 'نوسان یکنواخت'; }
-    else if (reg.pctChange > 0) { $('kpiTrend').textContent = `📈 +%${fmt(Math.abs(reg.pctChange), 1)}`; $('kpiTrend').className = 'kv ce'; $('kpiTrendSub').textContent = 'رشد'; }
-    else { $('kpiTrend').textContent = `📉 -%${fmt(Math.abs(reg.pctChange), 1)}`; $('kpiTrend').className = 'kv cr'; $('kpiTrendSub').textContent = 'کاهش'; }
+function runAnalysis(){const mc=$('selMetric').value,cc=$('selCategory').value,ec=$('selEntity').value,dc=$('selDate').value;const icm=mc===COUNT_MODE,ml=icm?'تعداد':mc;STATE.selected={metric:mc,cat:cc,entity:ec,date:dc};
+    const av=STATE.rows.map(r=>getVal(r,mc));const gs=calcStats(av);renderChips(cc);
+    const ar=STATE.rows.filter(r=>{if(!ACTIVE_FILTER.type)return true;if(ACTIVE_FILTER.type==='cat'&&cc)return(r[cc]||'')===ACTIVE_FILTER.value;return true});
+    const en=ar.map((r,i)=>({raw:r,val:getVal(r,mc),cat:cc?(r[cc]||'—'):'کل',name:ec?(r[ec]||`ردیف ${i+1}`):`ردیف ${i+1}`,dateNorm:dc?normDate(r[dc]):''}));
+    const vals=en.map(e=>e.val);const st=calcStats(vals);
+    $('kpiCount').textContent=fmt(st.count);$('kpiCountSub').textContent=`از ${fmt(STATE.rows.length)}`;
+    $('kpiSumTitle').textContent=icm?'📊 فراوانی':`💰 ${mc}`;$('kpiSum').textContent=fmt(st.sum,1);$('kpiSumSub').textContent=`انحراف: ${fmt(st.std,1)}`;
+    $('kpiAvg').textContent=icm?'۱':fmt(st.mean,1);$('kpiMedianSub').textContent=`میانه: ${fmt(st.median,1)}`;$('kpiMax').textContent=fmt(st.max,1);$('kpiMinSub').textContent=`کمترین: ${fmt(st.min,1)}`;
+    let tl=[],ts=[];if(dc){const dm={};en.filter(e=>e.dateNorm).forEach(e=>{dm[e.dateNorm]=(dm[e.dateNorm]||0)+e.val});tl=Object.keys(dm).sort();ts=tl.map(k=>dm[k])}
+    if(tl.length<2){const sl=en.slice(0,60);tl=sl.map(e=>e.name.slice(0,18));ts=sl.map(e=>e.val)}
+    const reg=calcLR(ts);
+    if(Math.abs(reg.pctChange)<4){$('kpiTrend').textContent='⚖️ متعادل';$('kpiTrend').className='kv ca';$('kpiTrendSub').textContent='نوسان یکنواخت'}
+    else if(reg.pctChange>0){$('kpiTrend').textContent=`📈 +%${fmt(Math.abs(reg.pctChange),1)}`;$('kpiTrend').className='kv ce';$('kpiTrendSub').textContent='رشد'}
+    else{$('kpiTrend').textContent=`📉 -%${fmt(Math.abs(reg.pctChange),1)}`;$('kpiTrend').className='kv cr';$('kpiTrendSub').textContent='کاهش'}
+    const cg={};en.forEach(e=>{if(!cg[e.cat])cg[e.cat]={count:0,sum:0};cg[e.cat].count++;cg[e.cat].sum+=e.val});const sc=Object.entries(cg).sort((a,b)=>b[1].sum-a[1].sum);
+    renderCharts(en,sc,tl,ts,reg.trendPoints,st,ml);renderDataTable()}
 
-    const cg = {};
-    en.forEach(e => { if (!cg[e.cat]) cg[e.cat] = { count: 0, sum: 0 }; cg[e.cat].count++; cg[e.cat].sum += e.val; });
-    const sc = Object.entries(cg).sort((a, b) => b[1].sum - a[1].sum);
-    renderCharts(en, sc, tl, ts, reg.trendPoints, st, ml);
-    renderDataTable();
-}
+function renderChips(cc){const bar=$('liveFilterBar');if(!cc){bar.style.display='none';return}const cnt={};STATE.rows.forEach(r=>{const k=r[cc]||'—';cnt[k]=(cnt[k]||0)+1});const tc=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12);if(tc.length<=1&&!ACTIVE_FILTER.type){bar.style.display='none';return}bar.style.display='flex';$('filterChipsContainer').innerHTML=`<span class="chip ${!ACTIVE_FILTER.type?'active':''}" onclick="applyFilter(null,null,'')">همه</span>`+tc.map(([n,c])=>{const act=ACTIVE_FILTER.type==='cat'&&ACTIVE_FILTER.value===n;return`<span class="chip ${act?'active':''}" onclick="applyFilter('cat','${n.replace(/'/g,"\\'")}','${n.replace(/'/g,"\\'")}')">${n} (${fmt(c)})</span>`}).join('')}
+window.applyFilter=function(t,v,l){ACTIVE_FILTER={type:t,value:v,label:l};TABLE_STATE.page=1;runAnalysis()};
 
-function renderChips(cc) {
-    const bar = $('liveFilterBar');
-    if (!cc) { bar.style.display = 'none'; return; }
-    const cnt = {};
-    STATE.rows.forEach(r => { const k = r[cc] || '—'; cnt[k] = (cnt[k] || 0) + 1; });
-    const tc = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    if (tc.length <= 1 && !ACTIVE_FILTER.type) { bar.style.display = 'none'; return; }
-    bar.style.display = 'flex';
-    $('filterChipsContainer').innerHTML = `<span class="chip ${!ACTIVE_FILTER.type ? 'active' : ''}" onclick="applyFilter(null,null,'')">همه</span>` +
-        tc.map(([n, c]) => { const act = ACTIVE_FILTER.type === 'cat' && ACTIVE_FILTER.value === n; return `<span class="chip ${act ? 'active' : ''}" onclick="applyFilter('cat','${n.replace(/'/g, "\\'")}','${n.replace(/'/g, "\\'")}')">${n} (${fmt(c)})</span>`; }).join('');
-}
-window.applyFilter = function(t, v, l) { ACTIVE_FILTER = { type: t, value: v, label: l }; TABLE_STATE.page = 1; runAnalysis(); };
+function destroyC(k){if(CHARTS[k]){try{CHARTS[k].destroy()}catch{}CHARTS[k]=null}}
 
-function destroyC(k) { if (CHARTS[k]) { try { CHARTS[k].destroy(); } catch {} CHARTS[k] = null; } }
+function renderCharts(en,sc,tl,ts,trendLine,st,ml){
+    const pal=['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#64748b'];
+    Chart.defaults.font.family="'Vazirmatn','Segoe UI',Tahoma,sans-serif";
+    destroyC('trend');const ct=$('chartTrend');if(ct&&ct.getContext)CHARTS.trend=new Chart(ct,{type:'line',data:{labels:tl,datasets:[{label:ml,data:ts,borderColor:'#4f46e5',backgroundColor:'rgba(79,70,229,.12)',borderWidth:3,fill:true,tension:.35,pointRadius:3},{label:'خط روند',data:trendLine,borderColor:'#ef4444',borderWidth:2,borderDash:[6,6],pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true}}}});
+    let pc=sc.slice(0,9);if(sc.length>9){const rs=sc.slice(9).reduce((a,c)=>a+c[1].sum,0),rc=sc.slice(9).reduce((a,c)=>a+c[1].count,0);pc.push(['سایر',{sum:rs,count:rc}])}
+    const cL=pc.map(c=>c[0]),cV=pc.map(c=>c[1].sum),cC=cL.map((_,i)=>pal[i%pal.length]);
+    destroyC('pie');const cp=$('chartPie');if(cp&&cp.getContext)CHARTS.pie=new Chart(cp,{type:'doughnut',data:{labels:cL,datasets:[{data:cV,backgroundColor:cC,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+    destroyC('bar');const cb=$('chartBar');if(cb&&cb.getContext)CHARTS.bar=new Chart(cb,{type:'bar',data:{labels:cL,datasets:[{data:cV,backgroundColor:cC,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}})}
 
-function renderCharts(en, sc, tl, ts, trendLine, st, ml) {
-    const pal = ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#64748b'];
-    Chart.defaults.font.family = "'Vazirmatn','Segoe UI',Tahoma,sans-serif";
-
-    destroyC('trend');
-    const ct = $('chartTrend');
-    if (ct && ct.getContext) CHARTS.trend = new Chart(ct, { type: 'line', data: { labels: tl, datasets: [{ label: ml, data: ts, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.12)', borderWidth: 3, fill: true, tension: .35, pointRadius: 3 }, { label: 'خط روند', data: trendLine, borderColor: '#ef4444', borderWidth: 2, borderDash: [6, 6], pointRadius: 0, fill: false }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true } } } });
-
-    let pc = sc.slice(0, 9);
-    if (sc.length > 9) { const rs = sc.slice(9).reduce((a, c) => a + c[1].sum, 0), rc = sc.slice(9).reduce((a, c) => a + c[1].count, 0); pc.push(['سایر', { sum: rs, count: rc }]); }
-    const cL = pc.map(c => c[0]), cV = pc.map(c => c[1].sum), cC = cL.map((_, i) => pal[i % pal.length]);
-
-    destroyC('pie');
-    const cp = $('chartPie');
-    if (cp && cp.getContext) CHARTS.pie = new Chart(cp, { type: 'doughnut', data: { labels: cL, datasets: [{ data: cV, backgroundColor: cC, borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
-
-    destroyC('bar');
-    const cb = $('chartBar');
-    if (cb && cb.getContext) CHARTS.bar = new Chart(cb, { type: 'bar', data: { labels: cL, datasets: [{ data: cV, backgroundColor: cC, borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
-}
-
-// ===== ★★★ رفتار خرید — اصلاح شده =====
-function renderBehavior() {
-    const cuCol = STATE.headers.find(h => /نام مشتري/.test(h));
-    if (!cuCol) {
-        $('behaviorKpis').innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--tm)">⚠️ ستون «نام مشتري» یافت نشد</div>';
-        $('behaviorInsights').innerHTML = '';
-        $('customerProfiles').innerHTML = '';
-        return;
-    }
-
-    // ★ بررسی میکنم آیا اصلاً نام مشتری داریم؟
-    const validNames = new Set(STATE.rows.map(r => r[cuCol]).filter(n => n && n !== '—' && n !== ''));
-
-    if (validNames.size === 0) {
-        $('behaviorKpis').innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--tm)">
-            ⚠️ هیچ نام مشتری معتبری در داده‌ها یافت نشد.<br>
-            <small style="color:var(--r)">تعداد کل رکوردها: ${fmt(STATE.rows.length)} | مقادیر ستون «نام مشتري»: ${[...new Set(STATE.rows.map(r => r[cuCol]))].slice(0, 5).join(', ')}</small>
-        </div>`;
-        $('behaviorInsights').innerHTML = '';
-        $('customerProfiles').innerHTML = '';
-        return;
-    }
-
-    // ★ ساخت نقشه مشتریان
-    const cmap = {};
-    STATE.rows.forEach(r => {
-        const name = r[cuCol];
-        if (!name || name === '—' || name === '') return;
-
-        if (!cmap[name]) cmap[name] = {
-            name, store: r['نام فروشگاه'] || '—', code: r['كد مشتري'] || '—',
-            orders: [], totalAmount: 0, products: {}, payments: {}, sellers: {},
-            checkDurations: [], lastDate: '', firstDate: '', monthly: {}
-        };
-        const c = cmap[name];
-        const amount = parseNum(r['مبلغ']) || 0;
-        const date = normDate(r['تاريخ فاکتور']) || '';
-        const prod = r['نام كالا'] || '—';
-        const pay = r['نوع پرداخت'] || '—';
-        const seller = (r['نام فروشنده'] || '').split('-')[0].trim() || '—';
-        const price = parseNum(r['قيمت']) || 0;
-        const payDur = parseNum(r['مدت پرداخت']) || 0;
-
-        c.orders.push({ amount, date, prod, pay, seller, price, payDur });
-        c.totalAmount += amount;
-        if (!c.products[prod]) c.products[prod] = { count: 0, sum: 0 };
-        c.products[prod].count++;
-        c.products[prod].sum += amount;
-        c.payments[pay] = (c.payments[pay] || 0) + 1;
-        if (pay === 'چک' && payDur > 0) c.checkDurations.push(payDur);
-        c.sellers[seller] = (c.sellers[seller] || 0) + 1;
-        if (date > c.lastDate) c.lastDate = date;
-        if (!c.firstDate || date < c.firstDate) c.firstDate = date;
-        const mk = date.slice(0, 7);
-        if (mk) c.monthly[mk] = (c.monthly[mk] || 0) + amount;
+// ===== ★★★ ساخت نقشه مشتریان =====
+function buildCustomerMap(){
+    const cuCol=STATE.headers.find(h=>/نام مشتري/.test(h));
+    if(!cuCol)return null;
+    const cmap={};
+    STATE.rows.forEach(r=>{
+        const name=r[cuCol];
+        if(!name||name==='—'||name==='')return;
+        if(!cmap[name])cmap[name]={name,store:r['نام فروشگاه']||'—',code:r['كد مشتري']||'—',orders:[],totalAmount:0,products:{},payments:{},sellers:{},checkDurations:[],lastDate:'',firstDate:'',monthly:{}};
+        const c=cmap[name];
+        const amount=parseNum(r['مبلغ'])||0;
+        const date=normDate(r['تاريخ فاکتور'])||'';
+        const prod=r['نام كالا']||'—';
+        const pay=r['نوع پرداخت']||'—';
+        const seller=(r['نام فروشنده']||'').split('-')[0].trim()||'—';
+        const price=parseNum(r['قيمت'])||0;
+        const payDur=parseNum(r['مدت پرداخت'])||0;
+        c.orders.push({amount,date,prod,pay,seller,price,payDur});
+        c.totalAmount+=amount;
+        if(!c.products[prod])c.products[prod]={count:0,sum:0};c.products[prod].count++;c.products[prod].sum+=amount;
+        c.payments[pay]=(c.payments[pay]||0)+1;
+        if(pay==='چک'&&payDur>0)c.checkDurations.push(payDur);
+        c.sellers[seller]=(c.sellers[seller]||0)+1;
+        if(date>c.lastDate)c.lastDate=date;
+        if(!c.firstDate||date<c.firstDate)c.firstDate=date;
+        const mk=date.slice(0,7);if(mk)c.monthly[mk]=(c.monthly[mk]||0)+amount;
     });
 
-    const customers = Object.values(cmap);
-    if (customers.length === 0) {
-        $('behaviorKpis').innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--tm)">⚠️ مشتری معتبری یافت نشد</div>';
-        return;
-    }
+    const customers=Object.values(cmap);
+    if(!customers.length)return{customers:[],cuCol};
 
-    const allDates = customers.map(c => dateNum(c.lastDate)).filter(d => d > 0);
-    const nowDays = allDates.length ? Math.max(...allDates) : 0;
+    const allDates=customers.map(c=>dateNum(c.lastDate)).filter(d=>d>0);
+    const nowDays=allDates.length?Math.max(...allDates):0;
 
-    // ★ محاسبه ویژگی‌های رفتاری
-    customers.forEach(c => {
-        c.orderCount = c.orders.length;
-        c.avgOrder = c.totalAmount / (c.orderCount || 1);
-        c.daysSinceLast = Math.max(0, nowDays - dateNum(c.lastDate));
+    customers.forEach(c=>{
+        c.orderCount=c.orders.length;
+        c.avgOrder=c.totalAmount/(c.orderCount||1);
+        c.daysSinceLast=Math.max(0,nowDays-dateNum(c.lastDate));
 
-        const sortedDates = c.orders.map(o => dateNum(o.date)).filter(d => d > 0).sort((a, b) => a - b);
-        if (sortedDates.length >= 2) {
-            const gaps = [];
-            for (let i = 1; i < sortedDates.length; i++) gaps.push(sortedDates[i] - sortedDates[i - 1]);
-            c.avgGap = gaps.reduce((a, b) => a + b, 0) / gaps.length;
-        } else c.avgGap = 0;
+        const sortedDates=c.orders.map(o=>dateNum(o.date)).filter(d=>d>0).sort((a,b)=>a-b);
+        if(sortedDates.length>=2){const gaps=[];for(let i=1;i<sortedDates.length;i++)gaps.push(sortedDates[i]-sortedDates[i-1]);c.avgGap=gaps.reduce((a,b)=>a+b,0)/gaps.length}else c.avgGap=0;
 
-        const pe = Object.entries(c.products).sort((a, b) => b[1].sum - a[1].sum);
-        c.topProduct = pe[0]?.[0] || '—';
-        c.topProductCount = pe[0]?.[1].count || 0;
-        c.lowProduct = pe[pe.length - 1]?.[0] || '—';
-        c.lowProductCount = pe[pe.length - 1]?.[1].count || 0;
-        c.allProducts = pe;
+        const pe=Object.entries(c.products).sort((a,b)=>b[1].sum-a[1].sum);
+        c.topProduct=pe[0]?.[0]||'—';c.topProductCount=pe[0]?.[1].count||0;
+        c.lowProduct=pe[pe.length-1]?.[0]||'—';c.lowProductCount=pe[pe.length-1]?.[1].count||0;
+        c.allProducts=pe;
 
-        c.cashCount = c.payments['نقد'] || 0;
-        c.checkCount = c.payments['چک'] || 0;
-        c.cashPct = c.orderCount > 0 ? Math.round(c.cashCount / c.orderCount * 100) : 0;
-        c.isCashOnly = c.checkCount === 0 && c.cashCount > 0;
-        c.isCheckOnly = c.cashCount === 0 && c.checkCount > 0;
-        c.avgCheckDuration = c.checkDurations.length > 0 ? Math.round(c.checkDurations.reduce((a, b) => a + b, 0) / c.checkDurations.length) : 0;
+        c.cashCount=c.payments['نقد']||0;c.checkCount=c.payments['چک']||0;
+        c.cashPct=c.orderCount>0?Math.round(c.cashCount/c.orderCount*100):0;
+        c.isCashOnly=c.checkCount===0&&c.cashCount>0;c.isCheckOnly=c.cashCount===0&&c.checkCount>0;
+        c.avgCheckDuration=c.checkDurations.length>0?Math.round(c.checkDurations.reduce((a,b)=>a+b,0)/c.checkDurations.length):0;
+
+        // ★ آخرین فروشنده (بر اساس آخرین تاریخ)
+        const sortedOrders=[...c.orders].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+        c.lastSeller=sortedOrders.length>0?sortedOrders[sortedOrders.length-1].seller:'—';
+        c.allSellers=Object.entries(c.sellers).sort((a,b)=>b[1]-a[1]);
 
         // روند
-        const mk = Object.keys(c.monthly).sort();
-        if (mk.length >= 3) {
-            const half = Math.floor(mk.length / 2);
-            const fa = mk.slice(0, half).reduce((a, k) => a + c.monthly[k], 0) / half;
-            const sa = mk.slice(half).reduce((a, k) => a + c.monthly[k], 0) / (mk.length - half);
-            const pct = fa > 0 ? ((sa - fa) / Math.abs(fa) * 100) : 0;
-            c.trendPct = Math.round(pct * 10) / 10;
-            if (pct > 10) { c.trend = 'growing'; c.trendLabel = '📈 رو به رشد'; }
-            else if (pct < -10) { c.trend = 'declining'; c.trendLabel = '📉 رو به کاهش'; }
-            else { c.trend = 'stable'; c.trendLabel = '⚖️ پایدار'; }
-        } else { c.trend = 'stable'; c.trendLabel = '⚖️ پایدار'; c.trendPct = 0; }
+        const mk=Object.keys(c.monthly).sort();
+        if(mk.length>=3){const half=Math.floor(mk.length/2);const fa=mk.slice(0,half).reduce((a,k)=>a+c.monthly[k],0)/half;const sa=mk.slice(half).reduce((a,k)=>a+c.monthly[k],0)/(mk.length-half);const pct=fa>0?((sa-fa)/Math.abs(fa)*100):0;c.trendPct=Math.round(pct*10)/10;
+            if(pct>10){c.trend='growing';c.trendLabel='📈 رو به رشد'}else if(pct<-10){c.trend='declining';c.trendLabel='📉 رو به کاهش'}else{c.trend='stable';c.trendLabel='⚖️ پایدار'}
+        }else{c.trend='stable';c.trendLabel='⚖️ پایدار';c.trendPct=0}
 
         // وضعیت
-        const ag = c.avgGap || 30;
-        if (c.daysSinceLast > ag * 2.5 && c.orders.length > 1) { c.status = 'stopped'; c.statusLabel = '🔴 متوقف شده'; }
-        else if (c.daysSinceLast > ag * 1.5) { c.status = 'inactive'; c.statusLabel = '🟡 غیرفعال'; }
-        else { c.status = 'active'; c.statusLabel = '🟢 فعال'; }
+        const ag=c.avgGap||30;
+        if(c.daysSinceLast>ag*2.5&&c.orders.length>1){c.status='stopped';c.statusLabel='🔴 متوقف'}
+        else if(c.daysSinceLast>ag*1.5){c.status='inactive';c.statusLabel='🟡 غیرفعال'}
+        else{c.status='active';c.statusLabel='🟢 فعال'}
 
-        c.activityScore = (c.orderCount * 2) + (c.totalAmount / 1000000) - (c.daysSinceLast * 0.5);
+        c.activityScore=(c.orderCount*2)+(c.totalAmount/1000000)-(c.daysSinceLast*0.5);
     });
 
-    // ★ فیلتر
-    let fc = [...customers];
-    if (BEHAVIOR_FILTER === 'active') fc = customers.filter(c => c.status === 'active');
-    else if (BEHAVIOR_FILTER === 'inactive') fc = customers.filter(c => c.status === 'inactive');
-    else if (BEHAVIOR_FILTER === 'stopped') fc = customers.filter(c => c.status === 'stopped');
-    else if (BEHAVIOR_FILTER === 'growing') fc = customers.filter(c => c.trend === 'growing');
-    else if (BEHAVIOR_FILTER === 'declining') fc = customers.filter(c => c.trend === 'declining');
-    else if (BEHAVIOR_FILTER === 'stable') fc = customers.filter(c => c.trend === 'stable');
-    else if (BEHAVIOR_FILTER === 'most-active') fc = [...customers].sort((a, b) => b.activityScore - a.activityScore);
-    else if (BEHAVIOR_FILTER === 'cash') fc = customers.filter(c => c.isCashOnly || c.cashPct > 70);
-    else if (BEHAVIOR_FILTER === 'check') fc = customers.filter(c => c.isCheckOnly || c.checkCount > c.cashCount);
+    return{customers,cuCol};
+}
 
-    if (PAY_FILTER !== 'all') {
-        fc = fc.filter(c => {
-            if (!c.checkDurations.length) return false;
-            const avg = c.avgCheckDuration;
-            if (PAY_FILTER === '0-30') return avg <= 30;
-            if (PAY_FILTER === '31-60') return avg > 30 && avg <= 60;
-            if (PAY_FILTER === '61-90') return avg > 60 && avg <= 90;
-            if (PAY_FILTER === '91+') return avg > 90;
-            return true;
-        });
-    }
+// ===== ★★★ رفتار خرید =====
+function renderBehavior(){
+    const data=buildCustomerMap();
+    if(!data){$('behaviorKpis').innerHTML='<div class="card" style="grid-column:1/-1;text-align:center;color:var(--tm)">⚠️ ستون «نام مشتري» یافت نشد</div>';$('behaviorInsights').innerHTML='';$('customerProfiles').innerHTML='';return}
+    const {customers}=data;
+    if(!customers.length){$('behaviorKpis').innerHTML='<div class="card" style="grid-column:1/-1;text-align:center;color:var(--tm)">⚠️ مشتری معتبری یافت نشد</div>';return}
 
-    // ★ جستجوی مشتری
-    if (CUST_SEARCH) {
-        fc = fc.filter(c => c.name.includes(CUST_SEARCH));
-    }
+    // ★ فیلتر فروشنده (chipها رو بساز)
+    const sellerCol=STATE.headers.find(h=>/نام فروشنده/.test(h));
+    const sellerSet=new Set();
+    if(sellerCol)STATE.rows.forEach(r=>{const s=(r[sellerCol]||'').split('-')[0].trim();if(s&&s!=='—')sellerSet.add(s)});
+    const sellerArr=[...sellerSet];
+    $('sellerFilter').innerHTML=`<span class="chip ${SELLER_FILTER==='all'?'active':''}" data-sf="all">👥 همه</span>`+sellerArr.map(s=>`<span class="chip ${SELLER_FILTER===s?'active':''}" data-sf="${s.replace(/'/g,"\\'")}">${s}</span>`).join('');
 
-    // ★ KPIها
-    const to = customers.reduce((a, c) => a + c.orderCount, 0);
-    const tm = customers.reduce((a, c) => a + c.totalAmount, 0);
-    const avgAOV = to > 0 ? tm / to : 0;
-    const avgFreq = customers.length > 0 ? to / customers.length : 0;
-    const ac = customers.filter(c => c.status === 'active').length;
-    const ic = customers.filter(c => c.status === 'inactive').length;
-    const sc2 = customers.filter(c => c.status === 'stopped').length;
-    const gr = customers.filter(c => c.trend === 'growing').length;
-    const de = customers.filter(c => c.trend === 'declining').length;
-    const ca = customers.filter(c => c.isCashOnly).length;
-    const ch = customers.filter(c => c.isCheckOnly).length;
+    // ★ فیلترها
+    let fc=[...customers];
+    if(BEHAVIOR_FILTER==='active')fc=customers.filter(c=>c.status==='active');
+    else if(BEHAVIOR_FILTER==='inactive')fc=customers.filter(c=>c.status==='inactive');
+    else if(BEHAVIOR_FILTER==='stopped')fc=customers.filter(c=>c.status==='stopped');
+    else if(BEHAVIOR_FILTER==='growing')fc=customers.filter(c=>c.trend==='growing');
+    else if(BEHAVIOR_FILTER==='declining')fc=customers.filter(c=>c.trend==='declining');
+    else if(BEHAVIOR_FILTER==='stable')fc=customers.filter(c=>c.trend==='stable');
+    else if(BEHAVIOR_FILTER==='most-active')fc=[...customers].sort((a,b)=>b.activityScore-a.activityScore);
+    else if(BEHAVIOR_FILTER==='cash')fc=customers.filter(c=>c.isCashOnly||c.cashPct>70);
+    else if(BEHAVIOR_FILTER==='check')fc=customers.filter(c=>c.isCheckOnly||c.checkCount>c.cashCount);
 
-    $('behaviorKpis').innerHTML = `
-        <div class="kc"><div class="kl">👥 مشتریان</div><div class="kv ci">${fmt(customers.length)}</div><div class="ks">نام یکتا</div></div>
-        <div class="kc"><div class="kl">🔄 تکرار</div><div class="kv ce">${fmt(avgFreq, 1)}</div><div class="ks">سفارش/مشتری</div></div>
-        <div class="kc"><div class="kl">💰 ارزش سفارش</div><div class="kv ca">${fmt(avgAOV, 0)}</div><div class="ks">ریال</div></div>
+    if(PAY_FILTER!=='all')fc=fc.filter(c=>{if(!c.checkDurations.length)return false;const avg=c.avgCheckDuration;if(PAY_FILTER==='0-30')return avg<=30;if(PAY_FILTER==='31-60')return avg>30&&avg<=60;if(PAY_FILTER==='61-90')return avg>60&&avg<=90;if(PAY_FILTER==='91+')return avg>90;return true});
+
+    // ★ فیلتر فروشنده
+    if(SELLER_FILTER!=='all')fc=fc.filter(c=>c.lastSeller===SELLER_FILTER||c.sellers[SELLER_FILTER]);
+
+    if(CUST_SEARCH)fc=fc.filter(c=>c.name.includes(CUST_SEARCH));
+
+    // KPI
+    const to=customers.reduce((a,c)=>a+c.orderCount,0),tm=customers.reduce((a,c)=>a+c.totalAmount,0);
+    const ac=customers.filter(c=>c.status==='active').length,ic=customers.filter(c=>c.status==='inactive').length,sc2=customers.filter(c=>c.status==='stopped').length;
+    const gr=customers.filter(c=>c.trend==='growing').length,de=customers.filter(c=>c.trend==='declining').length;
+    const ca=customers.filter(c=>c.isCashOnly).length,ch=customers.filter(c=>c.isCheckOnly).length;
+
+    $('behaviorKpis').innerHTML=`
+        <div class="kc"><div class="kl">👥 مشتریان</div><div class="kv ci">${fmt(customers.length)}</div></div>
+        <div class="kc"><div class="kl">🔄 تکرار</div><div class="kv ce">${fmt(customers.length>0?to/customers.length:0,1)}</div><div class="ks">سفارش/مشتری</div></div>
+        <div class="kc"><div class="kl">💰 ارزش سفارش</div><div class="kv ca">${fmt(to>0?tm/to:0,0)}</div><div class="ks">ریال</div></div>
         <div class="kc"><div class="kl">🟢/🟡/🔴</div><div class="kv cy">${fmt(ac)}/${fmt(ic)}/${fmt(sc2)}</div><div class="ks">فعال/غیرفعال/متوقف</div></div>
         <div class="kc"><div class="kl">📈/📉</div><div class="kv cp">${fmt(gr)}/${fmt(de)}</div><div class="ks">رشد/کاهش</div></div>
         <div class="kc"><div class="kl">💵/🧾</div><div class="kv cr">${fmt(ca)}/${fmt(ch)}</div><div class="ks">نقدی/چکی</div></div>`;
 
-    // ★ یافته‌ها
-    const bIns = [];
-    const sM = [...customers].sort((a, b) => b.totalAmount - a.totalAmount);
-    const sF = [...customers].sort((a, b) => b.orderCount - a.orderCount);
-    if (sM.length > 0) bIns.push({ cls: 'iw', icon: '👑', title: `ارزشمندترین: ${sM[0].name}`, desc: `${fmt(sM[0].totalAmount, 0)} ریال (${sM[0].orderCount} سفارش). محصول برتر: ${sM[0].topProduct}. ${sM[0].statusLabel} ${sM[0].trendLabel}` });
-    if (sF.length > 0) bIns.push({ cls: 'if', icon: '🔄', title: `بیشترین تکرار: ${sF[0].name}`, desc: `${sF[0].orderCount} سفارش. فاصله: ${fmt(Math.round(sF[0].avgGap))} روز.` });
+    // یافته‌ها
+    const bIns=[];const sM=[...customers].sort((a,b)=>b.totalAmount-a.totalAmount);const sF=[...customers].sort((a,b)=>b.orderCount-a.orderCount);
+    if(sM.length)bIns.push({cls:'iw',icon:'👑',title:`ارزشمندترین: ${sM[0].name}`,desc:`${fmt(sM[0].totalAmount,0)} ریال (${sM[0].orderCount} سفارش). محصول برتر: ${sM[0].topProduct}. ${sM[0].statusLabel} ${sM[0].trendLabel}`});
+    if(sF.length)bIns.push({cls:'if',icon:'🔄',title:`بیشترین تکرار: ${sF[0].name}`,desc:`${sF[0].orderCount} سفارش. فاصله: ${fmt(Math.round(sF[0].avgGap))} روز.`});
+    const stopped=customers.filter(c=>c.status==='stopped');if(stopped.length)bIns.push({cls:'id',icon:'🛑',title:`${stopped.length} مشتری متوقف`,desc:`«${stopped.slice(0,3).map(c=>c.name).join('، ')}»`});
+    const growing=customers.filter(c=>c.trend==='growing');if(growing.length)bIns.push({cls:'iu',icon:'💪',title:`${growing.length} در حال رشد`,desc:`«${growing.slice(0,3).map(c=>c.name).join('، ')}»`});
+    const declining=customers.filter(c=>c.trend==='declining');if(declining.length)bIns.push({cls:'id',icon:'📉',title:`${declining.length} در حال کاهش`,desc:`«${declining.slice(0,3).map(c=>c.name).join('، ')}»`});
 
-    const stopped = customers.filter(c => c.status === 'stopped');
-    if (stopped.length) bIns.push({ cls: 'id', icon: '🛑', title: `${stopped.length} مشتری متوقف`, desc: `«${stopped.slice(0, 3).map(c => c.name).join('، ')}»` });
+    // ★ فروشنده
+    if(sellerCol){
+        const sellerMap={};
+        STATE.rows.forEach(r=>{const s=(r[sellerCol]||'').split('-')[0].trim()||'—';if(!sellerMap[s])sellerMap[s]={count:0,sum:0,customers:new Set()};sellerMap[s].count++;sellerMap[s].sum+=parseNum(r['مبلغ'])||0;const cu=r['نام مشتري'];if(cu&&cu!=='—')sellerMap[s].customers.add(cu)});
+        const sellers=Object.entries(sellerMap).sort((a,b)=>b[1].sum-a[1].sum);
+        if(sellers.length){const[s,info]=sellers[0];bIns.push({cls:'if',icon:'👤',title:`برترین فروشنده: ${s}`,desc:`${info.count} سفارش، ${fmt(info.sum,0)} ریال، ${info.customers.size} مشتری`})}
+    }
 
-    const growing = customers.filter(c => c.trend === 'growing');
-    if (growing.length) bIns.push({ cls: 'iu', icon: '💪', title: `${growing.length} مشتری در حال رشد`, desc: `«${growing.slice(0, 3).map(c => c.name).join('، ')}»` });
+    $('behaviorInsights').innerHTML=bIns.map(it=>`<div class="ib ${it.cls}"><div class="ii">${it.icon}</div><div><h4>${it.title}</h4><p>${it.desc}</p></div></div>`).join('');
 
-    const declining = customers.filter(c => c.trend === 'declining');
-    if (declining.length) bIns.push({ cls: 'id', icon: '📉', title: `${declining.length} مشتری در حال کاهش`, desc: `«${declining.slice(0, 3).map(c => c.name).join('، ')}»` });
-
-    $('behaviorInsights').innerHTML = bIns.map(it => `<div class="ib ${it.cls}"><div class="ii">${it.icon}</div><div><h4>${it.title}</h4><p>${it.desc}</p></div></div>`).join('');
-
-    // ★★★ پروفایل هر مشتری
-    const sorted = [...fc].sort((a, b) => b.activityScore - a.activityScore);
-    $('customerProfiles').innerHTML = sorted.map((c, i) => {
-        const bg = c.status === 'active' ? '#f0fdf4' : c.status === 'stopped' ? '#fef2f2' : '#fffbeb';
-        const headBg = c.status === 'active' ? 'rgba(16,185,129,.06)' : c.status === 'stopped' ? 'rgba(239,68,68,.06)' : 'rgba(245,158,11,.06)';
-        return `
-        <div class="cp2" style="background:${bg}">
-            <div class="cp-h" onclick="toggleCust(${i})" style="background:${headBg}">
-                <div>
-                    <span style="font-size:1.15rem;font-weight:800">${c.name}</span>
-                    <span class="tb ${c.status === 'active' ? 'ta' : c.status === 'stopped' ? 'tr' : 'to'}" style="margin-right:8px">${c.statusLabel}</span>
-                    <span style="margin-right:4px;font-size:.82rem;font-weight:700">${c.trendLabel}</span>
-                    ${c.trendPct !== 0 ? `<span style="margin-right:4px;font-size:.75rem;color:${c.trendPct > 0 ? '#059669' : '#dc2626'}">(${c.trendPct > 0 ? '+' : ''}${c.trendPct}%)</span>` : ''}
+    // ★★★ پروفایل مشتریان
+    const sorted=[...fc].sort((a,b)=>b.activityScore-a.activityScore);
+    $('customerProfiles').innerHTML=sorted.map((c,i)=>{
+        const bg=c.status==='active'?'#f0fdf4':c.status==='stopped'?'#fef2f2':'#fffbeb';
+        return`<div class="cp2" style="background:${bg}">
+            <div class="cp-h" onclick="toggleCust(${i})">
+                <div><span style="font-size:1.1rem;font-weight:800">${c.name}</span>
+                <span class="tb ${c.status==='active'?'ta':c.status==='stopped'?'tr2':'to'}" style="margin-right:8px">${c.statusLabel}</span>
+                <span style="margin-right:4px;font-size:.82rem;font-weight:700">${c.trendLabel}</span>
+                ${c.trendPct!==0?`<span style="margin-right:4px;font-size:.75rem;color:${c.trendPct>0?'#059669':'#dc2626'}">(${c.trendPct>0?'+':''}${c.trendPct}%)</span>`:''}
+                ${c.lastSeller!=='—'?`<span style="margin-right:4px;font-size:.72rem;color:var(--tm)">👤 ${c.lastSeller}</span>`:''}
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-                    <span style="font-size:.82rem;color:var(--tm)">${c.store !== '—' ? c.store : ''}</span>
-                    <span style="font-size:.95rem;font-weight:800;color:var(--e)">${fmt(c.totalAmount, 0)} ریال</span>
-                    <span style="font-size:.82rem;color:var(--tm)">${c.orderCount} سفارش</span>
-                    <span style="cursor:pointer;font-size:1.1rem">▼</span>
+                    <span style="font-size:.82rem;color:var(--tm)">${c.store!=='—'?c.store:''}</span>
+                    <span style="font-size:.95rem;font-weight:800;color:var(--e)">${fmt(c.totalAmount,0)}</span>
+                    <span style="font-size:.82rem">${c.orderCount} سفارش</span>
+                    <span style="cursor:pointer">▼</span>
                 </div>
             </div>
             <div class="cp-b" id="cBody${i}">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📅 آخرین خرید</div><div style="font-weight:800">${c.lastDate || '—'}</div><div style="font-size:.72rem">${c.daysSinceLast} روز پیش</div></div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">🔄 فاصله خرید</div><div style="font-weight:800">${c.avgGap > 0 ? fmt(Math.round(c.avgGap)) + ' روز' : '—'}</div></div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">💰 میانگین سفارش</div><div style="font-weight:800">${fmt(c.avgOrder, 0)} ریال</div></div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📦 محصول برتر</div><div style="font-weight:800">${c.topProduct}</div><div style="font-size:.72rem">${c.topProductCount} بار</div></div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📦 کمترین محصول</div><div style="font-weight:800">${c.lowProduct}</div><div style="font-size:.72rem">${c.lowProductCount} بار</div></div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">💳 پرداخت</div><div style="font-weight:800">${c.isCashOnly ? '💵 فقط نقدی' : c.isCheckOnly ? '🧾 فقط چکی' : c.cashPct + '% نقدی'}</div>${c.avgCheckDuration > 0 ? `<div style="font-size:.72rem">چک: ${c.avgCheckDuration} روزه</div>` : ''}</div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📈 روند</div><div class="${c.trend === 'growing' ? 'tu' : c.trend === 'declining' ? 'tdn' : 'ts'}">${c.trendLabel}</div></div>
-                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">🏷️ محصولات</div>${c.allProducts.slice(0, 6).map(([p, info]) => `<div style="font-size:.75rem">${p}: ${info.count}× ${fmt(info.sum, 0)}</div>`).join('')}</div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📅 آخرین خرید</div><div style="font-weight:800">${c.lastDate||'—'}</div><div style="font-size:.72rem">${c.daysSinceLast} روز پیش</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">🔄 فاصله خرید</div><div style="font-weight:800">${c.avgGap>0?fmt(Math.round(c.avgGap))+' روز':'—'}</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">💰 میانگین سفارش</div><div style="font-weight:800">${fmt(c.avgOrder,0)}</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📦 محصول برتر</div><div style="font-weight:800">${c.topProduct} (${c.topProductCount}×)</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📦 کمترین</div><div style="font-weight:800">${c.lowProduct} (${c.lowProductCount}×)</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">💳 پرداخت</div><div style="font-weight:800">${c.isCashOnly?'💵 نقدی':c.isCheckOnly?'🧾 چکی':c.cashPct+'% نقدی'}</div>${c.avgCheckDuration>0?`<div style="font-size:.72rem">چک: ${c.avgCheckDuration} روزه</div>`:''}</div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">👤 فروشنده</div><div style="font-weight:800">${c.lastSeller}</div><div style="font-size:.72rem">${c.allSellers.map(([s,n])=>`${s} (${n}×)`).join(', ')}</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">📈 روند</div><div class="${c.trend==='growing'?'tu':c.trend==='declining'?'tdn':'ts'}">${c.trendLabel}</div></div>
+                    <div style="padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tm)">🏷️ محصولات</div>${c.allProducts.slice(0,6).map(([p,info])=>`<div style="font-size:.75rem">${p}: ${info.count}× ${fmt(info.sum,0)}</div>`).join('')}</div>
                 </div>
             </div>
         </div>`;
     }).join('');
 
     // نمودارها
-    const top10 = sorted.slice(0, 10);
-    const allMonths = [...new Set(top10.flatMap(c => Object.keys(c.monthly)))].sort();
-    const cColors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#64748b'];
+    const top10=sorted.slice(0,10);
+    const allMonths=[...new Set(top10.flatMap(c=>Object.keys(c.monthly)))].sort();
+    const cc2=['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#64748b'];
+    destroyC('custTrend');const c1=$('chartCustTrend');
+    if(c1&&c1.getContext&&top10.length)CHARTS.custTrend=new Chart(c1,{type:'line',data:{labels:allMonths,datasets:top10.map((c,i)=>({label:c.name.slice(0,15),data:allMonths.map(m=>c.monthly[m]||0),borderColor:cc2[i],backgroundColor:cc2[i]+'22',borderWidth:2,tension:.4,pointRadius:3,fill:false}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true}}}});
 
-    destroyC('custTrend');
-    const cc1 = $('chartCustTrend');
-    if (cc1 && cc1.getContext && top10.length > 0) CHARTS.custTrend = new Chart(cc1, {
-        type: 'line',
-        data: { labels: allMonths, datasets: top10.map((c, i) => ({ label: c.name.slice(0, 15), data: allMonths.map(m => c.monthly[m] || 0), borderColor: cColors[i], backgroundColor: cColors[i] + '22', borderWidth: 2, tension: .4, pointRadius: 3, fill: false })) },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true } } }
-    });
+    destroyC('topActive');const c2=$('chartTopActive');
+    if(c2&&c2.getContext)CHARTS.topActive=new Chart(c2,{type:'bar',data:{labels:top10.map(c=>c.name.slice(0,15)),datasets:[{data:top10.map(c=>c.orderCount),backgroundColor:top10.map(c=>c.status==='active'?'#10b981':c.status==='stopped'?'#ef4444':'#f59e0b'),borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}});
 
-    destroyC('topActive');
-    const cc2 = $('chartTopActive');
-    if (cc2 && cc2.getContext) CHARTS.topActive = new Chart(cc2, {
-        type: 'bar',
-        data: { labels: top10.map(c => c.name.slice(0, 15)), datasets: [{ data: top10.map(c => c.orderCount), backgroundColor: top10.map(c => c.status === 'active' ? '#10b981' : c.status === 'stopped' ? '#ef4444' : '#f59e0b'), borderRadius: 6 }] },
-        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
-    });
+    destroyC('custStatus');const c3=$('chartCustStatus');
+    if(c3&&c3.getContext){const sm={};customers.forEach(c=>{sm[c.statusLabel]=(sm[c.statusLabel]||0)+1});const sL=Object.keys(sm),sV=Object.values(sm);const sC=sL.map(l=>l.includes('فعال')&&!l.includes('غیر')?'#10b981':l.includes('متوقف')?'#ef4444':l.includes('غیر')?'#f59e0b':'#94a3b8');CHARTS.custStatus=new Chart(c3,{type:'doughnut',data:{labels:sL,datasets:[{data:sV,backgroundColor:sC,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}})}
 
-    destroyC('custStatus');
-    const cc3 = $('chartCustStatus');
-    if (cc3 && cc3.getContext) {
-        const sm = {};
-        customers.forEach(c => { sm[c.statusLabel] = (sm[c.statusLabel] || 0) + 1; });
-        const sL = Object.keys(sm), sV = Object.values(sm);
-        const sC = sL.map(l => l.includes('فعال') && !l.includes('غیر') ? '#10b981' : l.includes('متوقف') ? '#ef4444' : l.includes('غیر') ? '#f59e0b' : '#94a3b8');
-        CHARTS.custStatus = new Chart(cc3, { type: 'doughnut', data: { labels: sL, datasets: [{ data: sV, backgroundColor: sC, borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
-    }
-
-    // ★ تب محصولات
+    renderSellerTab(customers);
     renderProductTab();
-    // ★ تب پرداخت
     renderPaymentTab();
 }
 
-function renderProductTab() {
-    const prodCol = STATE.headers.find(h => /نام كالا/.test(h));
-    const cuCol = STATE.headers.find(h => /نام مشتري/.test(h));
-    if (!prodCol) { $('productStatus').innerHTML = '<div style="color:var(--tm);grid-column:1/-1">ستون «نام كالا» یافت نشد</div>'; return; }
+window.toggleCust=function(i){const b=$(`cBody${i}`);if(b)b.classList.toggle('open')};
 
-    const pm = {};
-    STATE.rows.forEach(r => {
-        const k = r[prodCol] || '—';
-        const v = parseNum(r['مبلغ']) || 0;
-        if (!pm[k]) pm[k] = { count: 0, sum: 0, customers: new Set() };
-        pm[k].count++; pm[k].sum += v;
-        const cu = cuCol ? r[cuCol] : '';
-        if (cu && cu !== '—') pm[k].customers.add(cu);
+// ===== ★★★ تب فروشندگان =====
+function renderSellerTab(customers){
+    const sellerCol=STATE.headers.find(h=>/نام فروشنده/.test(h));
+    if(!sellerCol){$('sellerInsights').innerHTML='<div class="ib if"><div class="ii">⚠️</div><div><h4>ستون «نام فروشنده» یافت نشد</h4></div></div>';$('sellerBreakdown').innerHTML='';return}
+
+    // ★ هر فروشنده چند مشتری فعال/غیرفعال/متوقف داره؟
+    const sellerData={};
+    STATE.rows.forEach(r=>{
+        const seller=(r[sellerCol]||'').split('-')[0].trim()||'—';
+        const cu=r['نام مشتري']||'—';
+        const amount=parseNum(r['مبلغ'])||0;
+        if(!sellerData[seller])sellerData[seller]={name:seller,count:0,sum:0,customers:new Set(),customerMap:{}};
+        sellerData[seller].count++;
+        sellerData[seller].sum+=amount;
+        if(cu&&cu!=='—'){
+            sellerData[seller].customers.add(cu);
+            if(!sellerData[seller].customerMap[cu])sellerData[seller].customerMap[cu]={orders:0,amount:0};
+            sellerData[seller].customerMap[cu].orders++;
+            sellerData[seller].customerMap[cu].amount+=amount;
+        }
     });
 
-    const ps = Object.entries(pm).sort((a, b) => b[1].sum - a[1].sum);
-    const ms = ps[0]?.[1].sum || 1;
+    // محاسبه وضعیت مشتریان هر فروشنده
+    const customerStatus={};
+    if(customers)customers.forEach(c=>{customerStatus[c.name]=c});
 
-    $('productStatus').innerHTML = ps.map(([n, info], i) => {
-        const pct = Math.round(info.sum / ms * 100);
-        const st = i < 3 ? '🔥 پرفروش' : i < ps.length - 2 ? '✅ عادی' : '⚠️ کم‌فروش';
-        const sc = i < 3 ? '#dc2626' : i < ps.length - 2 ? '#059669' : '#d97706';
-        return `<div class="psc"><div style="font-weight:800;font-size:.92rem">${n}</div><div style="display:flex;justify-content:space-between;margin-top:6px"><span style="font-size:.82rem;color:var(--tm)">${info.count} خرید</span><span style="font-size:.82rem;color:var(--tm)">${info.customers.size} مشتری</span></div><div style="font-size:.88rem;font-weight:700">${fmt(info.sum, 0)} ریال</div><div class="psb"><div class="psf" style="width:${pct}%;background:${sc}"></div></div><div style="text-align:center;margin-top:6px;font-size:.78rem;font-weight:700;color:${sc}">${st} (${pct}%)</div></div>`;
-    }).join('');
-
-    destroyC('prodSales');
-    const psc = $('chartProductSales');
-    if (psc && psc.getContext) CHARTS.prodSales = new Chart(psc, { type: 'bar', data: { labels: ps.map(([n]) => n.slice(0, 20)), datasets: [{ data: ps.map(([, i]) => i.sum), backgroundColor: ps.map((_, i) => i < 3 ? '#ef4444' : i < ps.length - 2 ? '#10b981' : '#f59e0b'), borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
-
-    destroyC('prodFans');
-    const pfc = $('chartProdFans');
-    if (pfc && pfc.getContext) CHARTS.prodFans = new Chart(pfc, { type: 'doughnut', data: { labels: ps.slice(0, 8).map(([n]) => n.slice(0, 15)), datasets: [{ data: ps.slice(0, 8).map(([, i]) => i.customers.size), backgroundColor: ['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6'], borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
-}
-
-function renderPaymentTab() {
-    const cuCol = STATE.headers.find(h => /نام مشتري/.test(h));
-    const payCol = STATE.headers.find(h => /نوع پرداخت/.test(h));
-    if (!payCol) { $('paymentInsights').innerHTML = '<div class="ib if"><div class="ii">⚠️</div><div><h4>ستون «نوع پرداخت» یافت نشد</h4></div></div>'; return; }
-
-    const allPays = {};
-    const allDurs = [];
-    STATE.rows.forEach(r => {
-        const k = r[payCol] || '—';
-        allPays[k] = (allPays[k] || 0) + 1;
-        if (k === 'چک') { const d = parseNum(r['مدت پرداخت']); if (d > 0) allDurs.push(d); }
-    });
-
-    const total = STATE.rows.length || 1;
-    const cashPct = Math.round((allPays['نقد'] || 0) / total * 100);
-
-    const pIns = [];
-    pIns.push({ cls: 'if', icon: '💳', title: `ترکیب: ${cashPct}% نقدی`, desc: `${allPays['نقد'] || 0} نقدی | ${allPays['چک'] || 0} چکی` });
-    if (allDurs.length) {
-        const avgD = Math.round(allDurs.reduce((a, b) => a + b, 0) / allDurs.length);
-        pIns.push({ cls: 'iw', icon: '📅', title: `میانگین مدت چک: ${fmt(avgD)} روز`, desc: `بازه: ${fmt(Math.min(...allDurs))} تا ${fmt(Math.max(...allDurs))} روز` });
-    }
-
-    if (cuCol) {
-        const custPay = {};
-        STATE.rows.forEach(r => {
-            const n = r[cuCol] || '—';
-            if (!custPay[n]) custPay[n] = { name: n, cash: 0, check: 0, checkDurs: [], total: 0 };
-            const p = r[payCol];
-            custPay[n].total++;
-            if (p === 'نقد') custPay[n].cash++;
-            if (p === 'چک') { custPay[n].check++; const d = parseNum(r['مدت پرداخت']); if (d > 0) custPay[n].checkDurs.push(d); }
+    Object.values(sellerData).forEach(s=>{
+        s.active=0;s.inactive=0;s.stopped=0;
+        Object.keys(s.customerMap).forEach(cu=>{
+            const cs=customerStatus[cu];
+            if(!cs)return;
+            if(cs.status==='active')s.active++;
+            else if(cs.status==='stopped')s.stopped++;
+            else s.inactive++;
         });
+    });
 
-        const cashOnly = Object.values(custPay).filter(c => c.cash > 0 && c.check === 0);
-        const checkOnly = Object.values(custPay).filter(c => c.check > 0 && c.cash === 0);
-        if (cashOnly.length) pIns.push({ cls: 'iu', icon: '💵', title: `${cashOnly.length} مشتری فقط نقدی`, desc: `«${cashOnly.slice(0, 3).map(c => c.name).join('، ')}»` });
-        if (checkOnly.length) pIns.push({ cls: 'id', icon: '🧾', title: `${checkOnly.length} مشتری فقط چکی`, desc: `«${checkOnly.slice(0, 3).map(c => c.name).join('، ')}»` });
+    const sellers=Object.values(sellerData).sort((a,b)=>b.sum-a.sum);
 
-        $('paymentTableBody').innerHTML = Object.values(custPay).sort((a, b) => b.total - a.total).map(c => {
-            const avgD = c.checkDurs.length ? Math.round(c.checkDurs.reduce((a, b) => a + b, 0) / c.checkDurs.length) : 0;
-            return `<tr><td><b>${c.name}</b></td><td>${c.cash >= c.check ? '💵 نقدی' : '🧾 چکی'}</td><td>${c.cash}</td><td>${c.check}</td><td>${avgD > 0 ? avgD + ' روز' : '—'}</td><td><b>${c.total > 0 ? Math.round(c.cash / c.total * 100) : 0}%</b></td></tr>`;
-        }).join('');
+    // KPI فروشندگان
+    $('sellerKpis').innerHTML=`
+        <div class="kc"><div class="kl">👤 فروشندگان</div><div class="kv ci">${fmt(sellers.length)}</div></div>
+        <div class="kc"><div class="kl">📊 کل سفارشات</div><div class="kv ce">${fmt(sellers.reduce((a,s)=>a+s.count,0))}</div></div>
+        <div class="kc"><div class="kl">💰 کل فروش</div><div class="kv ca">${fmt(sellers.reduce((a,s)=>a+s.sum,0),0)}</div><div class="ks">ریال</div></div>`;
+
+    // یافته‌ها
+    const sIns=[];
+    if(sellers.length){
+        const best=sellers[0];
+        sIns.push({cls:'iu',icon:'👑',title:`برترین فروشنده: ${best.name}`,desc:`${best.count} سفارش، ${fmt(best.sum,0)} ریال، ${best.customers.size} مشتری`});
     }
-
-    $('paymentInsights').innerHTML = pIns.map(it => `<div class="ib ${it.cls}"><div class="ii">${it.icon}</div><div><h4>${it.title}</h4><p>${it.desc}</p></div></div>`).join('');
-
-    destroyC('payMix');
-    const pmc = $('chartPayMix');
-    if (pmc && pmc.getContext) CHARTS.payMix = new Chart(pmc, { type: 'doughnut', data: { labels: Object.keys(allPays), datasets: [{ data: Object.values(allPays), backgroundColor: ['#10b981','#f59e0b','#ef4444','#8b5cf6'], borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
-
-    destroyC('checkDur');
-    const cdc = $('chartCheckDuration');
-    if (cdc && cdc.getContext) {
-        const b2 = { '1-30': 0, '31-60': 0, '61-90': 0, '91-120': 0, '120+': 0 };
-        allDurs.forEach(d => { if (d <= 30) b2['1-30']++; else if (d <= 60) b2['31-60']++; else if (d <= 90) b2['61-90']++; else if (d <= 120) b2['91-120']++; else b2['120+']++; });
-        CHARTS.checkDur = new Chart(cdc, { type: 'bar', data: { labels: Object.keys(b2), datasets: [{ data: Object.values(b2), backgroundColor: '#8b5cf6', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+    if(sellers.length>=2){
+        const worst=sellers[sellers.length-1];
+        sIns.push({cls:'id',icon:'⚠️',title:`ضعیف‌ترین: ${worst.name}`,desc:`${worst.count} سفارش، ${fmt(worst.sum,0)} ریال`});
     }
+    $('sellerInsights').innerHTML=sIns.map(it=>`<div class="ib ${it.cls}"><div class="ii">${it.icon}</div><div><h4>${it.title}</h4><p>${it.desc}</p></div></div>`).join('');
+
+    // جدول تفکیکی
+    $('sellerBreakdown').innerHTML=sellers.map(s=>`
+        <div class="seller-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                <div>
+                    <span style="font-size:1.1rem;font-weight:800">👤 ${s.name}</span>
+                    <span class="tb ta" style="margin-right:6px">🟢 ${s.active} فعال</span>
+                    <span class="tb to" style="margin-right:4px">🟡 ${s.inactive} غیرفعال</span>
+                    <span class="tb tr2" style="margin-right:4px">🔴 ${s.stopped} متوقف</span>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center">
+                    <span style="font-size:.95rem;font-weight:800;color:var(--e)">${fmt(s.sum,0)} ریال</span>
+                    <span style="font-size:.82rem;color:var(--tm)">${s.count} سفارش | ${s.customers.size} مشتری</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    // نمودار مقایسه
+    destroyC('sellerCompare');const sc=$('chartSellerCompare');
+    if(sc&&sc.getContext&&sellers.length)CHARTS.sellerCompare=new Chart(sc,{type:'bar',data:{
+        labels:sellers.map(s=>s.name.slice(0,15)),
+        datasets:[{label:'فروش',data:sellers.map(s=>s.sum),backgroundColor:sellers.map((_,i)=>['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6'][i%5]),borderRadius:6}]
+    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
 }
 
-window.toggleCust = function(i) {
-    const b = $(`cBody${i}`);
-    if (b) b.classList.toggle('open');
-};
+// ===== محصولات =====
+function renderProductTab(){
+    const prodCol=STATE.headers.find(h=>/نام كالا/.test(h));
+    const cuCol=STATE.headers.find(h=>/نام مشتري/.test(h));
+    if(!prodCol){$('productStatus').innerHTML='<div style="color:var(--tm);grid-column:1/-1">ستون «نام كالا» یافت نشد</div>';return}
+    const pm={};STATE.rows.forEach(r=>{const k=r[prodCol]||'—';const v=parseNum(r['مبلغ'])||0;if(!pm[k])pm[k]={count:0,sum:0,customers:new Set()};pm[k].count++;pm[k].sum+=v;const cu=cuCol?r[cuCol]:'';if(cu&&cu!=='—')pm[k].customers.add(cu)});
+    const ps=Object.entries(pm).sort((a,b)=>b[1].sum-a[1].sum);const ms=ps[0]?.[1].sum||1;
+    $('productStatus').innerHTML=ps.map(([n,info],i)=>{const pct=Math.round(info.sum/ms*100);const st=i<3?'🔥 پرفروش':i<ps.length-2?'✅ عادی':'⚠️ کم‌فروش';const sc=i<3?'#dc2626':i<ps.length-2?'#059669':'#d97706';return`<div class="psc"><div style="font-weight:800;font-size:.92rem">${n}</div><div style="display:flex;justify-content:space-between;margin-top:6px"><span style="font-size:.82rem;color:var(--tm)">${info.count} خرید</span><span style="font-size:.82rem;color:var(--tm)">${info.customers.size} مشتری</span></div><div style="font-size:.88rem;font-weight:700">${fmt(info.sum,0)} ریال</div><div class="psb"><div class="psf" style="width:${pct}%;background:${sc}"></div></div><div style="text-align:center;margin-top:6px;font-size:.78rem;font-weight:700;color:${sc}">${st} (${pct}%)</div></div>`}).join('');
+    destroyC('prodSales');const psc=$('chartProductSales');
+    if(psc&&psc.getContext)CHARTS.prodSales=new Chart(psc,{type:'bar',data:{labels:ps.map(([n])=>n.slice(0,20)),datasets:[{data:ps.map(([,i])=>i.sum),backgroundColor:ps.map((_,i)=>i<3?'#ef4444':i<ps.length-2?'#10b981':'#f59e0b'),borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+    destroyC('prodFans');const pfc=$('chartProdFans');
+    if(pfc&&pfc.getContext)CHARTS.prodFans=new Chart(pfc,{type:'doughnut',data:{labels:ps.slice(0,8).map(([n])=>n.slice(0,15)),datasets:[{data:ps.slice(0,8).map(([,i])=>i.customers.size),backgroundColor:['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#14b8a6'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+}
 
-// جستجوی مشتری
-document.addEventListener('input', e => {
-    if (e.target.id === 'custSearch') {
-        CUST_SEARCH = e.target.value.trim();
-        renderBehavior();
-    }
-});
+// ===== پرداخت =====
+function renderPaymentTab(){
+    const cuCol=STATE.headers.find(h=>/نام مشتري/.test(h));
+    const payCol=STATE.headers.find(h=>/نوع پرداخت/.test(h));
+    if(!payCol){$('paymentInsights').innerHTML='<div class="ib if"><div class="ii">⚠️</div><div><h4>ستون «نوع پرداخت» یافت نشد</h4></div></div>';return}
+    const allPays={},allDurs=[];
+    STATE.rows.forEach(r=>{const k=r[payCol]||'—';allPays[k]=(allPays[k]||0)+1;if(k==='چک'){const d=parseNum(r['مدت پرداخت']);if(d>0)allDurs.push(d)}});
+    const total=STATE.rows.length||1;const cashPct=Math.round((allPays['نقد']||0)/total*100);
+    const pIns=[{cls:'if',icon:'💳',title:`ترکیب: ${cashPct}% نقدی`,desc:`${allPays['نقد']||0} نقدی | ${allPays['چک']||0} چکی`}];
+    if(allDurs.length){const avgD=Math.round(allDurs.reduce((a,b)=>a+b,0)/allDurs.length);pIns.push({cls:'iw',icon:'📅',title:`میانگین مدت چک: ${fmt(avgD)} روز`,desc:`بازه: ${fmt(Math.min(...allDurs))} تا ${fmt(Math.max(...allDurs))} روز`})}
+    if(cuCol){const cp2={};STATE.rows.forEach(r=>{const n=r[cuCol]||'—';if(!cp2[n])cp2[n]={name:n,cash:0,check:0,checkDurs:[],total:0};const p=r[payCol];cp2[n].total++;if(p==='نقد')cp2[n].cash++;if(p==='چک'){cp2[n].check++;const d=parseNum(r['مدت پرداخت']);if(d>0)cp2[n].checkDurs.push(d)}});
+    const co=Object.values(cp2).filter(c=>c.cash>0&&c.check===0);const ch=Object.values(cp2).filter(c=>c.check>0&&c.cash===0);
+    if(co.length)pIns.push({cls:'iu',icon:'💵',title:`${co.length} مشتری فقط نقدی`,desc:`«${co.slice(0,3).map(c=>c.name).join('، ')}»`});
+    if(ch.length)pIns.push({cls:'id',icon:'🧾',title:`${ch.length} مشتری فقط چکی`,desc:`«${ch.slice(0,3).map(c=>c.name).join('، ')}»`});
+    $('paymentTableBody').innerHTML=Object.values(cp2).sort((a,b)=>b.total-a.total).map(c=>{const avgD=c.checkDurs.length?Math.round(c.checkDurs.reduce((a,b)=>a+b,0)/c.checkDurs.length):0;return`<tr><td><b>${c.name}</b></td><td>${c.cash>=c.check?'💵 نقدی':'🧾 چکی'}</td><td>${c.cash}</td><td>${c.check}</td><td>${avgD>0?avgD+' روز':'—'}</td><td><b>${c.total>0?Math.round(c.cash/c.total*100):0}%</b></td></tr>`}).join('')}
+    $('paymentInsights').innerHTML=pIns.map(it=>`<div class="ib ${it.cls}"><div class="ii">${it.icon}</div><div><h4>${it.title}</h4><p>${it.desc}</p></div></div>`).join('');
+    destroyC('payMix');const pmc=$('chartPayMix');if(pmc&&pmc.getContext)CHARTS.payMix=new Chart(pmc,{type:'doughnut',data:{labels:Object.keys(allPays),datasets:[{data:Object.values(allPays),backgroundColor:['#10b981','#f59e0b','#ef4444','#8b5cf6'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+    destroyC('checkDur');const cdc=$('chartCheckDuration');
+    if(cdc&&cdc.getContext){const b2={'1-30':0,'31-60':0,'61-90':0,'91-120':0,'120+':0};allDurs.forEach(d=>{if(d<=30)b2['1-30']++;else if(d<=60)b2['31-60']++;else if(d<=90)b2['61-90']++;else if(d<=120)b2['91-120']++;else b2['120+']++});CHARTS.checkDur=new Chart(cdc,{type:'bar',data:{labels:Object.keys(b2),datasets:[{data:Object.values(b2),backgroundColor:'#8b5cf6',borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}})}
+}
 
-// فیلتر
-document.addEventListener('click', e => {
-    const bf = e.target.closest('[data-bf]');
-    if (bf) {
-        BEHAVIOR_FILTER = bf.dataset.bf;
-        document.querySelectorAll('[data-bf]').forEach(c => c.classList.remove('active'));
-        bf.classList.add('active');
-        renderBehavior();
-    }
-    const pf = e.target.closest('[data-pdf]');
-    if (pf) {
-        PAY_FILTER = pf.dataset.pdf;
-        document.querySelectorAll('[data-pdf]').forEach(c => c.classList.remove('active'));
-        pf.classList.add('active');
-        renderBehavior();
-    }
+// ===== رویدادها =====
+document.addEventListener('input',e=>{if(e.target.id==='custSearch'){CUST_SEARCH=e.target.value.trim();renderBehavior()}});
+document.addEventListener('click',e=>{
+    const bf=e.target.closest('[data-bf]');
+    if(bf){BEHAVIOR_FILTER=bf.dataset.bf;document.querySelectorAll('[data-bf]').forEach(c=>c.classList.remove('active'));bf.classList.add('active');renderBehavior()}
+    const pf=e.target.closest('[data-pdf]');
+    if(pf){PAY_FILTER=pf.dataset.pdf;document.querySelectorAll('[data-pdf]').forEach(c=>c.classList.remove('active'));pf.classList.add('active');renderBehavior()}
+    const sf=e.target.closest('[data-sf]');
+    if(sf){SELLER_FILTER=sf.dataset.sf;document.querySelectorAll('[data-sf]').forEach(c=>c.classList.remove('active'));sf.classList.add('active');renderBehavior()}
 });
 
 // ===== جدول =====
-function renderDataTable() {
-    const q = ($('inpSearch').value || '').trim().toLowerCase();
-    $('dataThead').innerHTML = `<tr><th>#</th>${STATE.headers.map(h => { const a = TABLE_STATE.sortCol === h ? (TABLE_STATE.sortAsc ? ' ▲' : ' ▼') : ''; return `<th onclick="sortTbl('${h.replace(/'/g, "\\'")}')">${h}${a}</th>`; }).join('')}<th class="no-print">حذف</th></tr>`;
-    let idx = STATE.rows.map((row, i) => ({ row, idx: i }));
-    if (ACTIVE_FILTER.type === 'cat' && STATE.selected.cat) idx = idx.filter(({ row }) => (row[STATE.selected.cat] || '') === ACTIVE_FILTER.value);
-    if (q) idx = idx.filter(({ row }) => STATE.headers.some(h => String(row[h] ?? '').toLowerCase().includes(q)));
-    if (TABLE_STATE.sortCol) {
-        const col = TABLE_STATE.sortCol, dir = TABLE_STATE.sortAsc ? 1 : -1;
-        idx.sort((a, b) => {
-            const na = parseNum(a.row[col]), nb = parseNum(b.row[col]);
-            if (!isNaN(na) && !isNaN(nb)) return (na - nb) * dir;
-            return String(a.row[col] ?? '').localeCompare(String(b.row[col] ?? ''), 'fa') * dir;
-        });
-    }
-    const total = idx.length, maxP = Math.max(1, Math.ceil(total / TABLE_STATE.pageSize));
-    if (TABLE_STATE.page > maxP) TABLE_STATE.page = maxP;
-    const start = (TABLE_STATE.page - 1) * TABLE_STATE.pageSize, items = idx.slice(start, start + TABLE_STATE.pageSize);
-    $('dataTbody').innerHTML = items.map(({ row, idx: i }, j) => {
-        const cols = STATE.headers.map(h => {
-            const v = row[h];
-            const p = STATE.profiles.find(x => x.header === h);
-            if (p?.type === 'metric' && v !== '' && v !== '—' && !isNaN(parseNum(v))) return `<td style="font-weight:700">${fmt(parseNum(v), 1)}</td>`;
-            return `<td>${v || '—'}</td>`;
-        }).join('');
-        return `<tr><td>${fmt(start + j + 1)}</td>${cols}<td class="no-print"><button class="br" style="padding:4px 9px;font-size:.75rem" onclick="delRow(${i})">🗑️</button></td></tr>`;
-    }).join('');
-    $('pageInfo').textContent = `${fmt(total ? start + 1 : 0)} تا ${fmt(Math.min(total, start + TABLE_STATE.pageSize))} از ${fmt(total)} (صفحه ${fmt(TABLE_STATE.page)}/${fmt(maxP)})`;
-    $('btnPrevPage').disabled = TABLE_STATE.page <= 1;
-    $('btnNextPage').disabled = TABLE_STATE.page >= maxP;
-}
-window.sortTbl = function(col) {
-    if (TABLE_STATE.sortCol === col) TABLE_STATE.sortAsc = !TABLE_STATE.sortAsc;
-    else { TABLE_STATE.sortCol = col; TABLE_STATE.sortAsc = false; }
-    renderDataTable();
-};
-window.delRow = function(i) {
-    STATE.rows.splice(i, 1);
-    const sm = STATE.sheets[STATE.activeSheet];
-    if (sm) sm.splice(STATE.hasHeader ? i + 1 : i, 1);
-    if (!STATE.rows.length) { delAll(); return; }
-    STATE.profiles = profileCols(STATE.headers, STATE.rows);
-    $('lblTotalRows').textContent = fmt(STATE.rows.length);
-    renderDNA(); runAnalysis(); renderBehavior(); persist();
-    showToast('🗑️ حذف شد');
-};
+function renderDataTable(){const q=($('inpSearch').value||'').trim().toLowerCase();
+    $('dataThead').innerHTML=`<tr><th>#</th>${STATE.headers.map(h=>{const a=TABLE_STATE.sortCol===h?(TABLE_STATE.sortAsc?' ▲':' ▼'):'';return`<th onclick="sortTbl('${h.replace(/'/g,"\\'")}')">${h}${a}</th>`}).join('')}<th class="no-print">حذف</th></tr>`;
+    let idx=STATE.rows.map((row,i)=>({row,idx:i}));
+    if(ACTIVE_FILTER.type==='cat'&&STATE.selected.cat)idx=idx.filter(({row})=>(row[STATE.selected.cat]||'')===ACTIVE_FILTER.value);
+    if(q)idx=idx.filter(({row})=>STATE.headers.some(h=>String(row[h]??'').toLowerCase().includes(q)));
+    if(TABLE_STATE.sortCol){const col=TABLE_STATE.sortCol,dir=TABLE_STATE.sortAsc?1:-1;idx.sort((a,b)=>{const na=parseNum(a.row[col]),nb=parseNum(b.row[col]);if(!isNaN(na)&&!isNaN(nb))return(na-nb)*dir;return String(a.row[col]??'').localeCompare(String(b.row[col]??''),'fa')*dir})}
+    const total=idx.length,maxP=Math.max(1,Math.ceil(total/TABLE_STATE.pageSize));if(TABLE_STATE.page>maxP)TABLE_STATE.page=maxP;const start=(TABLE_STATE.page-1)*TABLE_STATE.pageSize,items=idx.slice(start,start+TABLE_STATE.pageSize);
+    $('dataTbody').innerHTML=items.map(({row,idx:i},j)=>{const cols=STATE.headers.map(h=>{const v=row[h];const p=STATE.profiles.find(x=>x.header===h);if(p?.type==='metric'&&v!==''&&v!=='—'&&!isNaN(parseNum(v)))return`<td style="font-weight:700">${fmt(parseNum(v),1)}</td>`;return`<td>${v||'—'}</td>`}).join('');return`<tr><td>${fmt(start+j+1)}</td>${cols}<td class="no-print"><button class="br" style="padding:4px 9px;font-size:.75rem" onclick="delRow(${i})">🗑️</button></td></tr>`}).join('');
+    $('pageInfo').textContent=`${fmt(total?start+1:0)} تا ${fmt(Math.min(total,start+TABLE_STATE.pageSize))} از ${fmt(total)} (${fmt(TABLE_STATE.page)}/${fmt(maxP)})`;$('btnPrevPage').disabled=TABLE_STATE.page<=1;$('btnNextPage').disabled=TABLE_STATE.page>=maxP}
+window.sortTbl=function(col){if(TABLE_STATE.sortCol===col)TABLE_STATE.sortAsc=!TABLE_STATE.sortAsc;else{TABLE_STATE.sortCol=col;TABLE_STATE.sortAsc=false}renderDataTable()};
+window.delRow=function(i){STATE.rows.splice(i,1);const sm=STATE.sheets[STATE.activeSheet];if(sm)sm.splice(STATE.hasHeader?i+1:i,1);if(!STATE.rows.length){delAll();return}STATE.profiles=profileCols(STATE.headers,STATE.rows);$('lblTotalRows').textContent=fmt(STATE.rows.length);renderDNA();runAnalysis();renderBehavior();persist();showToast('🗑️ حذف شد')};
 
 // ===== آرشیو =====
-function loadArch() {
-    if (!DB) return;
-    const req = DB.transaction('archives', 'readonly').objectStore('archives').getAll();
-    req.onsuccess = () => {
-        const list = req.result || [];
-        if (!list.length) { $('archiveCard').style.display = 'none'; return; }
-        $('archiveCard').style.display = 'block';
-        $('archiveList').innerHTML = list.sort((a, b) => b.savedAt - a.savedAt).map(item => `<div class="ac" onclick="openArch(${item.id})"><span>📄 <b>${item.fileName}</b> (${fmt(item.rows.length)})</span><button class="br" style="padding:2px 7px;font-size:.72rem" onclick="event.stopPropagation();delArch(${item.id})">✕</button></div>`).join('');
-    };
-}
-window.openArch = function(id) {
-    if (!DB) return;
-    const req = DB.transaction('archives', 'readonly').objectStore('archives').get(id);
-    req.onsuccess = () => {
-        const d = req.result;
-        if (!d) return;
-        STATE = { fileName: d.fileName, sheets: d.sheets || {}, activeSheet: d.activeSheet || '', hasHeader: d.hasHeader ?? true, headers: d.headers, rows: d.rows, profiles: profileCols(d.headers, d.rows), selected: d.selected };
-        ACTIVE_FILTER = { type: null, value: null, label: '' };
-        renderAll(); persist();
-        showToast(`📂 "${d.fileName}" باز شد`);
-    };
-};
-window.delArch = function(id) {
-    if (!DB) return;
-    const tx = DB.transaction('archives', 'readwrite');
-    tx.objectStore('archives').delete(id);
-    tx.oncomplete = () => { loadArch(); showToast('🗑️ حذف شد'); };
-};
+function loadArch(){if(!DB)return;const req=DB.transaction('archives','readonly').objectStore('archives').getAll();req.onsuccess=()=>{const list=req.result||[];if(!list.length){$('archiveCard').style.display='none';return}$('archiveCard').style.display='block';$('archiveList').innerHTML=list.sort((a,b)=>b.savedAt-a.savedAt).map(item=>`<div class="ac" onclick="openArch(${item.id})"><span>📄 <b>${item.fileName}</b> (${fmt(item.rows.length)})</span><button class="br" style="padding:2px 7px;font-size:.72rem" onclick="event.stopPropagation();delArch(${item.id})">✕</button></div>`).join('')}}
+window.openArch=function(id){if(!DB)return;const req=DB.transaction('archives','readonly').objectStore('archives').get(id);req.onsuccess=()=>{const d=req.result;if(!d)return;STATE={fileName:d.fileName,sheets:d.sheets||{},activeSheet:d.activeSheet||'',hasHeader:d.hasHeader??true,headers:d.headers,rows:d.rows,profiles:profileCols(d.headers,d.rows),selected:d.selected};ACTIVE_FILTER={type:null,value:null,label:''};renderAll();persist();showToast(`📂 "${d.fileName}" باز شد`)}};
+window.delArch=function(id){if(!DB)return;const tx=DB.transaction('archives','readwrite');tx.objectStore('archives').delete(id);tx.oncomplete=()=>{loadArch();showToast('🗑️ حذف شد')}};
 
 // ===== JSON =====
-function refreshJSON() {
-    if ($('jsonDrawer').style.display !== 'none')
-        $('jsonViewerPre').textContent = JSON.stringify({ fileName: STATE.fileName, recordCount: STATE.rows.length, columns: STATE.profiles.map(p => ({ name: p.header, type: p.type })), sample: STATE.rows.slice(0, 100) }, null, 2);
-}
-function downloadFile(c, m, f) {
-    const b = new Blob([c], { type: m });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(b);
-    a.download = f;
-    a.click();
-    URL.revokeObjectURL(a.href);
-}
-function delAll() {
-    STATE = { fileName: '', sheets: {}, activeSheet: '', hasHeader: true, headers: [], rows: [], profiles: [], selected: { metric: '', cat: '', entity: '', date: '' } };
-    ACTIVE_FILTER = { type: null, value: null, label: '' };
-    BEHAVIOR_FILTER = 'all'; PAY_FILTER = 'all'; CUST_SEARCH = '';
-    wipe();
-    $('fileInput').value = '';
-    $('jsonDrawer').style.display = 'none';
-    Object.keys(CHARTS).forEach(destroyC);
-    renderAll();
-}
-function switchTab(id) {
-    document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.nt').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === id));
-    $(id).style.display = 'block';
-}
+function refreshJSON(){if($('jsonDrawer').style.display!=='none')$('jsonViewerPre').textContent=JSON.stringify({fileName:STATE.fileName,recordCount:STATE.rows.length,columns:STATE.profiles.map(p=>({name:p.header,type:p.type})),sample:STATE.rows.slice(0,100)},null,2)}
+function downloadFile(c,m,f){const b=new Blob([c],{type:m});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;a.click();URL.revokeObjectURL(a.href)}
+function delAll(){STATE={fileName:'',sheets:{},activeSheet:'',hasHeader:true,headers:[],rows:[],profiles:[],selected:{metric:'',cat:'',entity:'',date:''}};ACTIVE_FILTER={type:null,value:null,label:''};BEHAVIOR_FILTER='all';PAY_FILTER='all';CUST_SEARCH='';SELLER_FILTER='all';wipe();$('fileInput').value='';$('jsonDrawer').style.display='none';Object.keys(CHARTS).forEach(destroyC);renderAll()}
+function switchTab(id){document.querySelectorAll('.tab-pane').forEach(el=>el.style.display='none');document.querySelectorAll('.nt').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===id));$(id).style.display='block'}
 
 // ===== راه‌اندازی =====
-window.addEventListener('DOMContentLoaded', async () => {
-    await initDB(); loadArch();
-    const saved = await restore();
-    if (saved && saved.rows?.length) {
-        STATE = { fileName: saved.fileName, sheets: saved.sheets || {}, activeSheet: saved.activeSheet || '', hasHeader: saved.hasHeader ?? true, headers: saved.headers, rows: saved.rows, profiles: profileCols(saved.headers, saved.rows), selected: saved.selected };
-        renderAll();
-        setStatus('saved', `✅ بازیابی ${fmt(STATE.rows.length)}`);
-    }
+window.addEventListener('DOMContentLoaded',async()=>{
+    await initDB();loadArch();
+    const saved=await restore();
+    if(saved&&saved.rows?.length){STATE={fileName:saved.fileName,sheets:saved.sheets||{},activeSheet:saved.activeSheet||'',hasHeader:saved.hasHeader??true,headers:saved.headers,rows:saved.rows,profiles:profileCols(saved.headers,saved.rows),selected:saved.selected};renderAll();setStatus('saved',`✅ ${fmt(STATE.rows.length)}`)}
 
-    const dz = $('dropZone');
-    dz.addEventListener('click', () => $('fileInput').click());
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = '#4f46e5'; });
-    dz.addEventListener('dragleave', () => { dz.style.borderColor = '#94a3b8'; });
-    dz.addEventListener('drop', e => {
-        e.preventDefault(); dz.style.borderColor = '#94a3b8';
-        if (e.dataTransfer.files[0]) parseFile(e.dataTransfer.files[0]);
-    });
-    $('fileInput').addEventListener('change', e => { if (e.target.files[0]) parseFile(e.target.files[0]); });
-    $('btnUploadNew').addEventListener('click', () => $('fileInput').click());
-
-    document.querySelectorAll('.nt').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-
-    ['selMetric', 'selCategory', 'selEntity', 'selDate'].forEach(id => {
-        $(id).addEventListener('change', () => {
-            ACTIVE_FILTER = { type: null, value: null, label: '' };
-            runAnalysis(); renderBehavior(); persist();
-        });
-    });
-
-    $('chkHeader').addEventListener('change', e => {
-        STATE.hasHeader = e.target.checked;
-        buildModel(false); renderAll(); persist();
-    });
-
-    $('btnResetFilter').addEventListener('click', () => {
-        ACTIVE_FILTER = { type: null, value: null, label: '' };
-        BEHAVIOR_FILTER = 'all'; PAY_FILTER = 'all'; CUST_SEARCH = '';
-        const cs = $('custSearch'); if (cs) cs.value = '';
-        document.querySelectorAll('[data-bf]').forEach(c => c.classList.toggle('active', c.dataset.bf === 'all'));
-        document.querySelectorAll('[data-pdf]').forEach(c => c.classList.remove('active'));
-        runAnalysis(); renderBehavior();
-    });
-
-    $('btnSaveArchive').addEventListener('click', () => {
-        if (!DB || !STATE.rows.length) return;
-        const copy = JSON.parse(JSON.stringify(STATE));
-        delete copy.profiles; copy.savedAt = Date.now();
-        const tx = DB.transaction('archives', 'readwrite');
-        tx.objectStore('archives').add(copy);
-        tx.oncomplete = () => { loadArch(); showToast('📌 ذخیره شد'); };
-    });
-
-    $('btnShowJSON').addEventListener('click', () => {
-        const d = $('jsonDrawer');
-        d.style.display = d.style.display === 'none' ? 'block' : 'none';
-        refreshJSON();
-    });
-
-    $('inpSearch').addEventListener('input', () => { TABLE_STATE.page = 1; renderDataTable(); });
-    $('btnPrevPage').addEventListener('click', () => { if (TABLE_STATE.page > 1) { TABLE_STATE.page--; renderDataTable(); } });
-    $('btnNextPage').addEventListener('click', () => { TABLE_STATE.page++; renderDataTable(); });
-
-    const ej = () => {
-        const out = JSON.stringify({ fileName: STATE.fileName, exportDate: new Date().toISOString(), totalRecords: STATE.rows.length, customers: STATE.rows }, null, 2);
-        downloadFile(out, 'application/json;charset=utf-8', `data-${Date.now()}.json`);
-        showToast('📥 JSON شد');
-    };
-    $('btnDownloadJSONTop').addEventListener('click', ej);
-    $('btnExportJSON').addEventListener('click', ej);
-
-    $('btnExportCSV').addEventListener('click', () => {
-        let csv = '\uFEFF' + STATE.headers.join(',') + '\n';
-        STATE.rows.forEach(r => {
-            csv += STATE.headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',') + '\n';
-        });
-        downloadFile(csv, 'text/csv;charset=utf-8', `data-${Date.now()}.csv`);
-        showToast('📥 CSV شد');
-    });
-
-    $('btnOpenDelete').addEventListener('click', () => { $('deleteModal').style.display = 'flex'; });
-    $('btnCancelDelete').addEventListener('click', () => { $('deleteModal').style.display = 'none'; });
-    $('btnConfirmDelete').addEventListener('click', () => {
-        delAll();
-        $('deleteModal').style.display = 'none';
-        showToast('🗑️ حذف شد');
-    });
+    const dz=$('dropZone');
+    dz.addEventListener('click',()=>$('fileInput').click());
+    dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='#4f46e5'});
+    dz.addEventListener('dragleave',()=>{dz.style.borderColor='#94a3b8'});
+    dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='#94a3b8';if(e.dataTransfer.files[0])parseFile(e.dataTransfer.files[0])});
+    $('fileInput').addEventListener('change',e=>{if(e.target.files[0])parseFile(e.target.files[0])});
+    $('btnUploadNew').addEventListener('click',()=>$('fileInput').click());
+    document.querySelectorAll('.nt').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+    ['selMetric','selCategory','selEntity','selDate'].forEach(id=>{$(id).addEventListener('change',()=>{ACTIVE_FILTER={type:null,value:null,label:''};runAnalysis();renderBehavior();persist()})});
+    $('chkHeader').addEventListener('change',e=>{STATE.hasHeader=e.target.checked;buildModel(false);renderAll();persist()});
+    $('btnResetFilter').addEventListener('click',()=>{
+        ACTIVE_FILTER={type:null,value:null,label:''};BEHAVIOR_FILTER='all';PAY_FILTER='all';CUST_SEARCH='';SELLER_FILTER='all';
+        const cs=$('custSearch');if(cs)cs.value='';
+        document.querySelectorAll('[data-bf]').forEach(c=>c.classList.toggle('active',c.dataset.bf==='all'));
+        document.querySelectorAll('[data-pdf]').forEach(c=>c.classList.remove('active'));
+        document.querySelectorAll('[data-sf]').forEach(c=>c.classList.toggle('active',c.dataset.sf==='all'));
+        runAnalysis();renderBehavior()});
+    $('btnSaveArchive').addEventListener('click',()=>{if(!DB||!STATE.rows.length)return;const copy=JSON.parse(JSON.stringify(STATE));delete copy.profiles;copy.savedAt=Date.now();const tx=DB.transaction('archives','readwrite');tx.objectStore('archives').add(copy);tx.oncomplete=()=>{loadArch();showToast('📌 ذخیره شد')}});
+    $('btnShowJSON').addEventListener('click',()=>{const d=$('jsonDrawer');d.style.display=d.style.display==='none'?'block':'none';refreshJSON()});
+    $('inpSearch').addEventListener('input',()=>{TABLE_STATE.page=1;renderDataTable()});
+    $('btnPrevPage').addEventListener('click',()=>{if(TABLE_STATE.page>1){TABLE_STATE.page--;renderDataTable()}});
+    $('btnNextPage').addEventListener('click',()=>{TABLE_STATE.page++;renderDataTable()});
+    const ej=()=>{const out=JSON.stringify({fileName:STATE.fileName,exportDate:new Date().toISOString(),totalRecords:STATE.rows.length,customers:STATE.rows},null,2);downloadFile(out,'application/json;charset=utf-8',`data-${Date.now()}.json`);showToast('📥 JSON شد')};
+    $('btnDownloadJSONTop').addEventListener('click',ej);$('btnExportJSON').addEventListener('click',ej);
+    $('btnExportCSV').addEventListener('click',()=>{let csv='\uFEFF'+STATE.headers.join(',')+'\n';STATE.rows.forEach(r=>{csv+=STATE.headers.map(h=>`"${String(r[h]??'').replace(/"/g,'""')}"`).join(',')+'\n'});downloadFile(csv,'text/csv;charset=utf-8',`data-${Date.now()}.csv`);showToast('📥 CSV شد')});
+    $('btnOpenDelete').addEventListener('click',()=>{$('deleteModal').style.display='flex'});
+    $('btnCancelDelete').addEventListener('click',()=>{$('deleteModal').style.display='none'});
+    $('btnConfirmDelete').addEventListener('click',()=>{delAll();$('deleteModal').style.display='none';showToast('🗑️ حذف شد')});
 });
 </script>
 </body>
