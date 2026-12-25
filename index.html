@@ -81,6 +81,10 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
       <div class="grid" id="kCust"></div>
       <div class="grid" id="insights"></div>
       <div class="cd"><h3>پروفایل مشتریان</h3>
+        <div class="row np" style="margin-bottom:10px">
+          <button class="btn pri" id="bCopy">📋 کپی مشتریان فیلترشده (برای ایتا)</button>
+          <span style="font-size:.78rem;color:#64748b">نام مشتری و آخرین روز خریدِ همین فهرست فیلترشده کپی می‌شود.</span>
+        </div>
         <div class="grid ctrl np">
           <label>ترتیب نمایش
             <select id="sortCust">
@@ -122,7 +126,7 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
       <div class="grid" id="kPay"></div>
       <div class="charts">
         <div class="cd"><h3>فاکتورهای نقد و چک</h3><div class="cb"><canvas id="m1"></canvas></div></div>
-        <div class="cd"><h3>مدت چک (روز)</h3><div class="cb"><canvas id="m2"></canvas></div></div>
+        <div class="cd"><h3>مدت چک (روز)</h3><div class="="cb"><canvas id="m2"></canvas></div></div>
       </div>
       <div class="cd"><div class="tw"><table><thead><tr><th>مشتری</th><th>نقد</th><th>چک</th><th>میانگین مدت چک</th></tr></thead><tbody id="payBody"></tbody></table></div></div>
     </section>
@@ -306,14 +310,14 @@ function analyze(rows){
 }
 
 // ---------- نمایش ----------
-const ST={active:'🟢 فعال',inactive:'🟡 غیرفعال',stopped:'🔴 متوقف'};
+const ST={active:'🟢 فعال',inactive:'🟡 در حال ریزش',stopped:'🔴 متوقف'};
 const TR={growing:'📈 رشد',declining:'📉 کاهش',stable:'⚖️ ثابت'};
 const CHIPS={
   all:['همه',()=>true],
   active:[ST.active+' (زیر ۳۰ روز)',c=>c.st==='active'],
   inactive:[ST.inactive+' (۳۰ تا ۴۰ روز)',c=>c.st==='inactive'],
   stopped:[ST.stopped+' (بالای ۴۰ روز)',c=>c.st==='stopped'],
-  idle:['⏳ غیرفعال و متوقف',c=>c.st!=='active'],
+  idle:['⏳ در حال ریزش و متوقف',c=>c.st!=='active'],
   growing:[TR.growing,c=>c.trend==='growing'],
   declining:[TR.declining,c=>c.trend==='declining'],
   stable:[TR.stable,c=>c.trend==='stable'],
@@ -321,6 +325,43 @@ const CHIPS={
   check:['🧾 بیشتر چکی',c=>c.check>c.cash]
 };
 const card=(title,value,sub='')=>`<div class="k">${title}<b>${value}</b>${sub}</div>`;
+
+function getFilteredCustList(){
+  const {custs}=analyze(filtered());
+  const q=norm($('qCust').value);
+  const list=custs.filter(c=>CHIPS[chip][1](c)&&c.name.includes(q));
+  const mode=$('sortCust').value;
+  if(mode==='idleDesc')list.sort((a,b)=>b.since-a.since||b.total-a.total);
+  if(mode==='idleAsc')list.sort((a,b)=>a.since-b.since||b.total-a.total);
+  return list;
+}
+
+async function copyFilteredCustomers(){
+  const list=getFilteredCustList();
+  if(!list.length){toast('⚠️ موردی برای کپی وجود ندارد');return}
+  const fSeller=$('fSeller').value, fProd=$('fProd').value, fPay=$('fPay').value;
+  const lines=[];
+  lines.push(`📊 ${CHIPS[chip][0]}`);
+  if(fSeller)lines.push(`فروشنده: ${fSeller}`);
+  if(fProd)lines.push(`محصول: ${fProd}`);
+  if(fPay)lines.push(`پرداخت: ${fPay}`);
+  lines.push(`تعداد: ${fmt(list.length)} مشتری`);
+  lines.push('');
+  list.forEach((c,i)=>{
+    lines.push(`${fmt(i+1)}. ${c.name} — آخرین خرید: ${c.last||'—'} — ${fmt(c.since)} روز بدون خرید — ${ST[c.st]}`);
+  });
+  const text=lines.join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    toast(`✅ ${fmt(list.length)} مشتری برای ایتا کپی شد`);
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast(`✅ ${fmt(list.length)} مشتری برای ایتا کپی شد`)}
+    catch{toast('❌ کپی خودکار انجام نشد')}
+    ta.remove();
+  }
+}
 
 function draw(id,type,labels,datasets,extra={}){
   charts[id]?.destroy();
@@ -355,7 +396,7 @@ const views={
       card('فاکتورها',fmt(invoices))+
       card('فروش کل (ریال)',fmt(total))+
       card('میانگین هر فاکتور',fmt(total/(invoices||1)))+
-      card('فعال / غیرفعال / متوقف',`${fmt(n('active'))} / ${fmt(n('inactive'))} / ${fmt(n('stopped'))}`)+
+      card('فعال / در حال ریزش / متوقف',`${fmt(n('active'))} / ${fmt(n('inactive'))} / ${fmt(n('stopped'))}`)+
       card('رشد / کاهش',`${fmt(n('growing'))} / ${fmt(n('declining'))}`);
 
     const names=k=>esc(custs.filter(CHIPS[k][1]).sort((a,b)=>b.since-a.since).slice(0,3).map(c=>c.name).join('، '));
@@ -465,6 +506,7 @@ $('drop').ondragover=e=>e.preventDefault();
 $('drop').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])};
 ['fSeller','fCust','fProd','fPay'].forEach(id=>$(id).onchange=()=>{page=1;render()});
 $('sortCust').onchange=render;
+$('bCopy').onclick=copyFilteredCustomers;
 $('qCust').oninput=render;
 $('qData').oninput=()=>{page=1;render()};
 $('prev').onclick=()=>{if(page>1){page--;render()}};
