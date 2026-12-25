@@ -33,7 +33,7 @@ button:hover,label.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .ctrl label{display:block;font-size:.74rem;font-weight:700;color:var(--t2);margin-bottom:4px}
 .ctrl select{width:100%;padding:8px 9px;border-radius:8px;border:1px solid #cbd5e1;font-family:inherit;font-size:.82rem;background:#fff;font-weight:600;-webkit-appearance:none}
 .nt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;background:#fff;padding:7px;border-radius:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
-.n1{flex:1;min-width:100px;justify-content:center;padding:10px 6px;background:transparent;color:var(--t2);border-radius:9px;font-size:.8rem;font-weight:700;text-align:center}
+.n1{flex:1;min-width:90px;justify-content:center;padding:10px 6px;background:transparent;color:var(--t2);border-radius:9px;font-size:.8rem;font-weight:700;text-align:center}
 .n1.ac{background:linear-gradient(135deg,var(--pri),var(--pu));color:#fff}
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .chip{background:#fff;border:1px solid #cbd5e1;color:var(--t1);padding:4px 11px;border-radius:99px;font-size:.76rem;cursor:pointer;font-weight:600;transition:.2s}
@@ -68,41 +68,35 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:#eef2ff}
 .psb{height:5px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin-top:5px}.psf{height:100%;border-radius:99px}
 .selc{border-radius:10px;padding:10px 14px;border:1px solid var(--bd);background:#fff;margin-bottom:8px}
 .jb{background:#0f172a;color:#86efac;padding:12px;border-radius:8px;font-family:monospace;font-size:.72rem;direction:ltr;text-align:left;max-height:200px;overflow:auto;white-space:pre-wrap;margin-top:8px}
-.dbg{background:#1e293b;color:#fbbf24;padding:8px;border-radius:8px;font-family:monospace;font-size:.68rem;direction:ltr;text-align:left;max-height:150px;overflow:auto;margin-top:6px;white-space:pre-wrap}
+.dbg{background:#1e293b;color:#fbbf24;padding:8px;border-radius:8px;font-family:monospace;font-size:.66rem;direction:ltr;text-align:left;max-height:160px;overflow:auto;margin-top:6px;white-space:pre-wrap}
 .mo{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:9999}
 .mb2{background:#fff;border-radius:18px;padding:24px;max-width:380px;width:92%;text-align:center}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#0f172a;color:#fff;padding:10px 20px;border-radius:10px;font-size:.82rem;font-weight:600;opacity:0;transition:.3s;z-index:10000;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.ok{background:#059669}.toast.err{background:#dc2626}
 .pg{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.78rem}
-@media(max-width:800px){.chg{grid-template-columns:1fr}.ps{grid-template-columns:1fr}.cbg{grid-template-columns:1fr}.kg{grid-template-columns:repeat(2,1fr)}.nt{gap:4px;padding:5px}.n1{min-width:70px;font-size:.72rem;padding:8px 4px}.ctrl{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.chg{grid-template-columns:1fr}.ps{grid-template-columns:1fr}.cbg{grid-template-columns:1fr}.kg{grid-template-columns:repeat(2,1fr)}.nt{gap:4px;padding:5px}.n1{min-width:65px;font-size:.7rem;padding:8px 3px}.ctrl{grid-template-columns:1fr 1fr}}
 @media print{.no-print{display:none!important}.cd{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hw"><div><h1>📊 تحلیل رفتار خرید مشتریان</h1><p>روند • فروشندگان • محصولات • پرداخت • فیلتر</p></div><div class="sp"><span class="dot i" id="sDot"></span><span id="sTxt">آماده</span></div></div></header>
 <div class="w">
-
-<!-- ★ ناحیه آپلود - label مستقیم به input وصله (سازگار با موبایل) -->
-<label class="upl no-print" id="dropZone" for="fileIn">
-<div class="ico">📊</div>
-<h2>برای انتخاب فایل اکسل اینجا بزنید</h2>
-<p>از حافظه گوشی فایل اکسل را انتخاب کنید</p>
+<label class="upl no-print" for="fileIn">
+<div class="ico">📊</div><h2>برای انتخاب فایل اکسل اینجا بزنید</h2><p>از حافظه گوشی فایل اکسل گزارش 4065 را انتخاب کنید</p>
 <div class="tgs"><span>.XLSX</span><span>.XLS</span><span>.CSV</span></div>
 </label>
 <input type="file" id="fileIn" accept=".xlsx,.xls,.xlsm,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="position:absolute;width:0;height:0;opacity:0;overflow:hidden;pointer-events:none">
-
 <div id="app" style="display:none">
 <div class="cd no-print"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <div class="mb"><span class="mg">📄<b id="lFN">-</b></span><span class="mg">👥<b id="lRC">0</b></span><span class="mg">🧬<b id="lCC">0</b></span></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 <label class="btn bp" for="fileIn">📂 جدید</label>
-<button class="bu" id="bJSON">{} JSON</button>
+<button class="bu" id="bJSON">{}JSON</button>
 <button class="bo" onclick="print()">🖨️</button>
 <button class="br" id="bDel">🗑️</button>
-</div>
-</div>
+</div></div>
 <div id="jDraw" style="display:none;margin-top:12px;border-top:1px solid var(--bd);padding-top:12px"><button class="ba" id="bDL">📥دانلود</button><pre class="jb" id="jPre"></pre></div>
-<div class="dbg" id="dbg" style="display:none"></div>
+<div class="dbg" id="dbg"></div>
 </div>
 <div class="ctrl no-print">
 <div><label>فروشنده:</label><select id="selSeller"><option value="">همه</option></select></div>
@@ -117,7 +111,6 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:#eef2ff}
 <button class="n1" data-t="tPay">💳پرداخت</button>
 <button class="n1" data-t="tData">📋جدول</button>
 </div>
-
 <div id="tCust" class="tp2">
 <div class="cd"><div class="ch"><div class="ct">🎯 فیلتر وضعیت</div></div>
 <div class="chips" id="fCust">
@@ -125,32 +118,28 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:#eef2ff}
 </div></div>
 <div class="kg" id="kCust"></div>
 <div class="cd"><div class="ch"><div class="ct">🧠 یافته‌ها</div></div><div class="ig" id="iCust"></div></div>
-<div class="cd"><div class="ch"><div class="ct">👤 پروفایل هر مشتری</div><span class="cs">کلیک=جزئیات</span></div>
-<input class="sbox" id="inCS" placeholder="🔍جستجوی مشتری...">
-<div id="custBoxes"></div></div>
+<div class="cd"><div class="ch"><div class="ct">👤 پروفایل مشتریان</div><span class="cs">کلیک=جزئیات</span></div>
+<input class="sbox" id="inCS" placeholder="🔍جستجو..."><div id="custBoxes"></div></div>
 <div class="chg">
 <div class="cd cf"><div class="ch"><div class="ct">📈 روند ماهانه</div></div><div class="cb"><canvas id="chCT"></canvas></div></div>
 <div class="cd"><div class="ch"><div class="ct">📊 وضعیت</div></div><div class="cb"><canvas id="chCS"></canvas></div></div>
 <div class="cd"><div class="ch"><div class="ct">🔥 بیشترین</div></div><div class="cb"><canvas id="chCA"></canvas></div></div>
 </div></div>
-
 <div id="tSeller" class="tp2" style="display:none">
 <div class="kg" id="kSel"></div>
-<div class="cd"><div class="ch"><div class="ct">👤 وضعیت فروشندگان</div></div><div id="sellerCards"></div></div>
+<div class="cd"><div class="ch"><div class="ct">👤 فروشندگان</div></div><div id="sellerCards"></div></div>
 <div class="chg">
 <div class="cd cf"><div class="ch"><div class="ct">📈 روند ماهانه</div></div><div class="cb"><canvas id="chSM"></canvas></div></div>
 <div class="cd"><div class="ch"><div class="ct">📊 مقایسه</div></div><div class="cb"><canvas id="chSC"></canvas></div></div>
 <div class="cd"><div class="ch"><div class="ct">👥 مشتریان</div></div><div class="cb"><canvas id="chSS"></canvas></div></div>
 </div></div>
-
 <div id="tProd" class="tp2" style="display:none">
 <div class="cd"><div class="ch"><div class="ct">📦 محصولات</div><div class="chips"><span class="chip ac" data-ps="desc">بیشترین</span><span class="chip" data-ps="asc">کمترین</span></div></div>
 <div class="ps" id="prodCards"></div></div>
 <div class="chg">
-<div class="cd cf"><div class="ch"><div class="ct">📊 مقایسه فروش</div></div><div class="cb"><canvas id="chPS"></canvas></div></div>
+<div class="cd cf"><div class="ch"><div class="ct">📊 فروش</div></div><div class="cb"><canvas id="chPS"></canvas></div></div>
 <div class="cd"><div class="ch"><div class="ct">🏷️ مشتریان</div></div><div class="cb"><canvas id="chPF"></canvas></div></div>
 </div></div>
-
 <div id="tPay" class="tp2" style="display:none">
 <div class="ig" id="iPay"></div>
 <div class="chg">
@@ -158,12 +147,10 @@ tr:nth-child(even) td{background:#fafcff}tr:hover td{background:#eef2ff}
 <div class="cd"><div class="ch"><div class="ct">📅 مدت چک</div></div><div class="cb"><canvas id="chCD"></canvas></div></div>
 </div>
 <div class="cd"><div class="ch"><div class="ct">📋 پرداخت مشتریان</div></div><div class="tw"><table><thead><tr><th>مشتری</th><th>غالب</th><th>نقد</th><th>چک</th><th>مدت</th></tr></thead><tbody id="payTbl"></tbody></table></div></div></div>
-
 <div id="tData" class="tp2" style="display:none">
 <div class="cd"><div class="ch"><div class="ct">📋 داده‌ها</div><div style="display:flex;gap:6px"><input class="sbox" id="inSearch" placeholder="🔍..." style="margin:0;max-width:180px"><button class="be" id="bCSV">CSV</button><button class="ba" id="bEXJ">JSON</button></div></div>
 <div class="tw"><table><thead id="dTH"></thead><tbody id="dTB"></tbody></table></div>
 <div class="pg"><span id="pInfo"></span><div style="display:flex;gap:6px"><button class="bo" id="bPrev">قبلی</button><button class="bo" id="bNext">بعدی</button></div></div></div></div>
-
 </div></div>
 <div class="mo" id="dModal"><div class="mb2"><div style="font-size:2rem;margin-bottom:6px">⚠️</div><h3 style="margin-bottom:8px;color:var(--ro)">حذف</h3><div style="display:flex;gap:8px;margin-top:16px"><button class="br" id="bDelY" style="flex:1;justify-content:center">بله</button><button class="bo" id="bDelN" style="flex:1;justify-content:center">انصراف</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -181,13 +168,26 @@ function pN(v){if(typeof v==='number')return isFinite(v)?v:NaN;if(v==null)return
 function fmt(n,d=0){return(n==null||isNaN(n))?'۰':Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d})}
 function toast(m,t='ok'){try{$('toast').textContent=m;$('toast').className=`toast show ${t}`;setTimeout(()=>{$('toast').className='toast'},3000)}catch{}}
 function sts(s,t){try{$('sDot').className=`dot ${s}`;$('sTxt').textContent=t}catch{}}
+
+// ★★★ نرمال‌سازی فارسی/عربی
+function norm(s){
+    if(!s)return'';
+    return String(s).trim()
+        .replace(/ي/g,'ی').replace(/ك/g,'ک')  // عربی→فارسی
+        .replace(/ة/g,'ه')                    // ة→ه
+        .replace(/\s+/g,' ')                 // فاصله‌های متعدد→یکی
+        .trim();
+}
+
 function isDate(v){if(!v)return false;const s=toEn(String(v)).trim();return/^(13|14)\d{2}[\/\-\.]\d{1,2}([\/\-\.]\d{1,2})?/.test(s)}
 function nDate(v){if(!v)return'';const s=toEn(String(v)).trim();const m=s.match(/^((?:13|14)\d{2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{1,2}))?/);if(m){const y=m[1],mo=m[2].padStart(2,'0'),d=m[3]?m[3].padStart(2,'0'):'';return d?`${y}/${mo}/${d}`:`${y}/${mo}`}return s}
 function dNum(v){const p=nDate(v).split('/');return p.length<2?0:(+p[0]||0)*365+(+p[1]||0)*30+(+p[2]||0)}
 
-// === خواندن فایل ===
+// =========================================================================
+//  ★★★ خواندن فایل و ساخت مدل
+// =========================================================================
 function readFile(f){
-    sts('i','در حال خواندن...');
+    sts('i','خواندن...');
     const r=new FileReader();
     r.onload=e=>{try{
         const b=new Uint8Array(e.target.result);
@@ -195,10 +195,14 @@ function readFile(f){
         DBG('شیت‌ها: '+wb.SheetNames.join(', '));
         const sn=wb.SheetNames[0];
         const raw=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false});
-        DBG('ردیف‌های خام: '+raw.length);
-        for(let i=0;i<Math.min(5,raw.length);i++){
-            DBG('ردیف '+i+': '+JSON.stringify((raw[i]||[]).slice(0,10).map(c=>String(c??'').trim())));
+        DBG('ردیف خام: '+raw.length);
+
+        // نمایش ۴ ردیف اول برای دیباگ
+        for(let i=0;i<Math.min(4,raw.length);i++){
+            const cells=(raw[i]||[]).map(c=>String(c??'').trim());
+            DBG('ردیف'+i+'['+cells.length+']: ['+cells.map((c,j)=>j+':"'+c+'"').join(', ')+']');
         }
+
         processRaw(raw);
         S.fn=f.name;
         renderAll();
@@ -211,90 +215,235 @@ function readFile(f){
     r.readAsArrayBuffer(f);
 }
 
+// ★★★ پردازش اصلی — نقشه‌برداری دقیق ستون‌ها
 function processRaw(raw){
     S.debug=[];
-    DBG('=== شروع پردازش ===');
+    DBG('=== شروع ===');
 
     // ۱. پیدا کردن سطر سربرگ
     let hi=-1;
-    for(let i=0;i<Math.min(20,raw.length);i++){
-        const cells=raw[i].map(c=>String(c??'').trim());
-        const j=cells.join(' ');
-        if(/مبلغ/.test(j)&&(/نام كالا/.test(j)||/رديف/.test(j))){
+    for(let i=0;i<Math.min(15,raw.length);i++){
+        const cells=(raw[i]||[]).map(c=>norm(c));
+        const joined=cells.join(' ');
+        if(/مبلغ/.test(joined)&&/کالا/.test(joined)&&(/ردیف/.test(joined)||/نام/.test(joined))){
             hi=i;
-            DBG('سربرگ در ردیف '+i+': '+cells.filter(c=>c).join(' | '));
+            DBG('★ سربرگ ردیف '+i);
             break;
         }
     }
     if(hi===-1){
-        for(let i=0;i<Math.min(20,raw.length);i++){
-            const cells=raw[i].map(c=>String(c??'').trim());
-            const j=cells.join(' ');
-            if(/مبلغ|قيمت|فروش/.test(j)&&j.split(/\s+/).filter(Boolean).length>=4){
-                hi=i;
-                DBG('سربرگ(تلاش۲) ردیف '+i+': '+cells.filter(c=>c).join(' | '));
-                break;
+        DBG('★ سربرگ پیدا نشد!');
+        // تلاش دوم
+        for(let i=0;i<Math.min(15,raw.length);i++){
+            const j=norm((raw[i]||[]).join(' '));
+            if(/مبلغ|قیمت|فروش/.test(j)&&j.split(/\s+/).filter(Boolean).length>=4){
+                hi=i;DBG('★ سربرگ(تلاش۲) ردیف '+i);break;
             }
         }
     }
-    if(hi===-1){DBG('★سربرگ پیدا نشد!');S.headers=[];S.rows=[];return}
+    if(hi===-1){S.headers=[];S.rows=[];return}
 
-    // ۲. خواندن سربرگ
-    const hCells=raw[hi].map(c=>String(c??'').trim());
-    DBG('خام: ['+hCells.map((c,i)=>i+':"'+c+'"').join(', ')+']');
+    // ۲. ساخت نقشه ستون‌ها از سربرگ
+    const hCells=(raw[hi]||[]).map(c=>String(c??'').trim());
+    DBG('سربرگ خام ['+hCells.length+']: '+hCells.map((c,i)=>i+':"'+c+'"').join(', '));
 
-    const colMap={};
-    hCells.forEach((h,i)=>{if(h&&h!==':')colMap[i]=h});
+    const colMap=buildColMap(hCells);
     DBG('colMap: '+JSON.stringify(colMap));
 
-    // ۳. خواندن داده‌ها
+    // ۳. پیدا کردن اولین سطر داده (بعد از سربرگ و زیرعنوان‌ها)
+    let firstData=hi+1;
+    for(let i=hi+1;i<Math.min(hi+5,raw.length);i++){
+        const cells=(raw[i]||[]).map(c=>norm(c));
+        const j=cells.join(' ');
+        // رد کردن سطر زیرعنوان (کارتن : ظرف)
+        if(/کارتن/.test(j)&&/ظرف/.test(j)){
+            DBG('ردیف '+i+' = زیرعنوان (کارتن:ظرف)');
+            firstData=i+1;
+            continue;
+        }
+        // رد کردن سطر خالی
+        if(cells.filter(c=>c).length<3){
+            DBG('ردیف '+i+' = خالی');
+            firstData=i+1;
+            continue;
+        }
+        break;
+    }
+    DBG('اولین سطر داده: ردیف '+firstData);
+
+    // ۴. خواندن داده‌ها
     const rows=[];
-    for(let i=hi+1;i<raw.length;i++){
-        const cells=raw[i].map(c=>String(c??'').trim());
+    for(let i=firstData;i<raw.length;i++){
+        const cells=(raw[i]||[]).map(c=>String(c??'').trim());
         const ne=cells.filter(c=>c!=='').length;
         if(ne<3)continue;
-        const joined=cells.join(' ');
-        if(/کارتن\s*:\s*ظرف/.test(joined))continue;
-        if(/پرداخت\s+پرداخت/.test(joined))continue;
-        if(/جمع کل|جمع كل/.test(joined))continue;
-        if(/مبلغ.*قيمت|كد كالا.*رديف/.test(joined))continue;
 
+        const joined=norm(cells.join(' '));
+        if(/کارتن.*ظرف/.test(joined))continue;
+        if(/جمع کل|جمع كل/.test(joined))continue;
+        if(/مبلغ.*قیمت.*خالص|کد کالا.*ردیف/.test(joined))continue;
+
+        // ★ استخراج بر اساس colMap
         const obj={};
-        for(const[idx,name]of Object.entries(colMap)){
-            obj[name]=cells[idx]||'';
+        for(const[field,idx] of Object.entries(colMap)){
+            obj[field]=(idx>=0&&idx<cells.length)?cells[idx]:'';
         }
-        // بررسی حداقل مبلغ عددی
-        const av=obj['مبلغ']||'';
-        if(!av||isNaN(pN(av)))continue;
+
+        // بررسی حداقل: مبلغ عددی
+        if(!obj['مبلغ']||isNaN(pN(obj['مبلغ'])))continue;
+
+        // ★ استخراج فیلدهای ۳تایی (کارتن : ظرف)
+        extractTripleFields(cells,obj);
+
         rows.push(obj);
     }
 
-    S.headers=Object.values(colMap);
+    S.headers=Object.keys(colMap);
+    // اضافه کردن فیلدهای استخراج شده
+    const extra=['خالص خرید کارتن','خالص خرید ظرف','تعداد برگشتی کارتن','تعداد برگشتی ظرف','تعداد خرید کارتن','تعداد خرید ظرف'];
+    extra.forEach(e=>{if(!S.headers.includes(e))S.headers.push(e)});
     S.rows=rows;
     DBG('ستون‌ها: '+S.headers.join(' | '));
     DBG('ردیف‌ها: '+rows.length);
     if(rows.length>0){
-        DBG('--- نمونه ردیف۱ ---');
+        DBG('--- نمونه ردیف ۱ ---');
         S.headers.forEach(h=>DBG('  '+h+' = "'+rows[0][h]+'"'));
     }
-    DBG('=== پایان پردازش ===');
+    DBG('=== پایان ===');
 }
 
-// === ساخت نقشه‌ها ===
+// ★★★ ساخت نقشه ستون‌ها — تطبیق دقیق با نرمال‌سازی
+function buildColMap(hCells){
+    const cm={};
+
+    // ★ تطبیق هر سلول سربرگ با نام فیلد
+    hCells.forEach((h,i)=>{
+        const nh=norm(h);
+        if(!nh||nh===':')return;
+
+        // مبلغ
+        if(nh==='مبلغ'&&!cm['مبلغ']){cm['مبلغ']=i;return}
+        // قیمت
+        if(nh==='قیمت'&&!cm['قیمت']){cm['قیمت']=i;return}
+        // مدت پرداخت
+        if(/مدت\s*پرداخت/.test(nh)&&!cm['مدت پرداخت']){cm['مدت پرداخت']=i;return}
+        // نوع پرداخت
+        if(/نوع\s*پرداخت/.test(nh)&&!cm['نوع پرداخت']){cm['نوع پرداخت']=i;return}
+        // انبار
+        if(nh==='انبار'&&!cm['انبار']){cm['انبار']=i;return}
+        // دفتر فروش
+        if(/دفتر/.test(nh)&&!cm['دفتر فروش']){cm['دفتر فروش']=i;return}
+        // نام فروشنده
+        if(/فروشنده/.test(nh)&&!cm['نام فروشنده']){cm['نام فروشنده']=i;return}
+        // تاریخ فاکتور
+        if(/تاریخ|تاريخ/.test(nh)&&!cm['تاریخ فاکتور']){cm['تاریخ فاکتور']=i;return}
+        // شماره فاکتور
+        if(/شماره/.test(nh)&&!cm['شماره فاکتور']){cm['شماره فاکتور']=i;return}
+        // نام کالا
+        if(/نام\s*کالا/.test(nh)&&!cm['نام کالا']){cm['نام کالا']=i;return}
+        // کد کالا
+        if(/کد\s*کالا/.test(nh)&&!cm['کد کالا']){cm['کد کالا']=i;return}
+        // نام فروشگاه
+        if(/نام\s*فروشگاه/.test(nh)&&!cm['نام فروشگاه']){cm['نام فروشگاه']=i;return}
+        // نام مشتری
+        if(/نام\s*مشتری/.test(nh)&&!cm['نام مشتری']){cm['نام مشتری']=i;return}
+        // کد مشتری
+        if(/کد\s*مشتری/.test(nh)&&!cm['کد مشتری']){cm['کد مشتری']=i;return}
+        // ردیف
+        if(nh==='ردیف'&&!cm['ردیف']){cm['ردیف']=i;return}
+        // خالص خرید / تعداد برگشتی / تعداد خرید → اینها سرگروه ۳تایی هستند
+        if(/خالص/.test(nh)&&!cm['_خالص_شروع']){cm['_خالص_شروع']=i;return}
+        if(/برگشتی/.test(nh)&&!cm['_برگشتی_شروع']){cm['_برگشتی_شروع']=i;return}
+        if(/تعداد\s*خرید/.test(nh)&&!cm['_خرید_شروع']){cm['_خرید_شروع']=i;return}
+    });
+
+    // ★ اگر سربرگ‌ها تطبیق نخوردن، از موقعیت حدس بزن
+    if(!cm['مبلغ']&&!cm['قیمت']){
+        DBG('★ سربرگ تطبیق نخورد — حدس موقعیت');
+        return guessColMap(hCells);
+    }
+
+    return cm;
+}
+
+// ★ حدس موقعیت بر اساس ترتیب ثابت گزارش 4065
+function guessColMap(hCells){
+    // ترتیب ثابت گزارش 4065 (از نمونه کاربر):
+    // 0:مبلغ 1:قیمت | 2-4:خالص(کارتن:ظرف) | 5-7:برگشتی(کارتن:ظرف) | 8-10:خرید(کارتن:ظرف) |
+    // 11:مدت 12:پرداخت 13:انبار 14:دفتر 15:فروشنده 16:تاریخ 17:شماره 18:کالا 19:کدکالا 20:فروشگاه 21:مشتری 22:کدمشتری 23:ردیف
+    const n=hCells.length;
+    DBG('guessColMap: '+n+' ستون');
+
+    // بررسی بر اساس محتوای واقعی سربرگ
+    const cm={};
+    // ابتدا موقعیت‌های ثابت رو بذار
+    if(n>=24){
+        cm['مبلغ']=0;cm['قیمت']=1;
+        cm['_خالص_شروع']=2;cm['_برگشتی_شروع']=5;cm['_خرید_شروع']=8;
+        cm['مدت پرداخت']=11;cm['نوع پرداخت']=12;
+        cm['انبار']=13;cm['دفتر فروش']=14;cm['نام فروشنده']=15;
+        cm['تاریخ فاکتور']=16;cm['شماره فاکتور']=17;
+        cm['نام کالا']=18;cm['کد کالا']=19;
+        cm['نام فروشگاه']=20;cm['نام مشتری']=21;cm['کد مشتری']=22;cm['ردیف']=23;
+    }else if(n>=18){
+        // فرمت فشرده‌تر (بدون ستون‌های جداگانه کارتن:ظرف)
+        cm['مبلغ']=0;cm['قیمت']=1;
+        cm['مدت پرداخت']=2;cm['نوع پرداخت']=3;
+        cm['انبار']=4;cm['دفتر فروش']=5;cm['نام فروشنده']=6;
+        cm['تاریخ فاکتور']=7;cm['شماره فاکتور']=8;
+        cm['نام کالا']=9;cm['کد کالا']=10;
+        cm['نام فروشگاه']=11;cm['نام مشتری']=12;cm['کد مشتری']=13;cm['ردیف']=14;
+    }
+    return cm;
+}
+
+// ★★★ استخراج فیلدهای ۳تایی (کارتن : ظرف)
+function extractTripleFields(cells,obj){
+    const cm=obj._colMap||{};
+
+    // خالص خرید: ستون شروع → [کارتن, :, ظرف]
+    const netStart=obj._خالص_شروع;
+    if(netStart!==undefined&&netStart>=0){
+        obj['خالص خرید کارتن']=cells[netStart]||'0';
+        obj['خالص خرید ظرف']=cells[netStart+2]||'0';
+    }
+    const retStart=obj._برگشتی_شروع;
+    if(retStart!==undefined&&retStart>=0){
+        obj['تعداد برگشتی کارتن']=cells[retStart]||'0';
+        obj['تعداد برگشتی ظرف']=cells[retStart+2]||'0';
+    }
+    const buyStart=obj._خرید_شروع;
+    if(buyStart!==undefined&&buyStart>=0){
+        obj['تعداد خرید کارتن']=cells[buyStart]||'0';
+        obj['تعداد خرید ظرف']=cells[buyStart+2]||'0';
+    }
+
+    // حذف فیلدهای کمکی
+    delete obj._خالص_شروع;
+    delete obj._برگشتی_شروع;
+    delete obj._خرید_شروع;
+}
+
+// =========================================================================
+//  ★★★ ساخت نقشه‌های تحلیلی
+// =========================================================================
 function buildMaps(){
     const h=S.headers;
-    const cCol=h.find(x=>/نام مشتري/.test(x))||'';
-    const sCol=h.find(x=>/فروشنده/.test(x))||'';
-    const pCol=h.find(x=>/نام كالا/.test(x))||'';
-    const payCol=h.find(x=>/نوع پرداخت/.test(x))||'';
-    const durCol=h.find(x=>/مدت پرداخت/.test(x))||'';
-    const storeCol=h.find(x=>/فروشگاه/.test(x))||'';
-    const dCol=h.find(x=>/تاريخ/.test(x))||'';
-    const aCol=h.find(x=>/^مبلغ$/.test(x))||h.find(x=>/مبلغ/.test(x))||'';
-    const prCol=h.find(x=>/^قيمت$/.test(x))||h.find(x=>/قيمت/.test(x))||'';
+    const f=(re)=>h.find(x=>re.test(norm(x)))||'';
+    const cCol=f(/نام مشتری/);
+    const sCol=f(/فروشنده/);
+    const pCol=f(/نام کالا/);
+    const payCol=f(/نوع پرداخت/);
+    const durCol=f(/مدت پرداخت/);
+    const storeCol=f(/فروشگاه/);
+    const dCol=f(/تاریخ/);
+    const aCol=f(/^مبلغ$/);
+    const prCol=f(/^قیمت$/);
+    const codeCol=f(/کد مشتری/);
 
     const cm={},sm={},pm={};
     const pmt={نقد:0,چک:0};
+    const allChk=[];
 
     S.rows.forEach(r=>{
         const cn=r[cCol]||'—';if(cn==='—'||!cn)return;
@@ -308,34 +457,37 @@ function buildMaps(){
         const price=pN(r[prCol])||0;
         const mk=date.slice(0,7);
 
+        // مشتری
         if(!cm[cn])cm[cn]={name:cn,store,code:'',orders:[],total:0,prods:{},pays:{},sels:{},chkDur:[],lastD:'',firstD:'',monthly:{}};
         const c=cm[cn];
         c.orders.push({amount,date,prod,pay,seller,price,dur});
         c.total+=amount;
         if(!c.prods[prod])c.prods[prod]={n:0,s:0};c.prods[prod].n++;c.prods[prod].s+=amount;
         c.pays[pay]=(c.pays[pay]||0)+1;
-        if(pay==='چک'&&dur>0)c.chkDur.push(dur);
+        if(pay==='چک'&&dur>0){c.chkDur.push(dur);allChk.push(dur)}
         c.sels[seller]=(c.sels[seller]||0)+1;
         if(date>c.lastD)c.lastD=date;
         if(!c.firstD||date<c.firstD)c.firstD=date;
         if(mk)c.monthly[mk]=(c.monthly[mk]||0)+amount;
-        // کد مشتری
-        const codeCol=h.find(x=>/كد مشتري/.test(x));
         if(codeCol&&r[codeCol]&&r[codeCol]!=='—')c.code=r[codeCol];
 
+        // فروشنده
         if(!sm[seller])sm[seller]={name:seller,orders:0,sum:0,custs:new Set(),monthly:{}};
         sm[seller].orders++;sm[seller].sum+=amount;
         sm[seller].custs.add(cn);
         if(mk)sm[seller].monthly[mk]=(sm[seller].monthly[mk]||0)+amount;
 
+        // محصول
         if(!pm[prod])pm[prod]={name:prod,orders:0,sum:0,custs:new Set(),prices:[]};
         pm[prod].orders++;pm[prod].sum+=amount;
         pm[prod].custs.add(cn);
         if(price>0)pm[prod].prices.push(price);
 
+        // پرداخت
         if(pay==='نقد')pmt.نقد++;else if(pay==='چک')pmt.چک++;
     });
 
+    // محاسبات مشتری
     const custs=Object.values(cm);
     const allD=custs.map(c=>dNum(c.lastD)).filter(d=>d>0);
     const nowD=allD.length?Math.max(...allD):0;
@@ -370,7 +522,7 @@ function buildMaps(){
         s.custArr=[...s.custs];
     });
 
-    return{custs,sellers:Object.values(sm).sort((a,b)=>b.sum-a.sum),prods:Object.values(pm).sort((a,b)=>b.sum-a.sum),pmt,cCol,sCol,pCol,payCol,durCol,storeCol,dCol,aCol,prCol};
+    return{custs,sellers:Object.values(sm).sort((a,b)=>b.sum-a.sum),prods:Object.values(pm).sort((a,b)=>b.sum-a.sum),pmt,allChk,cCol,sCol,pCol,payCol,durCol,storeCol,dCol,aCol,prCol};
 }
 
 // === رندر کلی ===
@@ -384,9 +536,9 @@ function renderAll(){
 
 function populateFilters(){
     const bm=buildMaps();if(!bm)return;
-    try{$('selSeller').innerHTML='<option value="">همه فروشندگان</option>'+bm.sellers.map(s=>`<option>${s.name}</option>`).join('')}catch{}
-    try{$('selCust').innerHTML='<option value="">همه مشتریان</option>'+bm.custs.map(c=>`<option>${c.name}</option>`).join('')}catch{}
-    try{$('selProd').innerHTML='<option value="">همه محصولات</option>'+bm.prods.map(p=>`<option>${p.name}</option>`).join('')}catch{}
+    try{$('selSeller').innerHTML='<option value="">همه</option>'+bm.sellers.map(s=>`<option>${s.name}</option>`).join('')}catch{}
+    try{$('selCust').innerHTML='<option value="">همه</option>'+bm.custs.map(c=>`<option>${c.name}</option>`).join('')}catch{}
+    try{$('selProd').innerHTML='<option value="">همه</option>'+bm.prods.map(p=>`<option>${p.name}</option>`).join('')}catch{}
 }
 
 // === مشتریان ===
@@ -459,10 +611,9 @@ function renderProducts(){
 
 // === پرداخت ===
 function renderPayments(){
-    const bm=buildMaps();if(!bm)return;const{custs,pmt}=bm;
+    const bm=buildMaps();if(!bm)return;const{custs,pmt,allChk}=bm;
     const total=(pmt.نقد||0)+(pmt.چک||0)||1;const cashP=Math.round((pmt.نقد||0)/total*100);
     const ins=[{c:'if2',i:'💳',t:`${cashP}%نقدی`,d:`${pmt.نقد||0}نقد|${pmt.چک||0}چک`}];
-    const allChk=[];S.rows.forEach(r=>{if(r[bm.payCol]==='چک'){const d=pN(r[bm.durCol]);if(d>0)allChk.push(d)}});
     if(allChk.length)ins.push({c:'iw',i:'📅',t:`میانگین:${fmt(Math.round(allChk.reduce((a,b)=>a+b,0)/allChk.length))}روز`,d:`${fmt(Math.min(...allChk))}تا${fmt(Math.max(...allChk))}`});
     const co=custs.filter(c=>c.cashOnly);const ch=custs.filter(c=>c.chkOnly);
     if(co.length)ins.push({c:'iu',i:'💵',t:`${co.length}فقط نقدی`,d:co.slice(0,3).map(c=>c.name).join('، ')});
@@ -476,13 +627,14 @@ function renderPayments(){
 // === جدول ===
 function renderDataTable(){
     const q=($('inSearch')?.value||'').trim().toLowerCase();
-    $('dTH').innerHTML=`<tr><th>#</th>${S.headers.map(h=>`<th onclick="sortT('${h.replace(/'/g,"\\'")}')">${h}${TS.sc===h?(TS.sa?'▲':'▼'):''}</th>`).join('')}<th>حذف</th></tr>`;
+    $('dTH').innerHTML=`<tr><th>#</th>${S.headers.filter(h=>!h.startsWith('_')).map(h=>`<th onclick="sortT('${h.replace(/'/g,"\\'")}')">${h}${TS.sc===h?(TS.sa?'▲':'▼'):''}</th>`).join('')}<th>حذف</th></tr>`;
     let idx=S.rows.map((r,i)=>({r,i}));
     if(q)idx=idx.filter(({r})=>S.headers.some(h=>String(r[h]||'').toLowerCase().includes(q)));
     if(TS.sc){const col=TS.sc,d=TS.sa?1:-1;idx.sort((a,b)=>{const na=pN(a.r[col]),nb=pN(b.r[col]);if(!isNaN(na)&&!isNaN(nb))return(na-nb)*d;return String(a.r[col]||'').localeCompare(String(b.r[col]||''),'fa')*d})}
     const tot=idx.length,mx=Math.max(1,Math.ceil(tot/TS.ps));if(TS.p>mx)TS.p=mx;
     const st=(TS.p-1)*TS.ps,it=idx.slice(st,st+TS.ps);
-    $('dTB').innerHTML=it.map(({r,i},j)=>`<tr><td>${fmt(st+j+1)}</td>${S.headers.map(h=>{const v=r[h];const n=pN(v);return`<td>${!isNaN(n)&&v!==''?fmt(n):v||'—'}</td>`}).join('')}<td><button class="br" style="padding:3px 7px;font-size:.7rem" onclick="delR(${i})">🗑️</button></td></tr>`).join('');
+    const visH=S.headers.filter(h=>!h.startsWith('_'));
+    $('dTB').innerHTML=it.map(({r,i},j)=>`<tr><td>${fmt(st+j+1)}</td>${visH.map(h=>{const v=r[h];const n=pN(v);return`<td>${!isNaN(n)&&v!==''?fmt(n):v||'—'}</td>`}).join('')}<td><button class="br" style="padding:3px 7px;font-size:.7rem" onclick="delR(${i})">🗑️</button></td></tr>`).join('');
     $('pInfo').textContent=`${fmt(tot?st+1:0)}تا${fmt(Math.min(tot,st+TS.ps))}از${fmt(tot)}(${TS.p}/${mx})`;
     try{$('bPrev').disabled=TS.p<=1;$('bNext').disabled=TS.p>=mx}catch{}
 }
@@ -491,8 +643,8 @@ window.delR=function(i){S.rows.splice(i,1);renderAll();save();toast('🗑️حذ
 function dC(k){if(CH[k]){try{CH[k].destroy()}catch{}CH[k]=null}}
 function swTab(id){document.querySelectorAll('.tp2').forEach(e=>e.style.display='none');document.querySelectorAll('.n1').forEach(b=>b.classList.toggle('ac',b.dataset.t===id));$(id).style.display='block'}
 
-function save(){try{localStorage.setItem('BI9',JSON.stringify({fn:S.fn,headers:S.headers,rows:S.rows.slice(0,5000)}))}catch{}if(S.rows.length)sts('s',`✅${fmt(S.rows.length)}`)}
-function load(){try{const r=localStorage.getItem('BI9');if(r){const d=JSON.parse(r);if(d.rows?.length){S.fn=d.fn;S.headers=d.headers;S.rows=d.rows;renderAll();sts('s',`✅بازیابی${fmt(d.rows.length)}`)}}}catch{}}
+function save(){try{localStorage.setItem('BI10',JSON.stringify({fn:S.fn,headers:S.headers,rows:S.rows.slice(0,5000)}))}catch{}if(S.rows.length)sts('s',`✅${fmt(S.rows.length)}`)}
+function load(){try{const r=localStorage.getItem('BI10');if(r){const d=JSON.parse(r);if(d.rows?.length){S.fn=d.fn;S.headers=d.headers;S.rows=d.rows;renderAll();sts('s',`✅بازیابی${fmt(d.rows.length)}`)}}}catch{}}
 
 // === رویدادها ===
 document.addEventListener('input',e=>{if(e.target.id==='inCS'){CS=e.target.value.trim();renderCustomers()}if(e.target.id==='inSearch'){TS.p=1;renderDataTable()}});
@@ -502,11 +654,8 @@ document.addEventListener('click',e=>{
     const ps=e.target.closest('[data-ps]');if(ps){PS=ps.dataset.ps;document.querySelectorAll('[data-ps]').forEach(c=>c.classList.toggle('ac',c===ps));renderProducts()}
 });
 
-// ★★★ راه‌اندازی — سازگار با موبایل
 window.addEventListener('DOMContentLoaded',()=>{
     load();
-
-    // ★ آپلود فایل - مستقیم از input (بدون click مصنوعی)
     const fileIn=$('fileIn');
     fileIn.addEventListener('change',e=>{
         if(e.target.files&&e.target.files[0]){
@@ -514,24 +663,20 @@ window.addEventListener('DOMContentLoaded',()=>{
             e.target.value='';
         }
     });
-
-    // drag & drop برای دسکتاپ
     const dz=$('dropZone');
     dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='#4f46e5'});
     dz.addEventListener('dragleave',()=>{dz.style.borderColor='#94a3b8'});
     dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='#94a3b8';if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])});
-
-    // بقیه رویدادها
     document.querySelectorAll('.n1').forEach(b=>b.addEventListener('click',()=>swTab(b.dataset.t)));
     $('bJSON').addEventListener('click',()=>{const d=$('jDraw');d.style.display=d.style.display==='none'?'block':'none';if(d.style.display==='block')$('jPre').textContent=JSON.stringify({fn:S.fn,rc:S.rows.length,headers:S.headers,sample:S.rows.slice(0,50)},null,2)});
     $('bDL').addEventListener('click',()=>{const b=new Blob([JSON.stringify({fn:S.fn,headers:S.headers,rows:S.rows},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.json';a.click()});
-    $('bCSV').addEventListener('click',()=>{let c='\uFEFF'+S.headers.join(',')+'\n';S.rows.forEach(r=>{c+=S.headers.map(h=>`"${String(r[h]||'').replace(/"/g,'""')}"`).join(',')+'\n'});const b=new Blob([c],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.csv';a.click()});
+    $('bCSV').addEventListener('click',()=>{let c='\uFEFF'+S.headers.filter(h=>!h.startsWith('_')).join(',')+'\n';S.rows.forEach(r=>{c+=S.headers.filter(h=>!h.startsWith('_')).map(h=>`"${String(r[h]||'').replace(/"/g,'""')}"`).join(',')+'\n'});const b=new Blob([c],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.csv';a.click()});
     $('bEXJ').addEventListener('click',()=>{const b=new Blob([JSON.stringify({fn:S.fn,rows:S.rows},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.json';a.click()});
     $('bPrev').addEventListener('click',()=>{if(TS.p>1){TS.p--;renderDataTable()}});
     $('bNext').addEventListener('click',()=>{TS.p++;renderDataTable()});
     $('bDel').addEventListener('click',()=>{$('dModal').style.display='flex'});
     $('bDelN').addEventListener('click',()=>{$('dModal').style.display='none'});
-    $('bDelY').addEventListener('click',()=>{S={fn:'',headers:[],rows:[],debug:[]};FC='all';CS='';TS={p:1,ps:100,sc:null,sa:true};try{localStorage.removeItem('BI9')}catch{}Object.keys(CH).forEach(dC);$('app').style.display='none';$('dropZone').style.display='block';$('dModal').style.display='none';toast('🗑️حذف شد')});
+    $('bDelY').addEventListener('click',()=>{S={fn:'',headers:[],rows:[],debug:[]};FC='all';CS='';TS={p:1,ps:100,sc:null,sa:true};try{localStorage.removeItem('BI10')}catch{}Object.keys(CH).forEach(dC);$('app').style.display='none';$('dropZone').style.display='block';$('dModal').style.display='none';toast('🗑️حذف شد')});
 });
 </script>
 </body>
