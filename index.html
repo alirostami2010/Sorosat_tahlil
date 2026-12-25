@@ -86,6 +86,9 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
           <span style="font-size:.78rem;color:#64748b">نام مشتری و آخرین روز خریدِ همین فهرست فیلترشده کپی می‌شود.</span>
         </div>
         <div class="grid ctrl np">
+          <label>آخرین فروشنده
+            <select id="fLastSeller"><option value="">همه فروشندگان</option></select>
+          </label>
           <label>ترتیب نمایش
             <select id="sortCust">
               <option value="total">بیشترین مبلغ خرید</option>
@@ -126,7 +129,7 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
       <div class="grid" id="kPay"></div>
       <div class="charts">
         <div class="cd"><h3>فاکتورهای نقد و چک</h3><div class="cb"><canvas id="m1"></canvas></div></div>
-        <div class="cd"><h3>مدت چک (روز)</h3><div class="="cb"><canvas id="m2"></canvas></div></div>
+        <div class="cd"><h3>مدت چک (روز)</h3><div class="cb"><canvas id="m2"></canvas></div></div>
       </div>
       <div class="cd"><div class="tw"><table><thead><tr><th>مشتری</th><th>نقد</th><th>چک</th><th>میانگین مدت چک</th></tr></thead><tbody id="payBody"></tbody></table></div></div>
     </section>
@@ -145,7 +148,7 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
 <script>
 const $=id=>document.getElementById(id);
 const KEY='BI11';
-const INACTIVE_FROM=30, INACTIVE_TO=40; // بالای ۴۰ روز = متوقف
+const INACTIVE_FROM=30, INACTIVE_TO=40;
 const COLORS=['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#64748b'];
 const FIELDS=['مبلغ','قیمت','خالص کارتن','خالص ظرف','برگشتی کارتن','برگشتی ظرف','خرید کارتن','خرید ظرف','مدت پرداخت','نوع پرداخت','انبار','دفتر فروش','نام فروشنده','تاریخ فاکتور','شماره فاکتور','نام کالا','کد کالا','نام فروشگاه','نام مشتری','کد مشتری','ردیف'];
 let S={fn:'',rows:[]},charts={},tab='cust',chip='all',order='desc',page=1,sortCol='',sortAsc=true;
@@ -205,7 +208,6 @@ function parse(raw){
     'شماره فاکتور':find(/شماره/),'نام کالا':find(/نام کالا/),'کد کالا':find(/کد کالا/),'نام فروشگاه':find(/فروشگاه/),
     'نام مشتری':find(/نام مشتری/),'کد مشتری':find(/کد مشتری/),'ردیف':find(/^ردیف$/)
   };
-  // ستون‌های سه‌تایی: کارتن : ظرف
   [['خالص',/خالص/],['برگشتی',/برگشتی/],['خرید',/^تعداد خرید/]].forEach(([name,re])=>{
     const i=find(re);
     col[name+' کارتن']=i;
@@ -222,6 +224,14 @@ function parse(raw){
 }
 
 // ---------- فیلترها ----------
+function lastSellerByCust(){
+  const dates={},map={};
+  S.rows.forEach(r=>{
+    const d=nDate(r['تاریخ فاکتور']),k=custKey(r);
+    if(d&&d>(dates[k]||'')){dates[k]=d;map[k]=sellerOf(r);}
+  });
+  return map;
+}
 function fillFilters(reset){
   const set=(id,pairs)=>{
     const old=reset?'':$(id).value;
@@ -233,6 +243,7 @@ function fillFilters(reset){
   set('fCust',S.rows.map(r=>[custKey(r),r['نام مشتری']]));
   set('fProd',S.rows.map(r=>[r['نام کالا'],r['نام کالا']]));
   set('fPay',S.rows.map(r=>[payOf(r),payOf(r)]));
+  set('fLastSeller',Object.values(lastSellerByCust()).map(s=>[s,s]));
 }
 function filtered(){
   const s=$('fSeller').value,c=$('fCust').value,p=$('fProd').value,y=$('fPay').value;
@@ -243,12 +254,12 @@ function filtered(){
 function analyze(rows){
   const C={},V={},P={},lastBuy={};
   let last='';
-  // آخرین خرید هر مشتری از کل داده‌ها (مستقل از فیلترها)
   S.rows.forEach(r=>{
     const d=nDate(r['تاریخ فاکتور']),k=custKey(r);
     if(d>last)last=d;
     if(d>(lastBuy[k]||''))lastBuy[k]=d;
   });
+  const lastSellerMap=lastSellerByCust();
   rows.forEach(r=>{
     const amount=num(r['مبلغ'])||0,date=nDate(r['تاریخ فاکتور']),m=date.slice(0,7);
     const key=custKey(r),seller=sellerOf(r),prod=r['نام کالا'];
@@ -279,10 +290,9 @@ function analyze(rows){
     c.gap=days.length>1?Math.round((days[days.length-1]-days[0])/(days.length-1)):0;
     c.last=lastBuy[c.key]||'';
     c.since=c.last?dayNum(last)-dayNum(c.last):0;
-    c.lastSeller=list[list.length-1].seller;
+    c.lastSeller=lastSellerMap[c.key]||list[list.length-1].seller;
     c.st=c.since>INACTIVE_TO?'stopped':c.since>=INACTIVE_FROM?'inactive':'active';
 
-    // روند: ماه‌های بدون خرید هم حساب می‌شوند؛ ماه ناقص آخر حذف می‌شود
     const months=Object.keys(c.monthly).sort(),series=[];
     if(months.length){
       const end=monthNum(last.slice(0,7))-(Number(last.slice(8))<20?1:0);
@@ -329,7 +339,8 @@ const card=(title,value,sub='')=>`<div class="k">${title}<b>${value}</b>${sub}</
 function getFilteredCustList(){
   const {custs}=analyze(filtered());
   const q=norm($('qCust').value);
-  const list=custs.filter(c=>CHIPS[chip][1](c)&&c.name.includes(q));
+  const ls=$('fLastSeller').value;
+  const list=custs.filter(c=>CHIPS[chip][1](c)&&c.name.includes(q)&&(!ls||c.lastSeller===ls));
   const mode=$('sortCust').value;
   if(mode==='idleDesc')list.sort((a,b)=>b.since-a.since||b.total-a.total);
   if(mode==='idleAsc')list.sort((a,b)=>a.since-b.since||b.total-a.total);
@@ -339,15 +350,17 @@ function getFilteredCustList(){
 async function copyFilteredCustomers(){
   const list=getFilteredCustList();
   if(!list.length){toast('⚠️ موردی برای کپی وجود ندارد');return}
-  const fSeller=$('fSeller').value, fProd=$('fProd').value, fPay=$('fPay').value;
+  const fSeller=$('fSeller').value, fProd=$('fProd').value, fPay=$('fPay').value, fLastSeller=$('fLastSeller').value;
   const lines=[];
   lines.push(`📊 ${CHIPS[chip][0]}`);
   if(fSeller)lines.push(`فروشنده: ${fSeller}`);
+  if(fLastSeller)lines.push(`آخرین فروشنده: ${fLastSeller}`);
   if(fProd)lines.push(`محصول: ${fProd}`);
   if(fPay)lines.push(`پرداخت: ${fPay}`);
   lines.push(`تعداد: ${fmt(list.length)} مشتری`);
   lines.push('');
   list.forEach((c,i)=>{
+    if(i>0)lines.push('----------------');
     lines.push(`${fmt(i+1)}. ${c.name} — آخرین خرید: ${c.last||'—'} — ${fmt(c.since)} روز بدون خرید — ${ST[c.st]}`);
   });
   const text=lines.join('\n');
@@ -383,7 +396,8 @@ const views={
   cust({custs}){
     $('chips').innerHTML=Object.entries(CHIPS).map(([k,[t]])=>`<button class="chip ${k===chip?'on':''}" data-chip="${k}">${t}</button>`).join('');
     const q=norm($('qCust').value);
-    const list=custs.filter(c=>CHIPS[chip][1](c)&&c.name.includes(q));
+    const ls=$('fLastSeller').value;
+    const list=custs.filter(c=>CHIPS[chip][1](c)&&c.name.includes(q)&&(!ls||c.lastSeller===ls));
     const mode=$('sortCust').value;
     if(mode==='idleDesc')list.sort((a,b)=>b.since-a.since||b.total-a.total);
     if(mode==='idleAsc')list.sort((a,b)=>a.since-b.since||b.total-a.total);
@@ -506,6 +520,7 @@ $('drop').ondragover=e=>e.preventDefault();
 $('drop').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])};
 ['fSeller','fCust','fProd','fPay'].forEach(id=>$(id).onchange=()=>{page=1;render()});
 $('sortCust').onchange=render;
+$('fLastSeller').onchange=render;
 $('bCopy').onclick=copyFilteredCustomers;
 $('qCust').oninput=render;
 $('qData').oninput=()=>{page=1;render()};
