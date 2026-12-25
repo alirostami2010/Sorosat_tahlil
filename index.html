@@ -25,10 +25,12 @@ h3{font-size:.95rem;margin-bottom:8px}
 .ctrl select{width:100%}
 .k{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;font-size:.78rem;min-width:0}
 .k b{display:block;font-size:1.05rem}
-.chip{border:1px solid #cbd5e1;border-radius:99px;padding:3px 11px;font-size:.76rem;cursor:pointer;background:#fff}
+.chip{border:1px solid #cbd5e1;border-radius:99px;padding:3px 11px;font-size:.76rem;cursor:pointer;background:#fff;font-family:inherit}
 .on{background:#4f46e5!important;color:#fff!important}
 .tabs .btn{flex:1}
 .cust{border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px}
+.cust.inactive{background:#fffbeb}
+.cust.stopped{background:#fef2f2}
 .cust summary{padding:10px;cursor:pointer;font-size:.82rem}
 .cust .grid{padding:0 10px;margin-bottom:10px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
@@ -79,11 +81,20 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
       <div class="grid" id="kCust"></div>
       <div class="grid" id="insights"></div>
       <div class="cd"><h3>پروفایل مشتریان</h3>
-        <input id="qCust" placeholder="🔍 جستجوی مشتری" style="width:100%;margin-bottom:8px">
+        <div class="grid ctrl np">
+          <label>ترتیب نمایش
+            <select id="sortCust">
+              <option value="total">بیشترین مبلغ خرید</option>
+              <option value="idleDesc">روزهای عدم خرید: بیشترین به کمترین</option>
+              <option value="idleAsc">روزهای عدم خرید: کمترین به بیشترین</option>
+            </select>
+          </label>
+          <label>جستجو<input id="qCust" placeholder="🔍 نام مشتری" style="width:100%"></label>
+        </div>
         <div id="custList"></div>
       </div>
       <div class="charts">
-        <div class="cd"><h3>روند ماهانه ۸ مشتری برتر</h3><div class="cb"><canvas id="c1"></canvas></div></div>
+        <div class="cd"><h3>روند ماهانه ۸ مشتری اول فهرست</h3><div class="cb"><canvas id="c1"></canvas></div></div>
         <div class="cd"><h3>وضعیت مشتریان</h3><div class="cb"><canvas id="c2"></canvas></div></div>
         <div class="cd"><h3>بیشترین تعداد فاکتور</h3><div class="cb"><canvas id="c3"></canvas></div></div>
       </div>
@@ -130,6 +141,7 @@ pre{direction:ltr;text-align:left;background:#0f172a;color:#86efac;padding:10px;
 <script>
 const $=id=>document.getElementById(id);
 const KEY='BI11';
+const INACTIVE_FROM=30, INACTIVE_TO=40; // بالای ۴۰ روز = متوقف
 const COLORS=['#4f46e5','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#64748b'];
 const FIELDS=['مبلغ','قیمت','خالص کارتن','خالص ظرف','برگشتی کارتن','برگشتی ظرف','خرید کارتن','خرید ظرف','مدت پرداخت','نوع پرداخت','انبار','دفتر فروش','نام فروشنده','تاریخ فاکتور','شماره فاکتور','نام کالا','کد کالا','نام فروشگاه','نام مشتری','کد مشتری','ردیف'];
 let S={fn:'',rows:[]},charts={},tab='cust',chip='all',order='desc',page=1,sortCol='',sortAsc=true;
@@ -225,9 +237,14 @@ function filtered(){
 
 // ---------- تحلیل ----------
 function analyze(rows){
-  const C={},V={},P={};
-  const dates=S.rows.map(r=>nDate(r['تاریخ فاکتور'])).filter(Boolean).sort();
-  const last=dates[dates.length-1]||'';
+  const C={},V={},P={},lastBuy={};
+  let last='';
+  // آخرین خرید هر مشتری از کل داده‌ها (مستقل از فیلترها)
+  S.rows.forEach(r=>{
+    const d=nDate(r['تاریخ فاکتور']),k=custKey(r);
+    if(d>last)last=d;
+    if(d>(lastBuy[k]||''))lastBuy[k]=d;
+  });
   rows.forEach(r=>{
     const amount=num(r['مبلغ'])||0,date=nDate(r['تاریخ فاکتور']),m=date.slice(0,7);
     const key=custKey(r),seller=sellerOf(r),prod=r['نام کالا'];
@@ -256,11 +273,10 @@ function analyze(rows){
     c.mean=c.total/c.count;
     const days=[...new Set(list.map(x=>dayNum(x.date)).filter(Boolean))];
     c.gap=days.length>1?Math.round((days[days.length-1]-days[0])/(days.length-1)):0;
-    c.last=list[list.length-1].date;
+    c.last=lastBuy[c.key]||'';
     c.since=c.last?dayNum(last)-dayNum(c.last):0;
     c.lastSeller=list[list.length-1].seller;
-    const g=c.gap?Math.max(c.gap,7):40;
-    c.st=c.since>g*3?'stopped':c.since>g*1.5?'inactive':'active';
+    c.st=c.since>INACTIVE_TO?'stopped':c.since>=INACTIVE_FROM?'inactive':'active';
 
     // روند: ماه‌های بدون خرید هم حساب می‌شوند؛ ماه ناقص آخر حذف می‌شود
     const months=Object.keys(c.monthly).sort(),series=[];
@@ -294,9 +310,10 @@ const ST={active:'🟢 فعال',inactive:'🟡 غیرفعال',stopped:'🔴 م
 const TR={growing:'📈 رشد',declining:'📉 کاهش',stable:'⚖️ ثابت'};
 const CHIPS={
   all:['همه',()=>true],
-  active:[ST.active,c=>c.st==='active'],
-  inactive:[ST.inactive,c=>c.st==='inactive'],
-  stopped:[ST.stopped,c=>c.st==='stopped'],
+  active:[ST.active+' (زیر ۳۰ روز)',c=>c.st==='active'],
+  inactive:[ST.inactive+' (۳۰ تا ۴۰ روز)',c=>c.st==='inactive'],
+  stopped:[ST.stopped+' (بالای ۴۰ روز)',c=>c.st==='stopped'],
+  idle:['⏳ غیرفعال و متوقف',c=>c.st!=='active'],
   growing:[TR.growing,c=>c.trend==='growing'],
   declining:[TR.declining,c=>c.trend==='declining'],
   stable:[TR.stable,c=>c.trend==='stable'],
@@ -326,6 +343,10 @@ const views={
     $('chips').innerHTML=Object.entries(CHIPS).map(([k,[t]])=>`<button class="chip ${k===chip?'on':''}" data-chip="${k}">${t}</button>`).join('');
     const q=norm($('qCust').value);
     const list=custs.filter(c=>CHIPS[chip][1](c)&&c.name.includes(q));
+    const mode=$('sortCust').value;
+    if(mode==='idleDesc')list.sort((a,b)=>b.since-a.since||b.total-a.total);
+    if(mode==='idleAsc')list.sort((a,b)=>a.since-b.since||b.total-a.total);
+
     const n=k=>custs.filter(CHIPS[k][1]).length;
     const invoices=sum(custs.map(c=>c.count)),total=sum(custs.map(c=>c.total));
 
@@ -337,15 +358,15 @@ const views={
       card('فعال / غیرفعال / متوقف',`${fmt(n('active'))} / ${fmt(n('inactive'))} / ${fmt(n('stopped'))}`)+
       card('رشد / کاهش',`${fmt(n('growing'))} / ${fmt(n('declining'))}`);
 
-    const names=k=>esc(custs.filter(CHIPS[k][1]).slice(0,3).map(c=>c.name).join('، '));
+    const names=k=>esc(custs.filter(CHIPS[k][1]).sort((a,b)=>b.since-a.since).slice(0,3).map(c=>c.name).join('، '));
     $('insights').innerHTML=
       (custs[0]?card('👑 ارزشمندترین مشتری',esc(custs[0].name),fmt(custs[0].total)+' ریال'):'')+
       card('🛑 متوقف‌شده‌ها',fmt(n('stopped')),names('stopped'))+
       card('📉 در حال کاهش',fmt(n('declining')),names('declining'))+
       card('💪 در حال رشد',fmt(n('growing')),names('growing'));
 
-    $('custList').innerHTML=list.map(c=>`<details class="cust"><summary>
-      <b>${esc(c.name)}</b> | ${ST[c.st]} | ${TR[c.trend]} ${c.change?'('+fmt(c.change)+'٪)':''} | ${fmt(c.total)} ریال | ${fmt(c.count)} فاکتور</summary>
+    $('custList').innerHTML=list.map(c=>`<details class="cust ${c.st}"><summary>
+      <b>${esc(c.name)}</b> | ${ST[c.st]} | <b>⏳ ${fmt(c.since)} روز بدون خرید</b> | ${TR[c.trend]} ${c.change?'('+fmt(c.change)+'٪)':''} | ${fmt(c.total)} ریال | ${fmt(c.count)} فاکتور</summary>
       <div class="grid">
         ${card('آخرین خرید',c.last||'—',fmt(c.since)+' روز قبل از آخرین تاریخ فایل')}
         ${card('میانگین فاصله خرید',c.gap?fmt(c.gap)+' روز':'—')}
@@ -356,8 +377,7 @@ const views={
         ${c.lost.length?card('⚠️ پیگیری شود (قبلاً می‌خرید)','',esc(c.lost.join('، '))):''}
       </div></details>`).join('')||'موردی پیدا نشد';
 
-    const top=list.slice(0,10);
-    lines('c1',top.slice(0,8));
+    lines('c1',list.slice(0,8));
     draw('c2','doughnut',Object.values(ST),[{data:['active','inactive','stopped'].map(k=>list.filter(c=>c.st===k).length),backgroundColor:['#10b981','#f59e0b','#ef4444']}]);
     const most=[...list].sort((a,b)=>b.count-a.count).slice(0,10);
     draw('c3','bar',most.map(c=>c.name),bars(most.map(c=>c.count)),{indexAxis:'y'});
@@ -444,6 +464,7 @@ $('file').onchange=e=>{if(e.target.files[0])readFile(e.target.files[0]);e.target
 $('drop').ondragover=e=>e.preventDefault();
 $('drop').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])};
 ['fSeller','fCust','fProd','fPay'].forEach(id=>$(id).onchange=()=>{page=1;render()});
+$('sortCust').onchange=render;
 $('qCust').oninput=render;
 $('qData').oninput=()=>{page=1;render()};
 $('prev').onclick=()=>{if(page>1){page--;render()}};
